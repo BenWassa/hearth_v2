@@ -97,7 +97,7 @@ Hearth is a dark, warm room with one source of light. The shell is a near-black 
 
 Density is moderate and finite. A shelf, a short Tonight tray, one suggestion. Layering is tonal, built from the stone ramp (soot, charcoal, cinder) with translucent overlays where artwork sits behind text. Corners are soft and generous, presses give a small physical response, and serif titles give the app the feel of a film programme rather than a control panel. Streaming-service fluency is borrowed (poster-forward, cinematic backdrops, horizontal rails) but never its engagement machinery.
 
-The system rejects what PRODUCT.md rejects: gamified or social apps, generic dark SaaS dashboards (cold blue-grey panels, glass cards, gradient accents), and algorithmic recommenders (match percentages, ranked or scored suggestions, "because you watched"). The Next up row below is the single, bounded exception.
+The system rejects what PRODUCT.md rejects: gamified or social apps, generic dark SaaS dashboards (cold blue-grey panels, glass cards, gradient accents), and algorithmic recommenders (match percentages, ranked or scored suggestions, "because you watched"). The recommendation surfaces below are the bounded exception.
 
 **Key Characteristics:**
 
@@ -270,7 +270,7 @@ This is a working product for two people sharing a shelf. Keep the visual langua
 
 - **Don't** build a gamified or social app: no streaks, badges, feeds, leaderboards, counters that apply pressure, or notification nags.
 - **Don't** drift into a generic dark SaaS dashboard: no cold blue-grey panels, no glass cards, no gradient accents, gradient fills or gradient text in UI chrome. The Tonight World tile gradients are artwork, as specified in The World Tile Artwork Rule.
-- **Don't** show algorithmic recommender patterns: no match percentages, no "because you watched", no ranked or scored suggestions. Suggestions live only in the Next up row, never mixed into shelf rows.
+- **Don't** show algorithmic recommender patterns: no match percentages, no "because you watched", no ranked or scored suggestions. Suggestions live only in the Recommended for you row and the More like this section, never mixed into shelf rows.
 - **Don't** use blur or translucency on plain backgrounds; it is only for legibility over artwork.
 - **Don't** use `#000` or `#fff`, or introduce a second brand hue beside amber.
 - **Don't** add `border-left` or `border-right` wider than 1px as a colored accent on cards, rows or callouts.
@@ -284,13 +284,15 @@ Tonight shows Collections in two places. After the first suggestion rail (so dec
 
 A World page opens with its illustrated cover artwork edge to edge behind the status bar, shown at its natural 16:9 (not cropped into a strip), faded into Shell Black with the vignette from Elevation, and floating back controls (`IconButton` overlay) above it. The art already carries the World name, so there is no visible title; the `h1` stays as screen-reader text and becomes the visible fallback if the image fails. Counts are screen-reader text only. Below the hero, sagas with at least two owned films get a labelled, finite, horizontal scroll-snap row of 2:3 owned-film posters, with the next poster peeking: flagged big sagas always, then the largest others (three or more films) up to six rails, and at least three rails whenever enough sagas have two films. Each has a plain serif saga heading without a chevron and a quiet right-aligned Details text button with a 44px target. Every other saga with owned films appears in a two-column index of backdrop tiles with serif saga names and no counts, headed 'More <World name>' when rails exist, otherwise 'Sagas'. Other films, Shorts & specials and TV series rails follow when present. There is no search, sort, refresh or chip row on a World page. Watched state shows as a check on the poster, never as a number. Tonight's Worlds rail, Tonight's Collections row, World-page saga rails and the media rails are the horizontal rails in Collections; the saga tile index and the saga page poster grid are grids. Poster buttons are at least 44px, scrollbars are hidden visually but native scrolling and arrow keys work, and motion respects reduced-motion. A saga tile, a rail's Details button or a Tonight Collections saga card opens a saga page as a layered dialog: backdrop hero, serif title, owned films in a three-across poster grid in release order, then provider-listed films not on the shelf, then Shorts & specials. Nested film details preserve saga and World context. All controls meet 44px targets, safe areas and amber focus styles.
 
-### Next up row (issue #69, approved, not yet built)
+### Recommendations (issue #69, approved, not yet built)
 
-One finite Tonight rail titled "Next up for you two", directly after Coming Soon and before the thematic rows; no existing row moves. It shows at most six titles that follow on from what the household has watched: the next film in a started saga (release order; sequels wait for the original; unclear order means no suggestion), the next season of a finished show once it has aired, gaps in a started curated collection, more from directors the household finished, and classics in moods it often finishes. Household-wide, not per person.
+One finite Tonight rail titled "Recommended for you", directly after Coming Soon and before the thematic rows; no existing row moves. It shows at most six titles that follow on from what the household has watched: the next film in a started saga (release order; sequels wait for the original; unclear order means no suggestion), the next season of a finished show once it has aired, gaps in a started curated collection, more from directors the household finished, and classics in moods it often finishes. Household-wide, not per person.
 
 - **Marker:** titles not on the shelf carry a small round plus badge in the poster's bottom-right corner (24px, Shell Black at about 85% with an amber icon and faint amber ring, labelled "Not on your shelf" for screen readers). Owned titles in the row look exactly like shelf posters. Suggestions never appear in shelf rows, and nothing is added to the shelf until someone taps Add.
 - **Reason line:** one short factual line under the poster ("Next in the series", "Season 2 is out"). Never "because you watched", scores or percentages.
 - **Feedback:** title details offer "Not for us" (hide for good) and "Seen it" (counts as watched, unlocking the next film in a series).
+- **More like this:** a finite section in film details below Cast, up to six related films, with the same marker, watch-order and feedback rules. Films first; TV later.
+- **Taste survey (style pending):** optional, never a pop-up; eight watched films per set, saved after every answer, "Another eight" or "Done for now". Reached from the last tile of the Recommended row and the menu.
 
 ### Tonight thematic rows
 

@@ -211,3 +211,34 @@ describe('TonightHeaderMenu', () => {
     }
   });
 });
+
+describe('TonightHeaderMenu taste survey test button', () => {
+  beforeAll(() => {
+    global.IS_REACT_ACT_ENVIRONMENT = true;
+  });
+
+  it('sits in Dev tools after Audit metadata and opens the survey', async () => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+    const openTasteSurvey = vi.fn();
+    await render({ showDevMetadataTools: true, openTasteSurvey });
+    await click(
+      container.querySelector('button[aria-label="Open library options"]'),
+    );
+    const items = [...container.querySelectorAll('[role="menuitem"]')].map(
+      (el) => el.textContent.trim(),
+    );
+    expect(items.indexOf('Taste survey (test)')).toBe(
+      items.indexOf('Audit metadata') + 1,
+    );
+    await click(
+      [...container.querySelectorAll('[role="menuitem"]')].find(
+        (el) => el.textContent.trim() === 'Taste survey (test)',
+      ),
+    );
+    expect(openTasteSurvey).toHaveBeenCalled();
+    await act(async () => root.unmount());
+    container.remove();
+  });
+});

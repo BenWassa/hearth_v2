@@ -57,6 +57,9 @@ const DirectorsCollectionView = lazyWithPrefetch(() =>
 const MetadataAuditModal = lazyWithPrefetch(() =>
   import('./components/tonight/MetadataAuditModal.jsx'),
 );
+const TasteSurveyModal = lazyWithPrefetch(() =>
+  import('../components/tasteSurvey/TasteSurveyModal.jsx'),
+);
 const WipeConfirmModal = lazyWithPrefetch(() =>
   import('./components/tonight/WipeConfirmModal.jsx'),
 );
@@ -418,6 +421,8 @@ const TonightView = ({
     });
   };
 
+  const [isTasteSurveyOpen, setIsTasteSurveyOpen] = useState(false);
+
   const openAuditModal = async () => {
     setIsAuditModalOpen(true);
     setIsAuditLoading(true);
@@ -538,6 +543,11 @@ const TonightView = ({
             onExport={onExport}
             showDevMetadataTools={showDevMetadataTools}
             openAuditModal={openAuditModal}
+            openTasteSurvey={
+              showDevMetadataTools
+                ? () => setIsTasteSurveyOpen(true)
+                : undefined
+            }
             onDeleteAll={onDeleteAll}
             hasRemovedItems={hasRemovedItems}
             onOpenRemoved={onOpenRemoved}
@@ -715,6 +725,16 @@ const TonightView = ({
             auditReport={openAuditModalReport}
             onMetadataRefreshAll={onMetadataRefreshAll}
             isMetadataRepairing={isMetadataRepairing}
+          />
+        </Suspense>
+      )}
+
+      {isTasteSurveyOpen && (
+        <Suspense fallback={null}>
+          <TasteSurveyModal
+            items={items}
+            spaceId={spaceId}
+            onClose={() => setIsTasteSurveyOpen(false)}
           />
         </Suspense>
       )}

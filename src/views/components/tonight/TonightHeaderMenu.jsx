@@ -9,6 +9,7 @@ import {
   History,
   Wrench,
   Sparkles,
+  Smile,
 } from 'lucide-react';
 import { APP_VERSION } from '../../../version';
 import hearthVector from '../../../assets/hearth_vector_up.webp';
@@ -62,6 +63,7 @@ const TonightHeaderMenu = ({
   onExport,
   showDevMetadataTools,
   openAuditModal,
+  openTasteSurvey,
   onDeleteAll,
   onOpenDeleteAll,
   hasRemovedItems = false,
@@ -327,6 +329,21 @@ const TonightHeaderMenu = ({
                         <Wrench className="w-4 h-4 shrink-0" />
                         Audit metadata
                       </button>
+                      {openTasteSurvey && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsMenuOpen(false);
+                            openTasteSurvey();
+                          }}
+                          className={`${menuItemBase} text-amber-300/90 hover:bg-amber-950/20 hover:text-amber-200 focus-visible:bg-amber-950/20`}
+                          role="menuitem"
+                          tabIndex={-1}
+                        >
+                          <Smile className="w-4 h-4 shrink-0" />
+                          Taste survey (test)
+                        </button>
+                      )}
                     </>
                   )}
                   <div

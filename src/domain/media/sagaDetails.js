@@ -91,7 +91,7 @@ const releaseYear = (item) => {
 };
 
 // Release order by year; ties and unknown years keep their incoming order.
-const byRelease = (list) =>
+export const byRelease = (list) =>
   list
     .map((item, index) => ({ item, index, year: releaseYear(item) }))
     .sort((a, b) => {

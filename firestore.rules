@@ -150,6 +150,19 @@ service cloud.firestore {
       allow delete: if isTrustedUser() && isSpaceMember(appId, spaceId);
     }
 
+    match /artifacts/{appId}/spaces/{spaceId}/recommendation_feedback/{key} {
+      allow read: if isTrustedUser() && isSpaceMember(appId, spaceId);
+      allow create, update: if isTrustedUser() && isSpaceMember(appId, spaceId)
+        && key.matches('^tmdb:movie:[0-9]{1,10}$')
+        && request.resource.data.keys().hasAll(['state', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['state', 'updatedAt'])
+        && request.resource.data.state in ['not_for_us', 'seen']
+        && request.resource.data.updatedAt is timestamp
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isTrustedUser() && isSpaceMember(appId, spaceId)
+        && key.matches('^tmdb:movie:[0-9]{1,10}$');
+    }
+
     // Default deny for everything else
     match /{document=**} {
       allow read, write: if false;

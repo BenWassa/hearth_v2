@@ -116,7 +116,7 @@ const TasteSurveyModal = ({ items, spaceId, onClose }) => {
         <p className="mt-4 text-sm text-stone-400">
           Tap a film to change your answer.
         </p>
-        <ul className="mt-4 grid min-h-0 flex-1 grid-cols-4 content-start gap-3 overflow-y-auto">
+        <ul className="mt-4 grid min-h-0 flex-1 grid-cols-4 content-start gap-3 overflow-y-auto overscroll-contain">
           {batch.map((id, n) => (
             <li key={id}>
               <button

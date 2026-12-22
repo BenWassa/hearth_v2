@@ -104,7 +104,7 @@ const CollectionsBrowseView = ({
       <div
         ref={scroller}
         onScroll={(event) => setPastHero(event.currentTarget.scrollTop > 120)}
-        className="flex-1 min-h-0 overflow-y-auto px-4 pb-8"
+        className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 pb-8"
       >
         {worldId && world && (
           <WorldHero key={world.id} world={world} headingRef={heading} />

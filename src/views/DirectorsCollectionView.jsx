@@ -589,7 +589,7 @@ const DirectorsCollectionView = ({
             className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/85 p-4"
           >
             <section
-              className="max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-stone-700 bg-stone-900 p-5"
+              className="max-h-[85dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-stone-700 bg-stone-900 p-5"
               aria-label="Film details"
             >
               <button

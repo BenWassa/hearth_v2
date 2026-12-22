@@ -45,7 +45,7 @@ const MetadataAuditModal = ({
         aria-labelledby="metadata-audit-title"
         className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4"
       >
-        <div className="pointer-events-auto max-h-[85vh] w-full max-w-2xl space-y-4 overflow-y-auto rounded-2xl border border-stone-800 bg-stone-900 p-6 shadow-2xl">
+        <div className="pointer-events-auto max-h-[85vh] w-full max-w-2xl space-y-4 overflow-y-auto overscroll-contain rounded-2xl border border-stone-800 bg-stone-900 p-6 shadow-2xl">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <BarChart3 className="h-5 w-5 text-amber-400" />
@@ -140,7 +140,7 @@ const MetadataAuditModal = ({
                     No missing metadata found.
                   </div>
                 ) : (
-                  <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                  <div className="space-y-2 max-h-64 overflow-y-auto overscroll-contain pr-1">
                     {auditReport.missingRows.slice(0, 100).map((row) => (
                       <div
                         key={row.id}

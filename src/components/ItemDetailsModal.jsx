@@ -953,7 +953,7 @@ const ItemDetailsModal = ({
           {/* Scrollable Content */}
           <div
             ref={contentScrollRef}
-            className="relative flex-1 overflow-y-auto no-scrollbar"
+            className="relative flex-1 overflow-y-auto overscroll-contain no-scrollbar"
           >
             <div className="p-5 sm:p-8 pb-[calc(1.25rem+var(--safe-bottom))] sm:pb-[calc(2rem+var(--safe-bottom))] space-y-6">
               {/* Header: Vibe/Energy & Close (Desktop) */}

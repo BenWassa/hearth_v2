@@ -31,7 +31,7 @@ const SpaceSwitcherModal = ({
     <Dialog
       onClose={canDismiss ? onClose : undefined}
       aria-labelledby="space-switcher-title"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-shell pl-[calc(1.5rem+var(--safe-left))] pr-[calc(1.5rem+var(--safe-right))] pt-[max(3rem,var(--safe-top))] pb-[max(3rem,var(--safe-bottom))]"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto overscroll-contain bg-shell pl-[calc(1.5rem+var(--safe-left))] pr-[calc(1.5rem+var(--safe-right))] pt-[max(3rem,var(--safe-top))] pb-[max(3rem,var(--safe-bottom))]"
     >
       {canDismiss && (
         <IconButton

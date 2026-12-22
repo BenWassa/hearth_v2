@@ -76,7 +76,7 @@ export default function FilmPreview({
         className="absolute inset-0 bg-stone-950/85"
         onClick={onClose}
       />
-      <section className="relative max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-stone-700 bg-stone-900 p-5 shadow-2xl">
+      <section className="relative max-h-[85dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-stone-700 bg-stone-900 p-5 shadow-2xl">
         <div className="flex justify-end">
           <IconButton label="Close film details" onClick={onClose}>
             <span aria-hidden="true">×</span>

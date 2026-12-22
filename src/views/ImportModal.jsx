@@ -419,7 +419,7 @@ Titles:
         {/* Main Content */}
         <div
           ref={scrollContainerRef}
-          className="px-6 py-6 space-y-6 overflow-y-auto flex-1 min-h-0"
+          className="px-6 py-6 space-y-6 overflow-y-auto overscroll-contain flex-1 min-h-0"
         >
           {step === 'prompt' && (
             <>

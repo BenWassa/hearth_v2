@@ -28,7 +28,7 @@ export default function TemplateScenarioModal({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="max-h-[min(80dvh,38rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-stone-800 bg-stone-950 p-4 shadow-2xl">
+      <div className="max-h-[min(80dvh,38rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-stone-800 bg-stone-950 p-4 shadow-2xl">
         <div className="mb-3 flex items-center justify-between">
           <div>
             <p className="text-label font-bold uppercase tracking-widest text-amber-400/80">

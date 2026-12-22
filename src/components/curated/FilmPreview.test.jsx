@@ -135,20 +135,21 @@ afterEach(async () => {
   vi.clearAllMocks();
   vi.unstubAllGlobals();
 });
-it('loads only near rails, deduplicates featured films and caches preview requests', async () => {
+it('loads only near rails, deduplicates shared films and caches preview requests', async () => {
   await mount();
   expect(getMediaDetails).not.toHaveBeenCalled();
-  expect(observerFor(filmList('Start here films')).options.root).toBe(
+  expect(observerFor(filmList('One films')).options.root).toBe(
     host.querySelector('[data-curated-scroller]'),
   );
-  await intersect(filmList('Start here films'));
-  expect(getMediaDetails).toHaveBeenCalledTimes(1);
   await intersect(filmList('One films'));
   expect(getMediaDetails).toHaveBeenCalledTimes(3);
-  expect(host.querySelectorAll('ul[aria-label] img')).toHaveLength(4);
+  expect(filmList('Two films').querySelector('img')).toBeNull();
+  await intersect(filmList('Two films'));
+  expect(getMediaDetails).toHaveBeenCalledTimes(5);
+  expect(host.querySelectorAll('ul[aria-label] img')).toHaveLength(6);
   expect(host.querySelector('ul[aria-label] img').alt).toBe('');
   await click(host.querySelector('ul button'));
-  expect(getMediaDetails).toHaveBeenCalledTimes(3);
+  expect(getMediaDetails).toHaveBeenCalledTimes(5);
   expect(host.querySelector('#curated-film-title').textContent).toBe('Film 0');
   expect(host.textContent).toContain('Provider synopsis');
   expect(host.textContent).toContain('90 min');
@@ -165,9 +166,6 @@ it('loads only near rails, deduplicates featured films and caches preview reques
 it('retains programme cards on failure, missing posters and image errors', async () => {
   getMediaDetails.mockRejectedValueOnce(new Error('offline'));
   await mount();
-  await intersect(filmList('Start here films'));
-  expect(filmList('Start here films').querySelector('img')).toBeNull();
-  expect(host.querySelector('ul button').textContent).toContain('2000');
   getMediaDetails.mockImplementation(async ({ providerId }) => ({
     provider: 'tmdb',
     providerId,
@@ -179,8 +177,10 @@ it('retains programme cards on failure, missing posters and image errors', async
     providerId,
     posterUrl: '/broken',
   }));
-  await intersect(filmList('Two films'));
-  const image = filmList('Two films').querySelector('img');
+  expect(host.querySelector('ul button').textContent).toContain('2000');
+  await act(async () => window.dispatchEvent(new Event('online')));
+  expect(getMediaDetails).toHaveBeenCalledTimes(4);
+  const image = filmList('One films').querySelector('img');
   await act(async () => image.dispatchEvent(new Event('error')));
   expect(image.isConnected).toBe(false);
 });
@@ -248,9 +248,9 @@ it('shows an unavailable detail state and closes using the named close button', 
 it('shows text only as a poster fallback and keeps each rail button focusable', async () => {
   await mount();
   const rails = host.querySelectorAll('ul[aria-label]');
-  expect(rails).toHaveLength(3);
+  expect(rails).toHaveLength(2);
   const tile = filmList('One films').querySelector('button');
-  tile.focus();
+  await act(async () => tile.focus());
   await intersect(filmList('One films'));
   expect(document.activeElement).toBe(tile);
   expect(tile.textContent).toContain('Film 0');
@@ -267,7 +267,7 @@ it('shows text only as a poster fallback and keeps each rail button focusable', 
     expect(rail.getAttribute('aria-label')).toBeTruthy();
     for (const button of rail.querySelectorAll('button')) {
       expect(button.tabIndex).toBe(0);
-      button.focus();
+      await act(async () => button.focus());
       expect(document.activeElement).toBe(button);
     }
   }
@@ -348,31 +348,97 @@ it('retries grid failures when the connection returns before the batch settles',
   expect(failedCard.querySelector('img')).not.toBeNull();
 });
 
-it('loads decorative theme covers near the carousel and preserves chapter backdrop fallback', async () => {
+it('preloads the first two covers on nearby chapter art and keeps a fallback for errors', async () => {
   const films = await mount();
-  const carousel = host.querySelector('nav ul');
-  const [firstTile, secondTile] = carousel.querySelectorAll('button');
-  expect(observerFor(carousel).options.root).toBe(
+  const [first, second] = host.querySelectorAll(
+    'section[aria-labelledby^="chapter-"]',
+  );
+  const panel = first.querySelector('.aspect-video');
+  expect(observerFor(panel).options.root).toBe(
     host.querySelector('[data-curated-scroller]'),
   );
-  const backdrop = firstTile.querySelector('img');
-  expect(backdrop.getAttribute('src')).toBe('/one-hero.webp');
-  await act(async () => backdrop.dispatchEvent(new Event('error')));
-  const fallback = firstTile.querySelector('img');
-  expect(fallback.getAttribute('src')).toBe('/one.webp');
-  expect(fallback.classList.contains('object-cover')).toBe(true);
+  expect(panel.querySelector('img').getAttribute('src')).toBe('/one.webp');
   expect(getMediaDetails).not.toHaveBeenCalled();
-  await intersect(carousel);
+  await intersect(panel);
   expect(
     getMediaDetails.mock.calls.map(([request]) => request.providerId),
-  ).toEqual(films.map((film) => String(film.tmdbId)));
-  const covers = firstTile.querySelectorAll('[aria-hidden="true"] img');
-  expect(covers).toHaveLength(3);
+  ).toEqual(films.slice(0, 2).map((film) => String(film.tmdbId)));
+  const covers = panel.querySelectorAll('[data-reveal="poster"] img');
+  expect(covers).toHaveLength(2);
   expect([...covers].every((image) => image.alt === '')).toBe(true);
-  expect(secondTile.querySelectorAll('[aria-hidden="true"] img')).toHaveLength(
-    3,
-  );
+  expect(second.querySelector('[data-reveal="poster"] img')).toBeNull();
+  await intersect(filmList('One films'));
+  expect(getMediaDetails).toHaveBeenCalledTimes(3);
   await act(async () => covers[0].dispatchEvent(new Event('error')));
   expect(covers[0].isConnected).toBe(false);
-  expect(firstTile.textContent).toBe('One3 films');
+  expect(
+    panel
+      .querySelector('[data-reveal="poster"]')
+      .classList.contains('bg-stone-800'),
+  ).toBe(true);
+});
+
+it('activates the incoming section at 60% and keeps previous reveals on return', async () => {
+  await mount();
+  const scroller = host.querySelector('[data-curated-scroller]');
+  const [hero, one, two] = scroller.querySelectorAll('section');
+  expect([...scroller.classList]).toEqual(
+    expect.arrayContaining(['snap-y', 'snap-mandatory', 'overscroll-contain']),
+  );
+  for (const section of [hero, one, two]) {
+    expect([...section.classList]).toEqual(
+      expect.arrayContaining(['snap-start', '[scroll-snap-stop:always]']),
+    );
+  }
+  const observer = observerFor(hero);
+  expect(observer.options.root).toBe(scroller);
+  expect(observer.options.threshold).toContain(0.6);
+  expect(observer.observe).toHaveBeenCalledTimes(3);
+  expect(hero.dataset.active).toBe('true');
+  expect(one.dataset.revealed).toBe('false');
+  const show = (target, intersectionRatio) =>
+    act(async () =>
+      observer.callback([{ target, isIntersecting: true, intersectionRatio }]),
+    );
+  await show(one, 0.5);
+  expect(hero.dataset.active).toBe('true');
+  await show(one, 0.6);
+  expect(hero.dataset.active).toBe('false');
+  expect(one.dataset.active).toBe('true');
+  expect(one.dataset.revealed).toBe('true');
+  expect(two.dataset.revealed).toBe('false');
+  await act(async () =>
+    observer.callback([
+      {
+        target: two,
+        isIntersecting: true,
+        intersectionRatio: 0.3,
+        rootBounds: { height: 360 },
+        intersectionRect: { height: 220 },
+      },
+    ]),
+  );
+  expect(two.dataset.active).toBe('true');
+  await show(one, 0.8);
+  expect(two.dataset.active).toBe('false');
+  expect(two.dataset.revealed).toBe('true');
+  expect(one.dataset.active).toBe('true');
+  await show(hero, 1);
+  expect(hero.dataset.active).toBe('true');
+  expect(one.dataset.active).toBe('false');
+  expect(one.dataset.revealed).toBe('true');
+  expect(document.activeElement).toBe(hero.querySelector('h1'));
+});
+
+it('activates and scrolls to a previously unseen chapter on keyboard focus', async () => {
+  await mount();
+  const poster = filmList('Two films').querySelector('button');
+  const section = poster.closest('section');
+  section.scrollIntoView = vi.fn();
+  expect(section.dataset.revealed).toBe('false');
+  await act(async () => poster.focus());
+  expect(document.activeElement).toBe(poster);
+  expect(section.scrollIntoView).toHaveBeenCalledWith({ block: 'start' });
+  expect(section.dataset.active).toBe('true');
+  expect(section.dataset.revealed).toBe('true');
 });

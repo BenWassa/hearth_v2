@@ -1,0 +1,74 @@
+[data-curated-scroller] {
+  --reveal-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-curated-scroller] > section::after {
+  content: '';
+  @apply pointer-events-none absolute inset-0 bg-stone-950 opacity-70;
+  transition: opacity 500ms var(--reveal-ease);
+}
+
+[data-curated-scroller] > [data-active='true']::after {
+  opacity: 0;
+}
+
+[data-curated-scroller] [data-reveal] {
+  --reveal-from: translateY(8px);
+  transition-property: opacity, transform;
+  transition-duration: 400ms;
+  transition-timing-function: var(--reveal-ease);
+  transition-delay: 100ms;
+}
+
+[data-curated-scroller] [data-reveal='art'] {
+  --reveal-from: translateX(12%);
+  transition-duration: 600ms;
+  transition-delay: 0ms;
+}
+
+[data-curated-scroller] [data-reveal='poster'] {
+  --reveal-from: translateY(12px) scale(0.95);
+  transition-delay: 250ms;
+}
+
+[data-curated-scroller] :last-child > [data-reveal='poster'] {
+  transition-delay: 320ms;
+}
+
+[data-curated-scroller] [data-reveal='rail'] {
+  transition-delay: 450ms;
+}
+
+[data-curated-scroller] [data-revealed='false'] [data-reveal] {
+  opacity: 0;
+  transform: var(--reveal-from);
+}
+
+/* The hero is already active on its first paint. */
+@starting-style {
+  [data-curated-scroller] [data-section='hero'] [data-reveal] {
+    opacity: 0;
+    transform: var(--reveal-from);
+  }
+}
+
+.curated-scroll-cue {
+  animation: curated-drift 2s ease-in-out infinite;
+}
+
+@keyframes curated-drift {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-curated-scroller] > section::after,
+  [data-curated-scroller] [data-section] [data-reveal] {
+    transform: none;
+    transition-property: opacity;
+    transition-delay: 0ms;
+    /* Override the global 0.01ms reduced-motion rule only for these fades. */
+    transition-duration: 200ms !important;
+  }
+}

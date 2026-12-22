@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Plus, X } from 'lucide-react';
+import { flushSync } from 'react-dom';
 import useDirectorsHistory from '../app/useDirectorsHistory.js';
 import Dialog from '../components/ui/Dialog.jsx';
 import {
@@ -15,8 +16,8 @@ import DepthCarousel from '../components/directors/DepthCarousel.jsx';
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400';
 
-const OptionalArt = ({ src, className, filter, children }) => {
-  const [loaded, setLoaded] = useState(false);
+const OptionalArt = ({ src, className, filter, children, ready = false }) => {
+  const [loaded, setLoaded] = useState(ready);
   const [failed, setFailed] = useState(false);
   return (
     !failed && (
@@ -59,11 +60,12 @@ const signatureStyle =
 const landingPortraitFilter =
   'grayscale(1) sepia(0.32) contrast(1.1) brightness(0.92)';
 
-const renderDirectorCard = (entry) => {
+const renderDirectorCard = (entry, ready) => {
   const base = `/assets/collections/legendary-directors/directors/${entry.id}`;
   return (
     <>
       <OptionalArt
+        ready={ready}
         src={`${base}/portrait.webp`}
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_20%]"
         filter={landingPortraitFilter}
@@ -110,8 +112,8 @@ const DirectorsNavigation = ({ label, onBack, scrolled }) => (
   </>
 );
 
-const DirectorHero = ({ id, name }) => {
-  const [portrait, setPortrait] = useState('pending');
+const DirectorHero = ({ id, name, ready }) => {
+  const [portrait, setPortrait] = useState(ready ? 'loaded' : 'pending');
   const base = `/assets/collections/legendary-directors/directors/${id}`;
   const portraitSrc = `${base}/portrait.webp`;
   const hasPortrait = portrait === 'loaded';
@@ -140,6 +142,7 @@ const DirectorHero = ({ id, name }) => {
             onLoad={() => setPortrait('loaded')}
             onError={() => setPortrait('failed')}
             style={{
+              viewTransitionName: 'director-portrait',
               WebkitMaskImage: portraitMask,
               WebkitMaskComposite: 'source-in',
               maskImage: portraitMask,
@@ -266,7 +269,52 @@ const DirectorsCollectionView = ({
   onAddItem,
   onOpenRemoved,
 }) => {
-  const { stage, navigate, back } = useDirectorsHistory(onClose);
+  const transition = useRef(null);
+  const loadedPortrait = useRef(null);
+  const changeStage = (from, to, commit) => {
+    transition.current?.api.skipTransition();
+    transition.current = null;
+    if (!document.startViewTransition || !!from.director === !!to.director)
+      return commit();
+
+    const id = from.director || to.director;
+    const cardImage = () =>
+      scrollRef.current?.querySelector(
+        `[data-director-card="${id}"] img[src$="/portrait.webp"]`,
+      );
+    const reduced = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    let card = cardImage();
+    const source =
+      card || scrollRef.current?.querySelector('img[src$="/portrait.webp"]');
+    // Both surfaces use the same asset. Keep it visible through the remount.
+    loadedPortrait.current = source?.naturalWidth ? id : null;
+    if (card && !reduced) card.style.viewTransitionName = 'director-portrait';
+    if (from.director) {
+      carouselIndex.current = catalog.directors.findIndex(
+        (entry) => entry.id === id,
+      );
+    }
+    const current = {};
+    transition.current = current;
+    current.api = document.startViewTransition(() => {
+      if (transition.current !== current) return;
+      flushSync(commit);
+      // The carousel only exists again after the closing commit.
+      if (!to.director) {
+        card = cardImage();
+        if (card && !reduced)
+          card.style.viewTransitionName = 'director-portrait';
+      }
+    });
+    const cleanup = () => {
+      if (card) card.style.viewTransitionName = '';
+      if (transition.current === current) transition.current = null;
+    };
+    current.api.finished.then(cleanup, cleanup);
+  };
+  const { stage, navigate, back } = useDirectorsHistory(onClose, changeStage);
   const selected = stage.director;
   const activeFilm = stage.film;
   const carouselIndex = useRef(0);
@@ -359,6 +407,7 @@ const DirectorsCollectionView = ({
   }, [expanded]);
 
   const openDirector = (entry) => {
+    if (transition.current) return;
     carouselIndex.current = catalog.directors.indexOf(entry);
     directoryScroll.current = scrollRef.current?.scrollTop || 0;
     openerRef.current = entry.id;
@@ -471,7 +520,9 @@ const DirectorsCollectionView = ({
                 items={catalog.directors}
                 initialIndex={carouselIndex.current}
                 onOpen={openDirector}
-                renderItem={renderDirectorCard}
+                renderItem={(entry) =>
+                  renderDirectorCard(entry, loadedPortrait.current === entry.id)
+                }
               />
             </section>
           </div>
@@ -479,6 +530,7 @@ const DirectorsCollectionView = ({
         {selected && (
           <>
             <DirectorHero
+              ready={loadedPortrait.current === selected}
               key={selected}
               id={selected}
               name={selectedDirector.name}

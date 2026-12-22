@@ -120,7 +120,7 @@ it('shows a pack with an empty library, closes via real Back and restores scroll
     expect(window.history.state.__hearthNavigation.depth).toBe(0);
     await travel('forward');
     expect(host.querySelector('#curated-pack-heading')).not.toBeNull();
-    await click(host.querySelector('[aria-label="Back to collections"]'));
+    await click(host.querySelector('[aria-label="Close collection"]'));
     // Close follows the same asynchronous browser stack.
     await act(async () => new Promise((resolve) => setTimeout(resolve, 40)));
     expect(host.querySelector('#curated-pack-heading')).toBeNull();

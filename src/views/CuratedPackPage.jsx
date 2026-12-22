@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Dialog from '../components/ui/Dialog.jsx';
+import { X } from 'lucide-react';
 import IconButton from '../components/ui/IconButton.jsx';
 import FilmRail from '../components/curated/FilmRail.jsx';
 import FilmPreview from '../components/curated/FilmPreview.jsx';
@@ -111,11 +112,11 @@ export default function CuratedPackPage({
         }`}
       />
       <IconButton
-        label="Back to collections"
+        label="Close collection"
         onClick={onClose}
-        className="absolute left-3 top-[calc(var(--safe-top)+0.75rem)] z-20 size-11 bg-stone-950/75 text-stone-100 ring-1 ring-stone-100/15 backdrop-blur"
+        className="absolute right-[calc(1rem+var(--safe-right))] top-[max(1rem,calc(var(--safe-top)+0.5rem))] z-20 size-11 bg-stone-950/75 text-stone-100 ring-1 ring-stone-100/15 backdrop-blur"
       >
-        <span aria-hidden="true">←</span>
+        <X className="h-5 w-5" aria-hidden="true" />
       </IconButton>
       <div
         data-curated-scroller

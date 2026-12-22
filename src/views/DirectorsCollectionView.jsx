@@ -161,7 +161,7 @@ const DirectorHero = ({ id, name, ready }) => {
             hasPortrait ? 'absolute inset-x-0 bottom-0 px-4 pb-5' : 'p-5'
           }
         >
-          <h2 className="font-sans text-[clamp(2rem,10vw,4rem)] font-black leading-[0.9] tracking-tight text-stone-100">
+          <h2 className="font-serif text-[clamp(2rem,10vw,4rem)] font-semibold leading-[0.95] tracking-tight text-amber-300">
             {name}
           </h2>
           <OptionalArt
@@ -499,7 +499,7 @@ const DirectorsCollectionView = ({
             <div className="shrink-0 border-b border-stone-800/80 pb-6 pt-16 [@media(max-height:720px)]:pb-3">
               <div
                 aria-hidden="true"
-                className="font-sans text-[clamp(2rem,14.5vw,4rem)] font-black leading-[0.9] tracking-tight text-stone-100"
+                className="font-serif text-[clamp(2rem,14.5vw,4rem)] font-semibold leading-[0.95] tracking-tight text-amber-300"
               >
                 {catalog.title.split(' ').map((word) => (
                   <span key={word} className="block">
@@ -537,7 +537,7 @@ const DirectorsCollectionView = ({
             />
             {watchNext.length > 0 && (
               <section aria-label="Watch Next">
-                <h3 className="font-serif text-2xl text-stone-100">
+                <h3 className="font-serif text-5xl font-semibold leading-none text-amber-300">
                   Watch Next
                 </h3>
                 <p className="mt-1 text-sm text-stone-400">
@@ -573,7 +573,9 @@ const DirectorsCollectionView = ({
               aria-label="Essentials"
               className="mt-8 border-t border-stone-800 pt-6"
             >
-              <h3 className="font-serif text-2xl text-stone-100">Essentials</h3>
+              <h3 className="font-serif text-5xl font-semibold leading-none text-amber-300">
+                Essentials
+              </h3>
               <ol
                 id="director-essentials"
                 className="mt-4 divide-y divide-stone-800"

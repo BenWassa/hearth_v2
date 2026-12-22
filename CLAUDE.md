@@ -3,7 +3,7 @@
 This folder IS the repo (one checkout, one folder). Run installs, tests, lint and builds from here.
 
 - Switch branches here instead of keeping a folder per branch.
-- Extra worktrees only while a parallel worker truly needs one: `git worktree add ../hearth_v2-<short-name> -b <branch>`; remove with `git worktree remove` as soon as its work is merged or pushed. Never nest a worktree inside this folder (test and lint runners would run everything twice). Use `git worktree move`, never plain `mv`.
+- Extra worktrees only while a parallel worker truly needs one: `git worktree add /private/tmp/hearth_v2-<short-name> -b <branch>` (outside `Github Repos/`, never a sibling folder); remove with `git worktree remove` as soon as its work is merged or pushed. Never nest a worktree inside this folder (test and lint runners would run everything twice). Use `git worktree move`, never plain `mv`.
 - `art-source/` (git-excluded, not in the repo) holds source art packs and local-only files. The Firebase admin key lives outside the project at `~/.config/hearth_v2/` (set via `FIREBASE_SERVICE_ACCOUNT_PATH` in `.env.local`).
 - Related but separate repos: `hearthMVP`, `template-hearth`.
 

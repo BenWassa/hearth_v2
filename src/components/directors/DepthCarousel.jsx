@@ -202,6 +202,7 @@ const DepthCarousel = ({ items, renderItem, onOpen, initialIndex = 0 }) => {
       </div>
       <p
         aria-hidden="true"
+        data-director-fade
         className="shrink-0 pb-3 text-center text-xs tabular-nums tracking-widest text-stone-400"
       >
         {String(active + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}

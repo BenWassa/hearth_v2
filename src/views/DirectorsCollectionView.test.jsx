@@ -84,6 +84,12 @@ it('shows exactly the approved twelve in an accessible swipeable directory witho
 it('shows the carousel as the only directory, with no dots', async () => {
   await mount();
   expect(carousel()).toBeTruthy();
+  expect(host.querySelectorAll('h1')).toHaveLength(1);
+  expect(document.activeElement).toBe(host.querySelector('h1'));
+  expect(host.textContent).not.toMatch(
+    /Curated collection|Explore filmmakers|12 profiles/,
+  );
+  expect(host.querySelector('footer')).toBeNull();
   expect(button('Carousel (trial)')).toBeUndefined();
   expect(host.querySelector('[aria-label="Choose a director"]')).toBeNull();
   expect(host.querySelectorAll('[data-director-card]')).toHaveLength(12);
@@ -156,7 +162,15 @@ it('renders text scores, null fallback, dates and attribution', async () => {
   expect(host.textContent).toContain(
     'Scores from IMDb and Rotten Tomatoes, read 13 Nov 2026',
   );
-  expect(host.textContent).toContain('not endorsed or certified by TMDB');
+  expect(host.textContent).not.toContain('This product uses the TMDB API');
+  expect(host.querySelector('img[alt="TMDB"]')).toBeNull();
+});
+it('keeps the signature licence where attribution is required', async () => {
+  await mount();
+  await openCard('ingmar-bergman');
+  const footer = host.querySelector('footer');
+  expect(footer.textContent).toContain('CC BY-SA 3.0, via Wikimedia Commons');
+  expect(footer.querySelector('a').textContent).toBe('Excreto');
 });
 it('opens a nested modal, Escape closes only it, returns focus and retains profile scroll', async () => {
   await mount();
@@ -271,7 +285,7 @@ it('restores directory focus and scroll position after profile Back', async () =
   host.querySelector('.overflow-y-auto').scrollTop = 50;
   await click(card);
   const back = vi.spyOn(window.history, 'back').mockImplementation(() => {});
-  await click(host.querySelector('button[aria-label="Back to directors"]'));
+  await click(host.querySelector('button[aria-label="Close director"]'));
   expect(back).toHaveBeenCalledOnce();
   back.mockRestore();
   await pop(directoryState);

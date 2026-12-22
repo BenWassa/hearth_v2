@@ -1,12 +1,139 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Dialog from '../components/ui/Dialog.jsx';
-import { X } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import IconButton from '../components/ui/IconButton.jsx';
 import FilmRail from '../components/curated/FilmRail.jsx';
 import FilmPreview from '../components/curated/FilmPreview.jsx';
 import PackArt from '../components/curated/PackArt.jsx';
-import ChapterHero from '../components/curated/ChapterHero.jsx';
-import ThemeCarousel from '../components/curated/ThemeCarousel.jsx';
+import { loadFilms } from '../components/curated/filmMedia.js';
+import './CuratedPackPage.css';
+
+function ChapterArt({ chapter }) {
+  const panel = useRef(null);
+  const [posters, setPosters] = useState([]);
+
+  useEffect(() => {
+    if (!window.IntersectionObserver) return undefined;
+    const node = panel.current;
+    let active = true;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        loadFilms(chapter.films.slice(0, 2)).then((data) => {
+          if (active) setPosters(data);
+        });
+      },
+      {
+        root: node.closest('[data-curated-scroller]'),
+        rootMargin: '400px 0px',
+      },
+    );
+    observer.observe(node);
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
+  }, [chapter.films]);
+
+  return (
+    <div
+      ref={panel}
+      aria-hidden="true"
+      className="relative aspect-video w-full"
+    >
+      <div
+        data-reveal="art"
+        className="absolute inset-0 overflow-hidden rounded-md bg-stone-900"
+      >
+        <PackArt src={chapter.art} className="h-full w-full object-cover" />
+      </div>
+      {chapter.films.slice(0, 2).map((film, index) => (
+        <div
+          key={film.id}
+          className={`absolute w-[24%] ${
+            index === 0
+              ? 'left-[4%] top-[16%] -rotate-[8deg]'
+              : 'left-[20%] top-[20%] rotate-[6deg]'
+          }`}
+        >
+          <div
+            data-reveal="poster"
+            className="aspect-[2/3] overflow-hidden rounded-sm bg-stone-800 shadow-lg shadow-stone-950/80"
+          >
+            <PackArt
+              src={posters[index]?.posterUrl}
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function useStorySections(scroller) {
+  const [story, setStory] = useState({
+    active: 'hero',
+    revealed: new Set(['hero']),
+  });
+
+  const activate = (id) => {
+    setStory((previous) => {
+      if (previous.active === id) return previous;
+      return { active: id, revealed: new Set(previous.revealed).add(id) };
+    });
+  };
+  // Start the reveal while the section is still sliding in, not after it lands.
+  const reveal = (id) => {
+    setStory((previous) => {
+      if (previous.revealed.has(id)) return previous;
+      return { ...previous, revealed: new Set(previous.revealed).add(id) };
+    });
+  };
+
+  useEffect(() => {
+    if (!window.IntersectionObserver) return undefined;
+    const root = scroller.current;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          // A tall chapter can fill the screen without ever being 60% visible.
+          const coverage =
+            entry.rootBounds?.height && entry.intersectionRect
+              ? entry.intersectionRect.height / entry.rootBounds.height
+              : 0;
+          const shown = Math.max(entry.intersectionRatio, coverage);
+          if (shown >= 0.6) activate(entry.target.dataset.section);
+          else if (shown >= 0.3) reveal(entry.target.dataset.section);
+        }
+      },
+      { root, threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6] },
+    );
+    for (const section of root.children) observer.observe(section);
+    return () => observer.disconnect();
+  }, [scroller]);
+
+  return (id) => ({
+    'data-section': id,
+    'data-active': story.active === id || !window.IntersectionObserver,
+    'data-revealed': story.revealed.has(id) || !window.IntersectionObserver,
+    onFocus: (event) => {
+      if (story.active === id) return;
+      activate(id);
+      const section = event.currentTarget;
+      if (section.offsetHeight <= scroller.current.clientHeight) {
+        section.scrollIntoView?.({ block: 'start' });
+      } else {
+        event.target.scrollIntoView?.({ block: 'nearest' });
+      }
+    },
+  });
+}
+
+const sectionClass =
+  'relative isolate min-h-[100svh] snap-start [scroll-snap-stop:always]';
 
 const SlotPlaceholder = ({ label, className = '' }) => (
   <div
@@ -39,10 +166,6 @@ export default function CuratedPackPage({
     }
     return byId;
   }, [pack.chapters]);
-  const featured = useMemo(
-    () => pack.featuredIds.map((id) => films.get(id)).filter(Boolean),
-    [pack.featuredIds, films],
-  );
   useEffect(() => {
     const onPop = (event) => {
       pendingBack.current = false;
@@ -67,12 +190,12 @@ export default function CuratedPackPage({
     window.history.back();
   };
   const heading = useRef(null);
-  const sectionRefs = useRef({});
+  const scroller = useRef(null);
+  const sectionProps = useStorySections(scroller);
   useEffect(() => heading.current?.focus({ preventScroll: true }), []);
   useEffect(() => {
     if (!window.IntersectionObserver) return undefined;
     const marker = heroEnd.current;
-    const scroller = marker.closest('[data-curated-scroller]');
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.rootBounds) {
@@ -81,29 +204,16 @@ export default function CuratedPackPage({
           );
         }
       },
-      { root: scroller },
+      { root: scroller.current },
     );
     observer.observe(marker);
     return () => observer.disconnect();
   }, []);
-  const goToSection = (id) => {
-    const section = sectionRefs.current[id];
-    section?.scrollIntoView?.({ block: 'start' });
-    section?.focus({ preventScroll: true });
-  };
-  const returnToThemes = (id) => {
-    const themes = sectionRefs.current.themes;
-    themes?.scrollIntoView?.({ block: 'start' });
-    const tile = Array.from(
-      themes?.querySelectorAll('[data-theme]') ?? [],
-    ).find((button) => button.dataset.theme === id);
-    tile?.focus({ preventScroll: true });
-  };
   return (
     <Dialog
       onClose={onClose}
       aria-labelledby="curated-pack-heading"
-      className="fixed inset-0 z-50 mx-auto flex max-w-md flex-col bg-stone-950 pb-[var(--safe-bottom)]"
+      className="fixed inset-0 z-50 mx-auto flex max-w-md flex-col bg-stone-950"
     >
       <div
         aria-hidden="true"
@@ -119,16 +229,21 @@ export default function CuratedPackPage({
         <X className="h-5 w-5" aria-hidden="true" />
       </IconButton>
       <div
+        ref={scroller}
         data-curated-scroller
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-10"
+        className="min-h-0 flex-1 snap-y snap-mandatory overflow-y-auto overflow-x-hidden overscroll-contain"
       >
-        <header className="pb-6">
-          <div className="relative -mx-4 flex aspect-[6/5] max-h-[28rem] items-end overflow-hidden bg-stone-900 px-4 pb-6">
-            <span
-              ref={heroEnd}
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-20 left-0 top-0 w-px"
-            />
+        <section
+          {...sectionProps('hero')}
+          aria-labelledby="curated-pack-heading"
+          className={`${sectionClass} flex flex-col justify-end overflow-hidden bg-stone-900 px-4 pb-[calc(var(--safe-bottom)+1.5rem)] pt-[calc(var(--safe-top)+4.5rem)]`}
+        >
+          <span
+            ref={heroEnd}
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-20 left-0 top-0 w-px"
+          />
+          <div data-reveal="art" className="absolute inset-0">
             <PackArt
               src={pack.art?.hero}
               className="absolute inset-0 h-full w-full object-cover object-[78%_center]"
@@ -141,79 +256,63 @@ export default function CuratedPackPage({
                 ) : null
               }
             />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent"
-            />
-            <div className="relative w-full">
-              <h1
-                id="curated-pack-heading"
-                ref={heading}
-                tabIndex={-1}
-                aria-label={pack.title}
-                className="font-sans text-[clamp(2rem,14.5vw,4rem)] font-black leading-[0.9] tracking-tight text-stone-100 focus:outline-none"
-              >
-                {pack.title
-                  .split(' ')
-                  .filter(Boolean)
-                  .map((word, index) => (
-                    <span key={index} className="block">
-                      {word}
-                    </span>
-                  ))}
-              </h1>
-              <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-stone-300">
-                {pack.description}
-              </p>
-            </div>
           </div>
-        </header>
-        <section aria-labelledby="curated-start-heading">
-          <h2
-            id="curated-start-heading"
-            className="mb-2 text-xs font-bold uppercase tracking-widest text-stone-400"
-          >
-            Start here
-          </h2>
-          <FilmRail
-            onOpen={openFilm}
-            films={featured}
-            label="Start here films"
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent"
+          />
+          <div data-reveal="title" className="relative w-full">
+            <h1
+              id="curated-pack-heading"
+              ref={heading}
+              tabIndex={-1}
+              aria-label={pack.title}
+              className="font-sans text-[clamp(2rem,14.5vw,4rem)] font-black leading-[0.9] tracking-tight text-stone-100 focus:outline-none"
+            >
+              {pack.title
+                .split(' ')
+                .filter(Boolean)
+                .map((word, index) => (
+                  <span key={index} className="block">
+                    {word}
+                  </span>
+                ))}
+            </h1>
+            <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-stone-300">
+              {pack.description}
+            </p>
+          </div>
+          <ChevronDown
+            aria-hidden="true"
+            className="curated-scroll-cue relative mt-8 size-5 self-center text-stone-400 motion-reduce:hidden"
           />
         </section>
-        <ThemeCarousel
-          navRef={(node) => {
-            sectionRefs.current.themes = node;
-          }}
-          chapters={pack.chapters}
-          onSelect={goToSection}
-        />
         {pack.chapters.map((chapter) => (
           <section
             key={chapter.id}
-            ref={(node) => {
-              sectionRefs.current[chapter.id] = node;
-            }}
-            tabIndex={-1}
+            {...sectionProps(chapter.id)}
             aria-labelledby={`chapter-${chapter.id}`}
-            className="mt-14 scroll-mt-[calc(var(--safe-top)+4.25rem)] border-t border-stone-800 pt-4 focus:outline-none"
+            className={`${sectionClass} flex flex-col justify-center gap-[clamp(1rem,calc(10svh-3rem),2.5rem)] px-4 pb-[calc(var(--safe-bottom)+1rem)] pt-[calc(var(--safe-top)+4.5rem)]`}
           >
-            <ChapterHero chapter={chapter} showSlot={pack.status === 'draft'} />
-            <p className="mb-3 line-clamp-2 text-sm leading-relaxed text-stone-400">
-              {chapter.description}
-            </p>
-            <FilmRail
-              onOpen={openFilm}
-              films={chapter.films}
-              label={`${chapter.title} films`}
-            />
-            <button
-              type="button"
-              onClick={() => returnToThemes(chapter.id)}
-              className="sr-only focus:not-sr-only focus:mt-2 focus:min-h-11 focus:rounded-full focus:bg-stone-900 focus:px-3 focus:text-xs focus:text-stone-100 focus:outline focus:outline-2 focus:outline-amber-400"
-            >
-              Back to themes
-            </button>
+            <div data-reveal="title">
+              <h2
+                id={`chapter-${chapter.id}`}
+                className="font-serif text-3xl font-bold text-stone-100"
+              >
+                {chapter.title}
+              </h2>
+              <p className="mt-1 text-xs uppercase tracking-widest text-stone-400">
+                {chapter.films.length} films
+              </p>
+            </div>
+            <ChapterArt chapter={chapter} />
+            <div data-reveal="rail">
+              <FilmRail
+                onOpen={openFilm}
+                films={chapter.films}
+                label={`${chapter.title} films`}
+              />
+            </div>
           </section>
         ))}
       </div>

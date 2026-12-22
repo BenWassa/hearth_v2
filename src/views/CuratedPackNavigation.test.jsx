@@ -1,6 +1,7 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, expect, it, vi } from 'vitest';
+import { CURATED_PACKS } from '../config/curatedPacks.js';
 import TonightView from './TonightView.jsx';
 import { useViewHistory } from '../app/useViewHistory.js';
 
@@ -92,22 +93,41 @@ it('shows a pack with an empty library, closes via real Back and restores scroll
     expect(
       host.querySelectorAll('[aria-labelledby^="chapter-"] li'),
     ).toHaveLength(50);
-    const themes = host.querySelector('nav[aria-label="Collection chapters"]');
-    const chapterButton = [...themes.querySelectorAll('button')].find(
-      (button) => button.textContent.includes('Spoofs & Satire'),
+    const story = host.querySelector('[data-curated-scroller]');
+    const [hero, ...chapters] = story.querySelectorAll('section');
+    expect(hero.querySelector('h1')).toBe(document.activeElement);
+    expect(hero.dataset.active).toBe('true');
+    expect(
+      hero
+        .querySelector('.curated-scroll-cue')
+        .classList.contains('motion-reduce:hidden'),
+    ).toBe(true);
+    const pack = CURATED_PACKS.find(
+      (entry) => entry.id === 'black-comedy-excellence',
     );
-    await click(chapterButton);
-    expect(document.activeElement.getAttribute('aria-labelledby')).toBe(
-      'chapter-spoofs-satire',
+    expect(chapters[0].querySelector('h2').textContent).toBe(
+      'Roots & Early Voices',
     );
-    await click(
-      [...document.activeElement.querySelectorAll('button')].find(
-        (button) => button.textContent === 'Back to themes',
-      ),
+    expect(chapters).toHaveLength(pack.chapters.length);
+    for (const [index, chapter] of pack.chapters.entries()) {
+      const section = chapters[index];
+      const heading = section.querySelector('h2');
+      expect(section.getAttribute('aria-labelledby')).toBe(heading.id);
+      expect(heading.textContent).toBe(chapter.title);
+      expect(section.querySelector('p').textContent).toBe(
+        `${chapter.films.length} films`,
+      );
+      expect(section.querySelector('ul').ariaLabel).toBe(
+        `${chapter.title} films`,
+      );
+      expect(
+        section.querySelector('[data-reveal="art"] img').getAttribute('src'),
+      ).toBe(chapter.art);
+    }
+    expect(story.textContent).not.toMatch(
+      /Start here|Explore by theme|Back to themes/,
     );
-    expect(document.activeElement).toBe(chapterButton);
-    expect(themes.querySelectorAll('button')).toHaveLength(6);
-    expect(themes.querySelector('[data-theme="all-films"]')).toBeNull();
+    expect(story.querySelector('nav')).toBeNull();
     expect(window.history.state.__hearthNavigation).toEqual({
       view: 'tonight',
       depth: 1,

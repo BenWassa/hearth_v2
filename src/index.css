@@ -149,40 +149,108 @@ body {
     opacity: 0;
   }
 }
-::view-transition-group(director-portrait) {
+/* Opening a director: everything but the tapped card fades to black, then the
+   photo, name and signature grow into the director page. Closing reverses it. */
+:root[data-director-stage='focus'] [data-director-fade],
+:root[data-director-stage='focus'] [data-director-card],
+:root[data-director-stage='reveal'] [data-director-fade],
+:root[data-director-stage='reveal'] [data-director-card] {
+  transition: opacity 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+:root[data-director-stage='reveal'] [data-director-fade],
+:root[data-director-stage='reveal'] [data-director-card] {
+  transition-duration: 320ms;
+}
+:root[data-director-stage='focus'] [data-director-fade],
+:root[data-director-stage='focus'] [data-director-focused] [data-director-fade],
+:root[data-director-stage='return']
+  [data-director-fade]:not([data-director-fade='chrome']),
+:root[data-director-stage='return']
+  [data-director-focused]
+  [data-director-fade],
+:root[data-director-stage='focus']
+  [data-director-card]:not([data-director-focused]),
+:root[data-director-stage='return']
+  [data-director-card]:not([data-director-focused]) {
+  opacity: 0 !important;
+}
+:root[data-director-stage] [data-director-card] {
+  pointer-events: none;
+}
+/* Only the photo, name and signature travel; the card's edge stays behind. */
+:root[data-director-morph] [data-director-focused] {
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+::view-transition-group(director-portrait),
+::view-transition-group(director-name),
+::view-transition-group(director-signature),
+::view-transition-old(director-portrait),
+::view-transition-new(director-portrait),
+::view-transition-old(director-name),
+::view-transition-new(director-name),
+::view-transition-old(director-signature),
+::view-transition-new(director-signature) {
   animation-duration: 560ms;
   animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
-  overflow: clip;
 }
 /* Card frame and hero frame (photo + its fade) crossfade while the group morphs. */
 ::view-transition-old(director-portrait),
 ::view-transition-new(director-portrait) {
-  animation-duration: 560ms;
-  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
   height: 100%;
   object-fit: cover;
 }
+/* Script places both snapshots on one shared photo (see keepPhotoInRegister). */
+:root[data-director-morph]::view-transition-old(director-portrait),
+:root[data-director-morph]::view-transition-new(director-portrait) {
+  object-fit: fill;
+}
+/* The card's rounded corners ease out to the square, full-bleed hero. */
+@keyframes director-corners {
+  from {
+    border-radius: 23px;
+  }
+  to {
+    border-radius: 0;
+  }
+}
+:root[data-director-morph]::view-transition-image-pair(director-portrait) {
+  overflow: clip;
+  animation: director-corners 560ms cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+/* A separate keyframe, not animation-direction: the crossfade inherits that. */
+@keyframes director-corners-in {
+  from {
+    border-radius: 0;
+  }
+  to {
+    border-radius: 23px;
+  }
+}
+:root[data-director-morph='close']::view-transition-image-pair(
+    director-portrait
+  ) {
+  animation-name: director-corners-in;
+}
+/* The signature is drawn with a screen blend on the page; keep it mid-flight. */
+::view-transition-group(director-signature) {
+  mix-blend-mode: screen;
+}
 :root:has(#directors-page-heading)::view-transition-old(root) {
-  animation: director-out 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation: director-out 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 :root:has(#directors-page-heading)::view-transition-new(root) {
-  animation: director-in 360ms cubic-bezier(0.23, 1, 0.32, 1) 180ms both;
+  animation: director-in 320ms cubic-bezier(0.23, 1, 0.32, 1) 320ms both;
 }
 @media (prefers-reduced-motion: reduce) {
-  /* Keep the portrait in the root snapshot so it fades in place. */
-  #directors-page-heading ~ * [data-portrait-frame] {
-    view-transition-name: none !important;
-  }
-  :root:has(#directors-page-heading)::view-transition-group(root),
-  ::view-transition-group(director-portrait) {
+  :root:has(#directors-page-heading)::view-transition-group(root) {
     animation: none;
   }
-  :root:has(#directors-page-heading)::view-transition-old(root),
-  ::view-transition-old(director-portrait) {
+  :root:has(#directors-page-heading)::view-transition-old(root) {
     animation: director-out 200ms both;
   }
-  :root:has(#directors-page-heading)::view-transition-new(root),
-  ::view-transition-new(director-portrait) {
+  :root:has(#directors-page-heading)::view-transition-new(root) {
     animation: director-in 200ms both;
   }
 }

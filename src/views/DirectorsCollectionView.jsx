@@ -1,4 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { Plus, X } from 'lucide-react';
 import { flushSync } from 'react-dom';
 import useDirectorsHistory from '../app/useDirectorsHistory.js';
@@ -16,13 +22,28 @@ import DepthCarousel from '../components/directors/DepthCarousel.jsx';
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400';
 
-const OptionalArt = ({ src, className, filter, children, ready = false }) => {
+const OptionalArt = ({
+  src,
+  className,
+  filter,
+  children,
+  ready = false,
+  ...rest
+}) => {
   const [loaded, setLoaded] = useState(ready);
   const [failed, setFailed] = useState(false);
+  const image = useRef(null);
+  // A cached image is already decoded: show it in the same frame, so it is
+  // there when a director transition captures the new screen.
+  useLayoutEffect(() => {
+    if (image.current?.complete && image.current.naturalWidth) setLoaded(true);
+  }, [src]);
   return (
     !failed && (
       <>
         <img
+          {...rest}
+          ref={image}
           src={src}
           alt=""
           style={filter ? { filter } : undefined}
@@ -55,17 +76,64 @@ const SIGNATURE_CREDIT = {
   },
 };
 
+// Keep in step with the director-stage fades in index.css.
+const FOCUS_MS = 260;
+const REVEAL_MS = 320;
+
 const signatureStyle =
   'mt-2 object-contain object-left opacity-95 mix-blend-screen [filter:invert(1)_drop-shadow(0_0_0.6px_rgb(255_255_255))]';
 const landingPortraitFilter =
   'grayscale(1) sepia(0.32) contrast(1.1) brightness(0.92)';
+
+// Where the whole photo sits in a frame showing it with object-fit: cover.
+const coverRect = (box, aspect, x, y) => {
+  const width = Math.max(box.width, box.height * aspect);
+  const height = width / aspect;
+  return {
+    left: (box.width - width) * x,
+    top: (box.height - height) * y,
+    width,
+    height,
+  };
+};
+const MORPH = { duration: 560, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' };
+// The card crops the photo by height and the hero by width, so a plain
+// crossfade shows two faces. Move both snapshots on one shared photo instead.
+const keepPhotoInRegister = (from, to, aspect) => {
+  const photos = [from, to].map((side) =>
+    coverRect(side.box, aspect, 0.5, side.y),
+  );
+  for (const [pseudo, side, photo] of [
+    ['old', from, photos[0]],
+    ['new', to, photos[1]],
+  ]) {
+    const u = -photo.left / photo.width;
+    const v = -photo.top / photo.height;
+    const scale = (other) => other.width / photo.width;
+    document.documentElement.animate(
+      photos.map((other) => ({
+        width: `${side.box.width}px`,
+        height: `${side.box.height}px`,
+        transformOrigin: '0 0',
+        transform: `translate(${other.left + u * other.width}px, ${
+          other.top + v * other.height
+        }px) scale(${scale(other)})`,
+      })),
+      {
+        ...MORPH,
+        fill: 'both',
+        pseudoElement: `::view-transition-${pseudo}(director-portrait)`,
+      },
+    );
+  }
+};
 
 const renderDirectorCard = (entry, ready) => {
   const base = `/assets/collections/legendary-directors/directors/${entry.id}`;
   return (
     <>
       <span
-        data-portrait-frame
+        data-director-part="portrait"
         className="pointer-events-none absolute inset-0 block"
       >
         <OptionalArt
@@ -78,15 +146,22 @@ const renderDirectorCard = (entry, ready) => {
         </OptionalArt>
       </span>
       <span className="absolute inset-x-0 bottom-0 block p-5">
-        <span className="block font-serif text-3xl leading-tight tracking-tight text-stone-100">
+        <span
+          data-director-part="name"
+          className="block w-fit font-serif text-3xl leading-[0.95] tracking-tight text-stone-100"
+        >
           {entry.name}
         </span>
         <OptionalArt
+          data-director-part="signature"
           src={`${base}/${SIGNATURE_FILE[entry.id] || 'signature.svg'}`}
           className={`h-12 max-w-[65%] ${signatureStyle}`}
         />
         {entry.description && (
-          <span className="mt-2 block text-xs leading-snug text-stone-300">
+          <span
+            data-director-fade
+            className="mt-2 block text-xs leading-snug text-stone-300"
+          >
             {entry.description}
           </span>
         )}
@@ -108,6 +183,7 @@ const DirectorsNavigation = ({ label, onBack, scrolled }) => (
     />
     <button
       type="button"
+      data-director-fade="chrome"
       aria-label={label}
       onClick={onBack}
       className={`absolute right-[calc(1rem+var(--safe-right))] top-[max(1rem,calc(var(--safe-top)+0.5rem))] z-20 flex size-11 items-center justify-center rounded-full bg-stone-950/75 text-stone-100 ring-1 ring-stone-100/15 backdrop-blur ${focusRing}`}
@@ -123,7 +199,7 @@ const DirectorHero = ({ id, name, ready }) => {
   const portraitSrc = `${base}/portrait.webp`;
   const hasPortrait = portrait === 'loaded';
   return (
-    <div className={hasPortrait ? 'pb-7' : 'pb-7 pt-16'}>
+    <div data-director-hero className={hasPortrait ? 'pb-7' : 'pb-7 pt-16'}>
       <div
         className={`relative overflow-hidden ${
           hasPortrait ? '-mx-4' : 'rounded-2xl bg-stone-900'
@@ -140,15 +216,7 @@ const DirectorHero = ({ id, name, ready }) => {
             />
           </span>
         )}
-        <div
-          data-portrait-frame
-          className="relative"
-          style={
-            hasPortrait
-              ? { viewTransitionName: 'director-portrait' }
-              : undefined
-          }
-        >
+        <div data-director-part="portrait" className="relative">
           {portrait !== 'failed' && (
             <img
               src={portraitSrc}
@@ -175,10 +243,14 @@ const DirectorHero = ({ id, name, ready }) => {
             hasPortrait ? 'absolute inset-x-0 bottom-0 px-4 pb-5' : 'p-5'
           }
         >
-          <h2 className="font-serif text-[clamp(2.25rem,11vw,4.5rem)] font-semibold leading-[0.95] tracking-tight text-stone-100">
+          <h2
+            data-director-part="name"
+            className="w-fit font-serif text-[clamp(2.25rem,11vw,4.5rem)] font-semibold leading-[0.95] tracking-tight text-stone-100"
+          >
             {name}
           </h2>
           <OptionalArt
+            data-director-part="signature"
             src={`${base}/${SIGNATURE_FILE[id] || 'signature.svg'}`}
             className={`h-16 max-w-[65%] ${signatureStyle}`}
           />
@@ -286,48 +358,123 @@ const DirectorsCollectionView = ({
   const transition = useRef(null);
   const loadedPortrait = useRef(null);
   const changeStage = (from, to, commit) => {
-    transition.current?.api.skipTransition();
+    const previous = transition.current;
     transition.current = null;
+    previous?.cancel();
     if (!document.startViewTransition || !!from.director === !!to.director)
       return commit();
 
     const id = from.director || to.director;
-    const cardImage = () =>
-      scrollRef.current?.querySelector(
-        `[data-director-card="${id}"] [data-portrait-frame]`,
-      );
+    const opening = !!to.director;
+    const html = document.documentElement;
+    const cardOf = () =>
+      scrollRef.current?.querySelector(`[data-director-card="${id}"]`);
+    const heroOf = () =>
+      scrollRef.current?.querySelector('[data-director-hero]');
     const reduced = window.matchMedia?.(
       '(prefers-reduced-motion: reduce)',
     ).matches;
-    let card = cardImage();
     const source =
-      card?.querySelector('img') ||
-      scrollRef.current?.querySelector('img[src$="/portrait.webp"]');
+      cardOf()?.querySelector('[data-director-part="portrait"] img') ||
+      heroOf()?.querySelector('img[src$="/portrait.webp"]');
     // Both surfaces use the same asset. Keep it visible through the remount.
     loadedPortrait.current = source?.naturalWidth ? id : null;
-    if (card && !reduced) card.style.viewTransitionName = 'director-portrait';
     if (from.director) {
       carouselIndex.current = catalog.directors.findIndex(
         (entry) => entry.id === id,
       );
     }
-    const current = {};
-    transition.current = current;
-    current.api = document.startViewTransition(() => {
-      if (transition.current !== current) return;
-      flushSync(commit);
-      // The carousel only exists again after the closing commit.
-      if (!to.director) {
-        card = cardImage();
-        if (card && !reduced)
-          card.style.viewTransitionName = 'director-portrait';
-      }
-    });
-    const cleanup = () => {
-      if (card) card.style.viewTransitionName = '';
-      if (transition.current === current) transition.current = null;
+    const aspect = source?.naturalWidth
+      ? source.naturalWidth / source.naturalHeight
+      : 0;
+    // Card photo sits at 20% from the top; the hero photo is top-aligned.
+    const frameOf = (root, y) => {
+      const box = root
+        ?.querySelector('[data-director-part="portrait"]')
+        ?.getBoundingClientRect();
+      return box?.width && box.height ? { box, y } : null;
     };
-    current.api.finished.then(cleanup, cleanup);
+    let fromFrame;
+    let toFrame;
+    // Photo, name and signature travel as their own layers; the rest fades.
+    const named = new Set();
+    const nameParts = (root) => {
+      if (reduced || !root) return;
+      for (const part of ['portrait', 'name', 'signature']) {
+        const element = root.querySelector(`[data-director-part="${part}"]`);
+        if (!element) continue;
+        element.style.viewTransitionName = `director-${part}`;
+        named.add(element);
+      }
+    };
+    const clearNames = () => {
+      for (const element of named) element.style.viewTransitionName = '';
+      named.clear();
+    };
+    const clearStage = () => {
+      delete html.dataset.directorStage;
+      delete html.dataset.directorMorph;
+      scrollRef.current
+        ?.querySelector('[data-director-focused]')
+        ?.removeAttribute('data-director-focused');
+    };
+    let timer;
+    const current = {
+      cancel: () => {
+        clearTimeout(timer);
+        current.api?.skipTransition();
+        clearNames();
+        clearStage();
+      },
+    };
+    transition.current = current;
+
+    const morph = () => {
+      if (transition.current !== current) return;
+      nameParts(opening ? cardOf() : heroOf());
+      if (!reduced) html.dataset.directorMorph = opening ? 'open' : 'close';
+      fromFrame = opening ? frameOf(cardOf(), 0.2) : frameOf(heroOf(), 0);
+      current.api = document.startViewTransition(() => {
+        if (transition.current !== current) return;
+        clearNames();
+        // Closing: the carousel returns with only this card showing.
+        if (opening) delete html.dataset.directorStage;
+        else if (!reduced) html.dataset.directorStage = 'return';
+        flushSync(commit);
+        const target = opening ? heroOf() : cardOf();
+        if (!opening && !reduced)
+          target?.setAttribute('data-director-focused', '');
+        nameParts(target);
+        toFrame = opening ? frameOf(target, 0) : frameOf(target, 0.2);
+      });
+      current.api.ready?.then(
+        () => {
+          if (reduced || !aspect || !fromFrame || !toFrame) return;
+          if (transition.current === current)
+            keepPhotoInRegister(fromFrame, toFrame, aspect);
+        },
+        () => {},
+      );
+      const done = () => {
+        if (transition.current !== current) return;
+        clearNames();
+        delete html.dataset.directorMorph;
+        transition.current = null;
+        if (opening || reduced) return clearStage();
+        // Then everything around the card fades back in.
+        html.dataset.directorStage = 'reveal';
+        timer = setTimeout(() => {
+          if (html.dataset.directorStage === 'reveal') clearStage();
+        }, REVEAL_MS);
+      };
+      current.api.finished.then(done, done);
+    };
+
+    if (!opening || reduced) return morph();
+    // Opening: everything but the tapped card fades to black first.
+    cardOf()?.setAttribute('data-director-focused', '');
+    html.dataset.directorStage = 'focus';
+    timer = setTimeout(morph, FOCUS_MS);
   };
   const { stage, navigate, back } = useDirectorsHistory(onClose, changeStage);
   const selected = stage.director;
@@ -511,7 +658,10 @@ const DirectorsCollectionView = ({
         </h1>
         {!selected && (
           <div className="flex h-full min-h-min flex-col">
-            <div className="shrink-0 border-b border-stone-800/80 pb-6 pt-16 [@media(max-height:720px)]:pb-3">
+            <div
+              data-director-fade
+              className="shrink-0 border-b border-stone-800/80 pb-6 pt-16 [@media(max-height:720px)]:pb-3"
+            >
               <div
                 aria-hidden="true"
                 className="font-serif text-[clamp(2rem,14.5vw,4rem)] font-semibold leading-[0.95] tracking-tight text-amber-300"

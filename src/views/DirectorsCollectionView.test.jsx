@@ -369,27 +369,40 @@ it('retries failed details without adding and removes a broken modal poster', as
   expect(onAddItem).not.toHaveBeenCalled();
 });
 
-it('shares only the opening portrait and releases its name on finish', async () => {
+it('fades the rest first, then morphs only the tapped photo, name and signature', async () => {
   await mount();
-  const card = host.querySelector(
-    `[data-director-card="${director.id}"] [data-portrait-frame]`,
-  );
+  const card = host.querySelector(`[data-director-card="${director.id}"]`);
+  const part = (root, name) =>
+    root.querySelector(`[data-director-part="${name}"]`);
+  const html = document.documentElement;
   const start = vi.fn((update) => {
-    expect(card.style.viewTransitionName).toBe('director-portrait');
+    expect(html.dataset.directorMorph).toBe('open');
+    expect(part(card, 'portrait').style.viewTransitionName).toBe(
+      'director-portrait',
+    );
+    expect(part(card, 'name').style.viewTransitionName).toBe('director-name');
     update();
-    return { finished: Promise.resolve() };
+    const hero = host.querySelector('[data-director-hero]');
+    expect(part(hero, 'portrait').style.viewTransitionName).toBe(
+      'director-portrait',
+    );
+    expect(part(hero, 'name').style.viewTransitionName).toBe('director-name');
+    return { finished: Promise.resolve(), skipTransition: vi.fn() };
   });
   document.startViewTransition = start;
   try {
     await open();
+    // Step one: only the tapped card stays while the rest fades.
+    expect(start).not.toHaveBeenCalled();
+    expect(html.dataset.directorStage).toBe('focus');
+    expect(card.hasAttribute('data-director-focused')).toBe(true);
+    await act(() => new Promise((resolve) => setTimeout(resolve, 300)));
     expect(start).toHaveBeenCalledOnce();
-    expect(card.style.viewTransitionName).toBe('');
-    const heroImage = host.querySelector('img[src$="/portrait.webp"]');
-    await act(async () => heroImage.dispatchEvent(new Event('load')));
-    // The hero frame carries the photo and its fade, so both morph together.
-    expect(
-      heroImage.closest('[data-portrait-frame]').style.viewTransitionName,
-    ).toBe('director-portrait');
+    expect(html.dataset.directorStage).toBeUndefined();
+    expect(html.dataset.directorMorph).toBeUndefined();
+    const hero = host.querySelector('[data-director-hero]');
+    expect(part(hero, 'portrait').style.viewTransitionName).toBe('');
+    expect(part(hero, 'name').style.viewTransitionName).toBe('');
   } finally {
     delete document.startViewTransition;
   }

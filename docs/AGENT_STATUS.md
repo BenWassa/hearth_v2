@@ -39,4 +39,4 @@ One shared place for the agents working in this repo at the same time (Claude Co
 
 ## Notes
 
-`Studio Franchise Logo Grid.png` in the repo root is the designer's source sheet; it is untracked and excluded locally, never commit it.
+`Studio Franchise Logo Grid.png` in `art-source/` is the designer's source sheet; it is untracked and excluded locally, never commit it.

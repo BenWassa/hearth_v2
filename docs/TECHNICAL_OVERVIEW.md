@@ -150,7 +150,7 @@ Tonight derives deduplicated feature rollups, applies the pure editorial/default
 
 The shared household-preference backend (`collection_preferences/{provider:collectionId}`, `useCollectionPreferences`, its Firestore rules and emulator tests) is dormant: no UI uses it and the app opens no listener for it, so Collections never waits on preferences. Source rules were never deployed.
 
-Activity uses explicit manual addition origin and transactional movie watch timestamps, never metadata/import freshness. Unknown historical dates remain unknown. Tonight has no provider-count fan-out. On-demand collection details hydrate at concurrency three, distinguish unknown provider format from verified features, and never fall back from a missing movie to an unrelated TV ID. See [Collections](../COLLECTIONS_REDESIGN.md) for policy, validation and release prerequisites.
+Activity uses explicit manual addition origin and transactional movie watch timestamps, never metadata/import freshness. Unknown historical dates remain unknown. Tonight has no provider-count fan-out. On-demand collection details hydrate at concurrency three, distinguish unknown provider format from verified features, and never fall back from a missing movie to an unrelated TV ID. See [Collections](COLLECTIONS_REDESIGN.md) for policy, validation and release prerequisites.
 
 ## Classification
 

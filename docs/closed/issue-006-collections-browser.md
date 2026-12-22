@@ -3,7 +3,7 @@
 - **Status:** Closed · delivered in PR #8 and PR #19 (v3.16.0)
 - **GitHub issue:** https://github.com/BenWassa/hearth_v2/issues/6
 - **Backfilled:** 2026-10-25
-- **Related product documents:** [COLLECTIONS_REDESIGN.md](../../COLLECTIONS_REDESIGN.md), [PRODUCT.md](../../PRODUCT.md), [DESIGN.md](../../DESIGN.md)
+- **Related product documents:** [COLLECTIONS_REDESIGN.md](../COLLECTIONS_REDESIGN.md), [PRODUCT.md](../../PRODUCT.md), [DESIGN.md](../../DESIGN.md)
 - **Companion issue:** [Tonight thematic rows #7](https://github.com/BenWassa/hearth_v2/issues/7)
 
 ## Problem
@@ -44,6 +44,6 @@ Eligibility follows the approved editorial catalog with no household override UI
 
 Worlds include Wizarding World, Marvel, Star Wars, Pixar, Disney, DC, DreamWorks Animation and optionally Ghibli when represented. Child sagas, standalone features, shorts/specials and TV have separate sections and counts. Bond uses Explore films rather than an invented next-film sequence. Nested film details preserve the saga and its focus/scroll. On-demand provider hydration is bounded at three and never substitutes a TV show for a missing movie ID.
 
-The shared-preference service/hook has 21 targeted tests and the new Firestore rules have passed 25 actual isolated emulator attack checks. No production household writes or deployment occurred. The rules must ship with the later reviewed release. See [complete validation and mobile screenshots](../collections/VALIDATION.md) for the final integrated test/build results and [implementation decisions](../../COLLECTIONS_REDESIGN.md) for semantics and limitations. Keep this issue record open until review/merge and actual GitHub closure.
+The shared-preference service/hook has 21 targeted tests and the new Firestore rules have passed 25 actual isolated emulator attack checks. No production household writes or deployment occurred. The rules must ship with the later reviewed release. See [complete validation and mobile screenshots](../collections/VALIDATION.md) for the final integrated test/build results and [implementation decisions](../COLLECTIONS_REDESIGN.md) for semantics and limitations. Keep this issue record open until review/merge and actual GitHub closure.
 
 **Update (2026-10-26):** the full All collections index has no search, sort, refresh or count for now, and it no longer repeats the Worlds grid. The pure search and sort helpers remain in the domain code, unused by the UI. Worlds sit on Tonight after the first suggestion rail.

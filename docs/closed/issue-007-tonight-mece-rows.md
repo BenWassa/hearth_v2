@@ -3,7 +3,7 @@
 - **Status:** Closed 2026-10-28 — delivered via #26; mood-row cap of 5/6 awaits owner confirmation.
 - **GitHub issue:** https://github.com/BenWassa/hearth_v2/issues/7
 - **Last reviewed:** 2026-10-25
-- **Related:** [Collections scalability #6](https://github.com/BenWassa/hearth_v2/issues/6), [PRODUCT.md](../../PRODUCT.md), [DESIGN.md](../../DESIGN.md), [OTHER_UPGRADES.md](../../OTHER_UPGRADES.md)
+- **Related:** [Collections scalability #6](https://github.com/BenWassa/hearth_v2/issues/6), [PRODUCT.md](../../PRODUCT.md), [DESIGN.md](../../DESIGN.md), [OTHER_UPGRADES.md](../OTHER_UPGRADES.md)
 - **Primary implementation:** `src/views/TonightView.jsx`, `src/views/components/tonight/sectionBalance.js`, `src/views/components/tonight/SuggestionSection.jsx`, relevant media/watch-progress domain helpers.
 
 ## Outcome sought

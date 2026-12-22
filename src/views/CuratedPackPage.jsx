@@ -42,8 +42,6 @@ export default function CuratedPackPage({
     () => pack.featuredIds.map((id) => films.get(id)).filter(Boolean),
     [pack.featuredIds, films],
   );
-  const allFilms = useMemo(() => [...films.values()], [films]);
-  const allFilmsLabel = `All ${allFilms.length} films`;
   useEffect(() => {
     const onPop = (event) => {
       pendingBack.current = false;
@@ -124,7 +122,7 @@ export default function CuratedPackPage({
         className="min-h-0 flex-1 overflow-y-auto px-4 pb-10"
       >
         <header className="pb-6">
-          <div className="relative -mx-4 flex h-[min(70svh,36rem)] min-h-[20rem] items-end overflow-hidden bg-stone-900 px-4 pb-6">
+          <div className="relative -mx-4 flex aspect-[6/5] max-h-[28rem] items-end overflow-hidden bg-stone-900 px-4 pb-6">
             <span
               ref={heroEnd}
               aria-hidden="true"
@@ -147,29 +145,27 @@ export default function CuratedPackPage({
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent"
             />
             <div className="relative w-full">
-              <p className="text-label font-bold uppercase tracking-widest text-stone-300">
-                Curated collection
-              </p>
               <h1
                 id="curated-pack-heading"
                 ref={heading}
                 tabIndex={-1}
-                className="mt-3 font-serif text-3xl leading-tight tracking-tight text-stone-100 focus:outline-none min-[360px]:text-4xl"
+                aria-label={pack.title}
+                className="font-sans text-[clamp(2rem,14.5vw,4rem)] font-black leading-[0.9] tracking-tight text-stone-100 focus:outline-none"
               >
-                {pack.title}
+                {pack.title
+                  .split(' ')
+                  .filter(Boolean)
+                  .map((word, index) => (
+                    <span key={index} className="block">
+                      {word}
+                    </span>
+                  ))}
               </h1>
               <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-stone-300">
                 {pack.description}
               </p>
             </div>
           </div>
-          <p className="mt-3 text-xs text-stone-400">{pack.credit}</p>
-          {pack.status === 'draft' && (
-            <p className="mt-3 text-xs text-stone-400">
-              Preview: selections are under review and saving isn't available
-              yet.
-            </p>
-          )}
         </header>
         <section aria-labelledby="curated-start-heading">
           <h2
@@ -189,9 +185,6 @@ export default function CuratedPackPage({
             sectionRefs.current.themes = node;
           }}
           chapters={pack.chapters}
-          featured={featured}
-          heroArt={pack.art?.hero}
-          allFilmsLabel={allFilmsLabel}
           onSelect={goToSection}
         />
         {pack.chapters.map((chapter) => (
@@ -202,7 +195,7 @@ export default function CuratedPackPage({
             }}
             tabIndex={-1}
             aria-labelledby={`chapter-${chapter.id}`}
-            className="mb-9 scroll-mt-[calc(var(--safe-top)+4.25rem)] focus:outline-none"
+            className="mt-14 scroll-mt-[calc(var(--safe-top)+4.25rem)] border-t border-stone-800 pt-4 focus:outline-none"
           >
             <ChapterHero chapter={chapter} showSlot={pack.status === 'draft'} />
             <p className="mb-3 line-clamp-2 text-sm leading-relaxed text-stone-400">
@@ -222,49 +215,6 @@ export default function CuratedPackPage({
             </button>
           </section>
         ))}
-        <section
-          ref={(node) => {
-            sectionRefs.current['all-films'] = node;
-          }}
-          tabIndex={-1}
-          aria-labelledby="curated-all-heading"
-          className="scroll-mt-[calc(var(--safe-top)+4.25rem)] focus:outline-none"
-        >
-          <h2
-            id="curated-all-heading"
-            className="mb-3 text-xs font-bold uppercase tracking-widest text-stone-400"
-          >
-            {allFilmsLabel}
-          </h2>
-          <FilmRail
-            films={allFilms}
-            onOpen={openFilm}
-            label={allFilmsLabel}
-            grid
-          />
-        </section>
-        <details className="mt-10 border-t border-stone-800 pt-4 text-sm text-stone-400">
-          <summary className="min-h-11 cursor-pointer py-3 text-stone-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">
-            About this collection
-          </summary>
-          <p className="leading-relaxed">
-            This working selection comes from Black Comedy Excellence. It
-            includes comedies and comedy-adjacent stories. Chapters and starting
-            points are editorial suggestions, not rankings.
-          </p>
-          <p className="mt-4 text-xs leading-relaxed">
-            This product uses the TMDB API but is not endorsed or certified by
-            TMDB.
-          </p>
-          <a
-            href="https://www.themoviedb.org"
-            target="_blank"
-            rel="noreferrer"
-            className="flex min-h-11 items-center underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400"
-          >
-            TMDB, movie metadata (opens in a new tab)
-          </a>
-        </details>
       </div>
       {activeFilm && (
         <FilmPreview

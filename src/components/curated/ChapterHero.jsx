@@ -35,7 +35,7 @@ export default function ChapterHero({ chapter, showSlot }) {
       />
       <h2
         id={`chapter-${chapter.id}`}
-        className="absolute inset-x-4 bottom-3 font-serif text-3xl leading-tight tracking-tight text-stone-100 drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]"
+        className="absolute inset-x-4 bottom-3 font-serif text-3xl font-bold leading-tight tracking-tight text-stone-100 drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]"
       >
         {chapter.title}
       </h2>

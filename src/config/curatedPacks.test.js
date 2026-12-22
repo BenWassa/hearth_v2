@@ -15,7 +15,7 @@ describe('curated packs config', () => {
       version: 1,
       status: 'draft',
       title: 'Black Comedy Excellence',
-      credit: 'Curated by Black Comedy Excellence',
+      description: 'A celebration of Black comedy excellence.',
     });
     expect(pack.chapters).toHaveLength(6);
     expect(films).toHaveLength(50);

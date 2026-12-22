@@ -7,9 +7,7 @@ const PACKS = [
     version: 1,
     status: 'draft',
     title: 'Black Comedy Excellence',
-    description:
-      'Explore a selection of Black-led comedies and comedy-adjacent stories, from familiar favorites to films worth revisiting.',
-    credit: 'Curated by Black Comedy Excellence',
+    description: 'A celebration of Black comedy excellence.',
     chapters: [
       {
         id: 'roots-early-voices',

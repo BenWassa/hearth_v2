@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import Dialog from '../components/ui/Dialog.jsx';
 import SagaRow from '../components/cards/SagaRow.jsx';
 import SagaTile from '../components/cards/SagaTile.jsx';
@@ -70,23 +71,16 @@ const CollectionsBrowseView = ({
     >
       {worldId ? (
         <header
-          className={`absolute inset-x-0 top-0 z-20 flex items-center gap-2 px-3 pb-2 pt-[calc(var(--safe-top)+8px)] ${
+          className={`absolute inset-x-0 top-0 z-20 flex justify-end pb-2 pr-[calc(1rem+var(--safe-right))] pt-[max(1rem,calc(var(--safe-top)+0.5rem))] ${
             pastHero ? 'border-b border-stone-800 bg-stone-950' : ''
           }`}
         >
-          <IconButton
-            variant="overlay"
-            label="Back to Tonight"
-            onClick={onClose}
-          >
-            <span aria-hidden="true">←</span>
+          <IconButton variant="overlay" label="Close world" onClick={onClose}>
+            <X className="w-5 h-5" aria-hidden="true" />
           </IconButton>
         </header>
       ) : (
-        <header className="flex items-center gap-2 border-b border-stone-800 px-3 py-2">
-          <IconButton label="Back to Tonight" onClick={onClose}>
-            <span aria-hidden="true">←</span>
-          </IconButton>
+        <header className="flex items-center justify-between gap-2 border-b border-stone-800 px-3 py-2">
           <h1
             id="collections-heading"
             ref={heading}
@@ -95,6 +89,9 @@ const CollectionsBrowseView = ({
           >
             Collections
           </h1>
+          <IconButton label="Close collections" onClick={onClose}>
+            <X className="w-5 h-5" aria-hidden="true" />
+          </IconButton>
         </header>
       )}
       <div

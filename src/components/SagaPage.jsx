@@ -1,5 +1,5 @@
 import React, { useId, useState } from 'react';
-import { ArrowLeft, Play, Plus } from 'lucide-react';
+import { Play, Plus, X } from 'lucide-react';
 import useCollectionDetails from '../hooks/useCollectionDetails.js';
 import {
   buildSagaDetails,
@@ -46,13 +46,13 @@ const SagaHero = ({ backdrop, title, onClose }) => {
   const hasArt = Boolean(backdrop) && !imageFailed;
   return (
     <>
-      <header className="absolute inset-x-0 top-0 z-20 flex items-center gap-2 px-3 pb-2 pt-[calc(var(--safe-top)+8px)]">
+      <header className="absolute inset-x-0 top-0 z-20 flex justify-end pb-2 pr-[calc(1rem+var(--safe-right))] pt-[max(1rem,calc(var(--safe-top)+0.5rem))]">
         <IconButton
           label="Close collection"
           variant="overlay"
           onClick={onClose}
         >
-          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+          <X className="w-5 h-5" aria-hidden="true" />
         </IconButton>
       </header>
       {/* Natural 16:9 behind the status bar, never cropped into a strip. */}

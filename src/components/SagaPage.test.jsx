@@ -193,7 +193,9 @@ it('is a labelled dialog with a visible serif title and a close control', async 
   );
   expect(title.tagName).toBe('H1');
   expect(title.textContent).toBe('Test');
-  await act(async () => button('Close collection').click());
+  const close = button('Close collection');
+  expect(close.querySelector('svg.lucide-x')).not.toBeNull();
+  await act(async () => close.click());
   expect(onClose).toHaveBeenCalledTimes(1);
 });
 

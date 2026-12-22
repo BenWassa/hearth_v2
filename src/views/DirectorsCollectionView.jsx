@@ -161,7 +161,7 @@ const DirectorHero = ({ id, name, ready }) => {
             hasPortrait ? 'absolute inset-x-0 bottom-0 px-4 pb-5' : 'p-5'
           }
         >
-          <h2 className="font-serif text-[clamp(2rem,10vw,4rem)] font-semibold leading-[0.95] tracking-tight text-amber-300">
+          <h2 className="font-serif text-[clamp(2.25rem,11vw,4.5rem)] font-semibold leading-[0.95] tracking-tight text-stone-100">
             {name}
           </h2>
           <OptionalArt
@@ -537,7 +537,7 @@ const DirectorsCollectionView = ({
             />
             {watchNext.length > 0 && (
               <section aria-label="Watch Next">
-                <h3 className="font-serif text-5xl font-semibold leading-none text-amber-300">
+                <h3 className="font-serif text-3xl font-semibold leading-tight text-stone-100">
                   Watch Next
                 </h3>
                 <p className="mt-1 text-sm text-stone-400">
@@ -573,7 +573,7 @@ const DirectorsCollectionView = ({
               aria-label="Essentials"
               className="mt-8 border-t border-stone-800 pt-6"
             >
-              <h3 className="font-serif text-5xl font-semibold leading-none text-amber-300">
+              <h3 className="font-serif text-3xl font-semibold leading-tight text-stone-100">
                 Essentials
               </h3>
               <ol

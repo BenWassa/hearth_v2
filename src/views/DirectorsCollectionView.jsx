@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Plus } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 import useDirectorsHistory from '../app/useDirectorsHistory.js';
 import Dialog from '../components/ui/Dialog.jsx';
 import {
@@ -91,13 +91,32 @@ const renderDirectorCard = (entry) => {
 const portraitMask =
   'linear-gradient(to right, transparent, black 12%, black 88%, transparent), linear-gradient(to bottom, transparent, black 14%, black 52%, transparent 98%)';
 
+const DirectorsNavigation = ({ label, onBack, scrolled }) => (
+  <>
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-x-0 top-0 z-10 h-[calc(var(--safe-top)+4.5rem)] bg-gradient-to-b from-stone-950 via-stone-950/90 to-transparent transition-opacity motion-reduce:transition-none ${
+        scrolled ? 'opacity-100' : 'opacity-0'
+      }`}
+    />
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onBack}
+      className={`absolute right-[calc(1rem+var(--safe-right))] top-[max(1rem,calc(var(--safe-top)+0.5rem))] z-20 flex size-11 items-center justify-center rounded-full bg-stone-950/75 text-stone-100 ring-1 ring-stone-100/15 backdrop-blur ${focusRing}`}
+    >
+      <X className="h-5 w-5" aria-hidden="true" />
+    </button>
+  </>
+);
+
 const DirectorHero = ({ id, name }) => {
   const [portrait, setPortrait] = useState('pending');
   const base = `/assets/collections/legendary-directors/directors/${id}`;
   const portraitSrc = `${base}/portrait.webp`;
   const hasPortrait = portrait === 'loaded';
   return (
-    <div className={hasPortrait ? 'pb-7' : 'pb-7 pt-5'}>
+    <div className={hasPortrait ? 'pb-7' : 'pb-7 pt-16'}>
       <div
         className={`relative overflow-hidden ${
           hasPortrait ? '-mx-4' : 'rounded-2xl bg-stone-900'
@@ -139,7 +158,7 @@ const DirectorHero = ({ id, name }) => {
             hasPortrait ? 'absolute inset-x-0 bottom-0 px-4 pb-5' : 'p-5'
           }
         >
-          <h2 className="font-serif text-3xl leading-tight text-stone-100">
+          <h2 className="font-sans text-[clamp(2rem,10vw,4rem)] font-black leading-[0.9] tracking-tight text-stone-100">
             {name}
           </h2>
           <OptionalArt
@@ -260,6 +279,7 @@ const DirectorsCollectionView = ({
   const [posterFailed, setPosterFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveNotice, setSaveNotice] = useState('');
+  const [scrolled, setScrolled] = useState(false);
   const scrollRef = useRef(null);
   const headingRef = useRef(null);
   const directoryScroll = useRef(0);
@@ -316,8 +336,10 @@ const DirectorsCollectionView = ({
   }, [activeFilm?.providerId, retry]);
 
   useEffect(() => {
-    if (scrollRef.current)
+    if (scrollRef.current) {
       scrollRef.current.scrollTop = selected ? 0 : directoryScroll.current;
+      setScrolled(scrollRef.current.scrollTop > 0);
+    }
     if (!selected && openerRef.current) {
       requestAnimationFrame(() =>
         document
@@ -399,34 +421,19 @@ const DirectorsCollectionView = ({
     <Dialog
       onClose={back}
       aria-labelledby="directors-page-heading"
-      className="fixed inset-0 z-40 mx-auto flex max-w-md flex-col bg-stone-950 pt-[var(--safe-top)] pb-[var(--safe-bottom)]"
+      className="fixed inset-0 z-40 mx-auto flex max-w-md flex-col bg-stone-950 pb-[var(--safe-bottom)]"
     >
-      <header className="flex shrink-0 items-center gap-2 border-b border-stone-800/80 px-3 py-2">
-        <button
-          type="button"
-          aria-label={
-            activeFilm
-              ? 'Back to director'
-              : selected
-              ? 'Back to directors'
-              : 'Back to Tonight'
-          }
-          onClick={back}
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-stone-200 ${focusRing}`}
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </button>
-        <span className="min-w-0 truncate font-serif text-lg text-stone-100">
-          {activeFilm
-            ? selectedDirector?.name
-            : selected
-            ? 'The Directors'
-            : 'Collections'}
-        </span>
-      </header>
+      {!activeFilm && (
+        <DirectorsNavigation
+          label={selected ? 'Close director' : 'Close collection'}
+          onBack={back}
+          scrolled={scrolled}
+        />
+      )}
       <div
         ref={scrollRef}
-        className={`min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 ${
+        onScroll={(event) => setScrolled(event.currentTarget.scrollTop > 0)}
+        className={`min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-[var(--safe-top)] ${
           selected ? 'pb-12' : ''
         }`}
       >
@@ -440,13 +447,17 @@ const DirectorsCollectionView = ({
         </h1>
         {!selected && (
           <div className="flex h-full min-h-min flex-col">
-            <div className="shrink-0 border-b border-stone-800/80 pb-6 pt-9 [@media(max-height:720px)]:pb-3 [@media(max-height:720px)]:pt-4">
-              <p className="mb-3 text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-amber-300">
-                Curated collection
-              </p>
-              <h2 className="max-w-[18rem] font-serif text-4xl leading-tight tracking-tight text-stone-100">
-                The Directors
-              </h2>
+            <div className="shrink-0 border-b border-stone-800/80 pb-6 pt-16 [@media(max-height:720px)]:pb-3">
+              <div
+                aria-hidden="true"
+                className="font-sans text-[clamp(2rem,14.5vw,4rem)] font-black leading-[0.9] tracking-tight text-stone-100"
+              >
+                {catalog.title.split(' ').map((word) => (
+                  <span key={word} className="block">
+                    {word}
+                  </span>
+                ))}
+              </div>
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-stone-400">
                 Twelve filmmakers. A considered selection of their essential
                 films.
@@ -456,12 +467,6 @@ const DirectorsCollectionView = ({
               aria-label="Explore directors"
               className="flex flex-1 flex-col pt-6 [@media(max-height:720px)]:pt-3"
             >
-              <div className="mb-4 flex shrink-0 items-end justify-between [@media(max-height:720px)]:mb-2">
-                <h3 className="font-serif text-2xl text-stone-100">
-                  Explore filmmakers
-                </h3>
-                <span className="text-xs text-stone-400">12 profiles</span>
-              </div>
               <DepthCarousel
                 items={catalog.directors}
                 initialIndex={carouselIndex.current}
@@ -675,32 +680,20 @@ const DirectorsCollectionView = ({
             </section>
           </Dialog>
         )}
-        <footer
-          className={`mt-10 flex items-start gap-3 border-t border-stone-800/60 pt-5 text-xs leading-relaxed text-stone-400 ${
-            selected ? '' : 'pb-12'
-          }`}
-        >
-          <img src="/tmdb-logo.svg" alt="TMDB" className="mt-1 w-11 shrink-0" />
-          <span>
-            <span className="block font-semibold text-stone-400">Credits</span>
-            This product uses the TMDB API but is not endorsed or certified by
-            TMDB.
-            {SIGNATURE_CREDIT[selected] && (
-              <span className="mt-2 block text-[0.6875rem]">
-                Signature:{' '}
-                <a
-                  href={SIGNATURE_CREDIT[selected].url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline"
-                >
-                  {SIGNATURE_CREDIT[selected].by}
-                </a>
-                , {SIGNATURE_CREDIT[selected].licence}, via Wikimedia Commons
-              </span>
-            )}
-          </span>
-        </footer>
+        {SIGNATURE_CREDIT[selected] && (
+          <footer className="mt-10 border-t border-stone-800/60 pt-5 text-[0.6875rem] leading-relaxed text-stone-400">
+            Signature:{' '}
+            <a
+              href={SIGNATURE_CREDIT[selected].url}
+              target="_blank"
+              rel="noreferrer"
+              className="underline"
+            >
+              {SIGNATURE_CREDIT[selected].by}
+            </a>
+            , {SIGNATURE_CREDIT[selected].licence}, via Wikimedia Commons
+          </footer>
+        )}
       </div>
     </Dialog>
   );

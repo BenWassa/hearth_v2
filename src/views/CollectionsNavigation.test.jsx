@@ -90,7 +90,7 @@ it('opens any saga, preserves search and scroll through details, and reaches its
       (node) => node.getAttribute('aria-label') === 'Close collection',
     );
     if (closeSaga) await click(closeSaga);
-    await click(button('Back to Tonight'));
+    await click(button('Close collections'));
     expect(
       host.querySelector('[aria-labelledby="collections-heading"]'),
     ).toBeNull();

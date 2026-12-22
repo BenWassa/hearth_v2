@@ -3,12 +3,11 @@ import PackArt from './PackArt.jsx';
 import { loadFilms } from './filmMedia.js';
 import { keepCardInView } from './keepCardInView.js';
 
-const artClass =
-  'absolute inset-0 h-full w-full scale-110 object-cover object-left blur-[2px] brightness-50';
+const artClass = 'absolute inset-0 h-full w-full object-cover';
 const coverPositions = [
-  'left-[5%] top-[9%] -rotate-12',
-  'left-[17%] top-[5%] rotate-0',
-  'left-[30%] top-[9%] rotate-12',
+  'left-[5%] top-[12%] -rotate-12',
+  'left-[12%] top-[9%] rotate-0',
+  'left-[19%] top-[12%] rotate-12',
 ];
 
 function ThemeTile({ tile, posters, onSelect }) {
@@ -19,7 +18,7 @@ function ThemeTile({ tile, posters, onSelect }) {
         data-theme={tile.id}
         onClick={() => onSelect(tile.id)}
         onFocus={keepCardInView}
-        className="relative flex aspect-[4/3] min-h-11 w-full items-end overflow-hidden rounded-md border border-stone-800 bg-stone-900 p-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400"
+        className="relative flex aspect-video min-h-11 w-full items-end overflow-hidden rounded-md border border-stone-800 bg-stone-900 p-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400"
       >
         <PackArt
           key={tile.backdrop}
@@ -35,13 +34,13 @@ function ThemeTile({ tile, posters, onSelect }) {
             <PackArt
               key={film.id}
               src={posters[film.id]}
-              className={`absolute aspect-[2/3] w-[22%] rounded-sm object-cover shadow-lg shadow-stone-950/80 ${coverPositions[index]}`}
+              className={`absolute aspect-[2/3] w-[12%] rounded-sm object-cover shadow-lg shadow-stone-950/80 ${coverPositions[index]}`}
             />
           ))}
         </div>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/30 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/20 to-transparent"
         />
         <span className="relative">
           <span className="block font-serif text-2xl leading-tight text-stone-100">

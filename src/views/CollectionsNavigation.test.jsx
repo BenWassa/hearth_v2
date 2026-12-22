@@ -74,7 +74,7 @@ it.each(['system Back', 'in-app Back'])(
       );
       await afterBack(() => {
         if (method === 'system Back') window.history.back();
-        else host.querySelector('[aria-label="Back to Tonight"]').click();
+        else host.querySelector('[aria-label="Close collections"]').click();
       });
       expect(window.history.state.__hearthNavigation.depth).toBe(0);
       expect(host.querySelector('#collections-heading')).toBeNull();
@@ -222,7 +222,7 @@ it('restores the index on Forward while a rail World is open', async () => {
       'Collections',
     );
     await afterBack(() =>
-      host.querySelector('[aria-label="Back to Tonight"]').click(),
+      host.querySelector('[aria-label="Close collections"]').click(),
     );
     expect(host.querySelector('#collections-heading')).toBeNull();
   } finally {

@@ -230,7 +230,7 @@ it('opens a World directly from Tonight and returns there without an extra overv
     />,
   );
   expect(host.querySelector('h1').textContent).toBe('Star Wars');
-  await click(button('Tonight'));
+  await click(button('Close world'));
   expect(close).toHaveBeenCalledOnce();
 });
 
@@ -281,7 +281,7 @@ it('keeps standalone films, shorts and TV in separate World sections without fak
   expect(openItem).toHaveBeenCalledWith(items[0]);
 });
 
-it('offers only Back on a World page opened from Tonight, with no All collections shortcut', async () => {
+it('offers only Close on a World page opened from Tonight, with no All collections shortcut', async () => {
   await mount(
     <CollectionsBrowseView
       initialWorldId="marvel"
@@ -290,7 +290,7 @@ it('offers only Back on a World page opened from Tonight, with no All collection
       onOpenCollection={vi.fn()}
     />,
   );
-  expect(button('Back to Tonight')).toBeDefined();
+  expect(button('Close world')).toBeDefined();
   expect(button('All collections')).toBeUndefined();
 });
 

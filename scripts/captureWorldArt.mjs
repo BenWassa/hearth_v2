@@ -199,7 +199,7 @@ try {
         .count();
       if (!contentVisible) throw new Error(`No directly browsable content in ${id}`);
       const shortControls = await page
-        .locator('[data-shelf] > div button, [aria-label="Back to Tonight"]')
+        .locator('[data-shelf] > div button, [aria-label="Close world"]')
         .evaluateAll((nodes) =>
           nodes.filter((node) => node.getBoundingClientRect().height < 44).length,
         );

@@ -120,7 +120,7 @@ export default function CuratedPackPage({
       </IconButton>
       <div
         data-curated-scroller
-        className="min-h-0 flex-1 overflow-y-auto px-4 pb-10"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-10"
       >
         <header className="pb-6">
           <div className="relative -mx-4 flex aspect-[6/5] max-h-[28rem] items-end overflow-hidden bg-stone-900 px-4 pb-6">

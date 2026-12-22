@@ -368,3 +368,24 @@ it('retries failed details without adding and removes a broken modal poster', as
   expect(poster.isConnected).toBe(false);
   expect(onAddItem).not.toHaveBeenCalled();
 });
+
+it('shares only the opening portrait and releases its name on finish', async () => {
+  await mount();
+  const card = host.querySelector(`[data-director-card="${director.id}"] img`);
+  const start = vi.fn((update) => {
+    expect(card.style.viewTransitionName).toBe('director-portrait');
+    update();
+    return { finished: Promise.resolve() };
+  });
+  document.startViewTransition = start;
+  try {
+    await open();
+    expect(start).toHaveBeenCalledOnce();
+    expect(card.style.viewTransitionName).toBe('');
+    expect(
+      host.querySelector('img[src$="/portrait.webp"]').style.viewTransitionName,
+    ).toBe('director-portrait');
+  } finally {
+    delete document.startViewTransition;
+  }
+});

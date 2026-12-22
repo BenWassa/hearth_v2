@@ -3,10 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 const KEY = '__hearthDirectors';
 // Each layer shares Hearth's top-level view marker, so Back consumes only one
 // Directors layer while Tonight and its scroll container stay mounted.
-export default function useDirectorsHistory(onClose) {
+export default function useDirectorsHistory(onClose, changeStage) {
   const [stage, setStage] = useState(
     () => window.history.state?.[KEY] || { director: null, film: null },
   );
+  const update = useRef();
+  update.current = (next) => changeStage(stage, next, () => setStage(next));
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   const pending = useRef(false);
@@ -28,7 +30,7 @@ export default function useDirectorsHistory(onClose) {
     }
     const pop = (event) => {
       pending.current = false;
-      if (event.state?.[KEY]) setStage(event.state[KEY]);
+      if (event.state?.[KEY]) update.current(event.state[KEY]);
       else closeRef.current?.();
     };
     window.addEventListener('popstate', pop);
@@ -49,7 +51,7 @@ export default function useDirectorsHistory(onClose) {
       },
       '',
     );
-    setStage(next);
+    update.current(next);
   };
   const back = () => {
     if (pending.current) return;

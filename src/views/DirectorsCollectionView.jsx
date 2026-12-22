@@ -537,7 +537,7 @@ const DirectorsCollectionView = ({
             />
             {watchNext.length > 0 && (
               <section aria-label="Watch Next">
-                <h3 className="font-serif text-3xl font-semibold leading-tight text-stone-100">
+                <h3 className="font-serif text-2xl font-semibold leading-tight text-stone-100">
                   Watch Next
                 </h3>
                 <p className="mt-1 text-sm text-stone-400">
@@ -573,7 +573,7 @@ const DirectorsCollectionView = ({
               aria-label="Essentials"
               className="mt-8 border-t border-stone-800 pt-6"
             >
-              <h3 className="font-serif text-3xl font-semibold leading-tight text-stone-100">
+              <h3 className="font-serif text-2xl font-semibold leading-tight text-stone-100">
                 Essentials
               </h3>
               <ol

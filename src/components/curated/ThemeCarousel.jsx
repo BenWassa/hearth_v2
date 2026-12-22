@@ -4,11 +4,11 @@ import { loadFilms } from './filmMedia.js';
 import { keepCardInView } from './keepCardInView.js';
 
 const artClass =
-  'absolute inset-0 h-full w-full scale-110 object-cover blur-[2px] brightness-50';
+  'absolute inset-0 h-full w-full scale-110 object-cover object-left blur-[2px] brightness-50';
 const coverPositions = [
-  'right-[30%] top-[9%] -rotate-12',
-  'right-[17%] top-[5%] rotate-0',
-  'right-[5%] top-[9%] rotate-12',
+  'left-[5%] top-[9%] -rotate-12',
+  'left-[17%] top-[5%] rotate-0',
+  'left-[30%] top-[9%] rotate-12',
 ];
 
 function ThemeTile({ tile, posters, onSelect }) {
@@ -58,19 +58,12 @@ function ThemeTile({ tile, posters, onSelect }) {
   );
 }
 
-export default function ThemeCarousel({
-  chapters,
-  featured,
-  heroArt,
-  allFilmsLabel,
-  onSelect,
-  navRef,
-}) {
+export default function ThemeCarousel({ chapters, onSelect, navRef }) {
   const list = useRef(null);
   const [posters, setPosters] = useState({});
   const tiles = useMemo(
-    () => [
-      ...chapters.map((chapter) => ({
+    () =>
+      chapters.map((chapter) => ({
         id: chapter.id,
         title: chapter.title,
         count: `${chapter.films.length} films`,
@@ -78,14 +71,7 @@ export default function ThemeCarousel({
         fallback: chapter.art,
         films: chapter.films.slice(0, 3),
       })),
-      {
-        id: 'all-films',
-        title: allFilmsLabel,
-        backdrop: heroArt,
-        films: featured.slice(0, 3),
-      },
-    ],
-    [chapters, featured, heroArt, allFilmsLabel],
+    [chapters],
   );
 
   useEffect(() => {

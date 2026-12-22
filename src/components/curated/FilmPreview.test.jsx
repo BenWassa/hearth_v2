@@ -1,6 +1,7 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import FilmRail from './FilmRail.jsx';
 import CuratedPackPage from '../../views/CuratedPackPage.jsx';
 import { getMediaDetails } from '../../services/mediaApi/client.js';
 
@@ -39,7 +40,7 @@ let root,
   host,
   observers,
   id = 800000;
-const mount = async () => {
+const mount = async ({ grid = false } = {}) => {
   const films = Array.from({ length: 5 }, (_, i) => ({
     id: `film-${i}`,
     title: `Film ${i}`,
@@ -51,13 +52,23 @@ const mount = async () => {
     art: { hero: '/pack-hero.webp' },
     featuredIds: [films[0].id],
     chapters: [
-      { id: 'one', title: 'One', films: films.slice(0, 3) },
+      {
+        id: 'one',
+        title: 'One',
+        heroArt: '/one-hero.webp',
+        art: '/one.webp',
+        films: films.slice(0, 3),
+      },
       { id: 'two', title: 'Two', films: [films[0], ...films.slice(3)] },
     ],
   };
   await act(async () =>
     root.render(
-      <CuratedPackPage pack={pack} onClose={vi.fn()} onAddItem={vi.fn()} />,
+      grid ? (
+        <FilmRail films={films} label="Grid films" onOpen={vi.fn()} grid />
+      ) : (
+        <CuratedPackPage pack={pack} onClose={vi.fn()} onAddItem={vi.fn()} />
+      ),
     ),
   );
   return films;
@@ -173,11 +184,9 @@ it('retains programme cards on failure, missing posters and image errors', async
   await act(async () => image.dispatchEvent(new Event('error')));
   expect(image.isConnected).toBe(false);
 });
-it('opens from grid posters, traps focus, closes with Escape and Back, restores focus without closing the pack', async () => {
+it('opens from chapter posters, traps focus, closes with Escape and Back, restores focus without closing the pack', async () => {
   await mount();
-  const tile = host.querySelector(
-    '[aria-labelledby="curated-all-heading"] button',
-  );
+  const tile = filmList('One films').querySelector('button');
   await click(tile);
   const close = host.querySelector('[aria-label="Close film details"]');
   expect(document.activeElement).toBe(close);
@@ -221,9 +230,7 @@ it('opens from grid posters, traps focus, closes with Escape and Back, restores 
 it('shows an unavailable detail state and closes using the named close button', async () => {
   getMediaDetails.mockRejectedValue(new Error('offline'));
   await mount();
-  const tile = host.querySelector(
-    '[aria-labelledby="curated-all-heading"] button',
-  );
+  const tile = filmList('One films').querySelector('button');
   await click(tile);
   expect(host.textContent).toContain('Film details are unavailable right now.');
   await act(async () => {
@@ -241,9 +248,7 @@ it('shows an unavailable detail state and closes using the named close button', 
 it('shows text only as a poster fallback and keeps each rail button focusable', async () => {
   await mount();
   const rails = host.querySelectorAll('ul[aria-label]');
-  const grid = filmList('All 5 films');
-  expect(grid.querySelectorAll('button')).toHaveLength(5);
-  expect([...rails]).toContain(grid);
+  expect(rails).toHaveLength(3);
   const tile = filmList('One films').querySelector('button');
   tile.focus();
   await intersect(filmList('One films'));
@@ -269,12 +274,10 @@ it('shows text only as a poster fallback and keeps each rail button focusable', 
   expectNoWrites();
 });
 
-it('deduplicates grid posters in chapter order and retries nearby cards online', async () => {
+it('preserves grid poster order and retries nearby cards online', async () => {
   getMediaDetails.mockRejectedValueOnce(new Error('offline'));
-  const films = await mount();
-  const cards = [
-    ...host.querySelectorAll('[aria-labelledby="curated-all-heading"] li'),
-  ];
+  const films = await mount({ grid: true });
+  const cards = [...filmList('Grid films').children];
   expect(cards.map((card) => card.querySelector('button').ariaLabel)).toEqual(
     films.map((film) => `${film.title} (${film.year})`),
   );
@@ -327,8 +330,8 @@ it('retries grid failures when the connection returns before the batch settles',
         finishRequest = resolve;
       }),
   );
-  const films = await mount();
-  const [failedCard, pendingCard] = filmList('All 5 films').children;
+  const films = await mount({ grid: true });
+  const [failedCard, pendingCard] = filmList('Grid films').children;
   await act(async () => {
     observerFor(failedCard).callback([
       { isIntersecting: true, target: failedCard },
@@ -345,17 +348,19 @@ it('retries grid failures when the connection returns before the batch settles',
   expect(failedCard.querySelector('img')).not.toBeNull();
 });
 
-it('loads decorative theme covers near the carousel and preserves the all-films backdrop', async () => {
+it('loads decorative theme covers near the carousel and preserves chapter backdrop fallback', async () => {
   const films = await mount();
   const carousel = host.querySelector('nav ul');
-  const [firstTile, , allTile] = carousel.querySelectorAll('button');
+  const [firstTile, secondTile] = carousel.querySelectorAll('button');
   expect(observerFor(carousel).options.root).toBe(
     host.querySelector('[data-curated-scroller]'),
   );
-  expect(firstTile.querySelector('img')).toBeNull();
-  expect(allTile.querySelector('img').getAttribute('src')).toBe(
-    '/pack-hero.webp',
-  );
+  const backdrop = firstTile.querySelector('img');
+  expect(backdrop.getAttribute('src')).toBe('/one-hero.webp');
+  await act(async () => backdrop.dispatchEvent(new Event('error')));
+  const fallback = firstTile.querySelector('img');
+  expect(fallback.getAttribute('src')).toBe('/one.webp');
+  expect(fallback.classList.contains('object-left')).toBe(true);
   expect(getMediaDetails).not.toHaveBeenCalled();
   await intersect(carousel);
   expect(
@@ -364,7 +369,9 @@ it('loads decorative theme covers near the carousel and preserves the all-films 
   const covers = firstTile.querySelectorAll('[aria-hidden="true"] img');
   expect(covers).toHaveLength(3);
   expect([...covers].every((image) => image.alt === '')).toBe(true);
-  expect(allTile.querySelectorAll('[aria-hidden="true"] img')).toHaveLength(1);
+  expect(secondTile.querySelectorAll('[aria-hidden="true"] img')).toHaveLength(
+    3,
+  );
   await act(async () => covers[0].dispatchEvent(new Event('error')));
   expect(covers[0].isConnected).toBe(false);
   expect(firstTile.textContent).toBe('One3 films');

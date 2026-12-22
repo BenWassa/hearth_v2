@@ -68,15 +68,18 @@ it('shows a pack with an empty library, closes via real Back and restores scroll
     const scroller = host.querySelector('.overflow-y-auto');
     scroller.scrollTop = 240;
     await click(tile);
-    expect(host.querySelector('#curated-pack-heading').textContent).toBe(
-      'Black Comedy Excellence',
-    );
+    expect(
+      host.querySelector('#curated-pack-heading').getAttribute('aria-label'),
+    ).toBe('Black Comedy Excellence');
     expect(document.activeElement).toBe(
       host.querySelector('#curated-pack-heading'),
     );
-    expect(host.querySelector('#curated-all-heading').textContent).toBe(
-      'All 50 films',
-    );
+    expect(
+      [...host.querySelectorAll('#curated-pack-heading span')].map(
+        (word) => word.textContent,
+      ),
+    ).toEqual(['Black', 'Comedy', 'Excellence']);
+    expect(host.querySelector('#curated-all-heading')).toBeNull();
     // Only optional pack artwork may appear; no provider film posters yet.
     const imageSources = [
       ...host.querySelectorAll('[data-curated-scroller] img'),
@@ -87,7 +90,7 @@ it('shows a pack with an empty library, closes via real Back and restores scroll
       ),
     ).toBe(true);
     expect(
-      host.querySelectorAll('[aria-labelledby="curated-all-heading"] li'),
+      host.querySelectorAll('[aria-labelledby^="chapter-"] li'),
     ).toHaveLength(50);
     const themes = host.querySelector('nav[aria-label="Collection chapters"]');
     const chapterButton = [...themes.querySelectorAll('button')].find(
@@ -103,12 +106,8 @@ it('shows a pack with an empty library, closes via real Back and restores scroll
       ),
     );
     expect(document.activeElement).toBe(chapterButton);
-    const allFilmsTile = [...themes.querySelectorAll('button')].at(-1);
-    expect(allFilmsTile.textContent).toBe('All 50 films');
-    await click(allFilmsTile);
-    expect(document.activeElement.getAttribute('aria-labelledby')).toBe(
-      'curated-all-heading',
-    );
+    expect(themes.querySelectorAll('button')).toHaveLength(6);
+    expect(themes.querySelector('[data-theme="all-films"]')).toBeNull();
     expect(window.history.state.__hearthNavigation).toEqual({
       view: 'tonight',
       depth: 1,

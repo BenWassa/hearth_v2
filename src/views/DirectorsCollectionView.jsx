@@ -64,14 +64,19 @@ const renderDirectorCard = (entry, ready) => {
   const base = `/assets/collections/legendary-directors/directors/${entry.id}`;
   return (
     <>
-      <OptionalArt
-        ready={ready}
-        src={`${base}/portrait.webp`}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_20%]"
-        filter={landingPortraitFilter}
+      <span
+        data-portrait-frame
+        className="pointer-events-none absolute inset-0 block"
       >
-        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-stone-950 from-10% via-stone-950/80 via-35% to-transparent to-75%" />
-      </OptionalArt>
+        <OptionalArt
+          ready={ready}
+          src={`${base}/portrait.webp`}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_20%]"
+          filter={landingPortraitFilter}
+        >
+          <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-stone-950 from-10% via-stone-950/80 via-35% to-transparent to-75%" />
+        </OptionalArt>
+      </span>
       <span className="absolute inset-x-0 bottom-0 block p-5">
         <span className="block font-serif text-3xl leading-tight tracking-tight text-stone-100">
           {entry.name}
@@ -135,27 +140,36 @@ const DirectorHero = ({ id, name, ready }) => {
             />
           </span>
         )}
-        {portrait !== 'failed' && (
-          <img
-            src={portraitSrc}
-            alt=""
-            onLoad={() => setPortrait('loaded')}
-            onError={() => setPortrait('failed')}
-            style={{
-              viewTransitionName: 'director-portrait',
-              WebkitMaskImage: portraitMask,
-              WebkitMaskComposite: 'source-in',
-              maskImage: portraitMask,
-              maskComposite: 'intersect',
-            }}
-            className={`pointer-events-none relative aspect-[4/5] w-full object-cover object-top ${
-              hasPortrait ? '' : 'hidden'
-            }`}
-          />
-        )}
-        {hasPortrait && (
-          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-stone-950 via-stone-950/65 to-transparent" />
-        )}
+        <div
+          data-portrait-frame
+          className="relative"
+          style={
+            hasPortrait
+              ? { viewTransitionName: 'director-portrait' }
+              : undefined
+          }
+        >
+          {portrait !== 'failed' && (
+            <img
+              src={portraitSrc}
+              alt=""
+              onLoad={() => setPortrait('loaded')}
+              onError={() => setPortrait('failed')}
+              style={{
+                WebkitMaskImage: portraitMask,
+                WebkitMaskComposite: 'source-in',
+                maskImage: portraitMask,
+                maskComposite: 'intersect',
+              }}
+              className={`pointer-events-none relative aspect-[4/5] w-full object-cover object-top ${
+                hasPortrait ? '' : 'hidden'
+              }`}
+            />
+          )}
+          {hasPortrait && (
+            <span className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-stone-950 via-stone-950/65 to-transparent" />
+          )}
+        </div>
         <div
           className={
             hasPortrait ? 'absolute inset-x-0 bottom-0 px-4 pb-5' : 'p-5'
@@ -280,14 +294,15 @@ const DirectorsCollectionView = ({
     const id = from.director || to.director;
     const cardImage = () =>
       scrollRef.current?.querySelector(
-        `[data-director-card="${id}"] img[src$="/portrait.webp"]`,
+        `[data-director-card="${id}"] [data-portrait-frame]`,
       );
     const reduced = window.matchMedia?.(
       '(prefers-reduced-motion: reduce)',
     ).matches;
     let card = cardImage();
     const source =
-      card || scrollRef.current?.querySelector('img[src$="/portrait.webp"]');
+      card?.querySelector('img') ||
+      scrollRef.current?.querySelector('img[src$="/portrait.webp"]');
     // Both surfaces use the same asset. Keep it visible through the remount.
     loadedPortrait.current = source?.naturalWidth ? id : null;
     if (card && !reduced) card.style.viewTransitionName = 'director-portrait';

@@ -360,7 +360,7 @@ it('loads decorative theme covers near the carousel and preserves chapter backdr
   await act(async () => backdrop.dispatchEvent(new Event('error')));
   const fallback = firstTile.querySelector('img');
   expect(fallback.getAttribute('src')).toBe('/one.webp');
-  expect(fallback.classList.contains('object-left')).toBe(true);
+  expect(fallback.classList.contains('object-cover')).toBe(true);
   expect(getMediaDetails).not.toHaveBeenCalled();
   await intersect(carousel);
   expect(

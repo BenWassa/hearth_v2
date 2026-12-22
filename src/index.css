@@ -150,26 +150,27 @@ body {
   }
 }
 ::view-transition-group(director-portrait) {
-  animation-duration: 420ms;
-  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
   overflow: clip;
 }
+/* Card frame and hero frame (photo + its fade) crossfade while the group morphs. */
 ::view-transition-old(director-portrait),
 ::view-transition-new(director-portrait) {
-  animation: none;
-  mix-blend-mode: normal;
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
   height: 100%;
   object-fit: cover;
 }
 :root:has(#directors-page-heading)::view-transition-old(root) {
-  animation: director-out 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation: director-out 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 :root:has(#directors-page-heading)::view-transition-new(root) {
-  animation: director-in 260ms cubic-bezier(0.23, 1, 0.32, 1) 120ms both;
+  animation: director-in 360ms cubic-bezier(0.23, 1, 0.32, 1) 180ms both;
 }
 @media (prefers-reduced-motion: reduce) {
   /* Keep the portrait in the root snapshot so it fades in place. */
-  #directors-page-heading ~ * img[src$='/portrait.webp'] {
+  #directors-page-heading ~ * [data-portrait-frame] {
     view-transition-name: none !important;
   }
   :root:has(#directors-page-heading)::view-transition-group(root),

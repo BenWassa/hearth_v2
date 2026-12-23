@@ -46,7 +46,13 @@ const slideDistances = (api) => {
   return distances;
 };
 
-const DepthCarousel = ({ items, renderItem, onOpen, initialIndex = 0 }) => {
+const DepthCarousel = ({
+  items,
+  renderItem,
+  onOpen,
+  initialIndex = 0,
+  turnTo,
+}) => {
   const [reduced] = useState(reducedMotion);
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: items.length > 2,
@@ -140,6 +146,11 @@ const DepthCarousel = ({ items, renderItem, onOpen, initialIndex = 0 }) => {
     moveFocus.current = focus;
     emblaApi.scrollTo(next, reduced);
   };
+
+  // A new `turnTo` object asks the wheel to turn to that director.
+  useEffect(() => {
+    if (turnTo && emblaApi) emblaApi.scrollTo(turnTo.index, reduced);
+  }, [turnTo, emblaApi, reduced]);
 
   const onKeyDown = (event) => {
     const targets = {

@@ -6,7 +6,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { Plus, X } from 'lucide-react';
+import { Plus, Search, X } from 'lucide-react';
 import { flushSync } from 'react-dom';
 import useDirectorsHistory from '../app/useDirectorsHistory.js';
 import Dialog from '../components/ui/Dialog.jsx';
@@ -19,6 +19,7 @@ import catalog from '../config/directorEssentials.json';
 import { loadFilm, retryWhenOnline } from '../components/curated/filmMedia.js';
 import { getMediaDetails } from '../services/mediaApi/client.js';
 import DirectorsSplash from '../components/directors/DirectorsSplash.jsx';
+import DirectorFinder from '../components/directors/DirectorFinder.jsx';
 import DepthCarousel from '../components/directors/DepthCarousel.jsx';
 
 const COUNT_WORDS = { 12: 'Twelve', 15: 'Fifteen' };
@@ -177,7 +178,7 @@ const renderDirectorCard = (entry, ready) => {
 const portraitMask =
   'linear-gradient(to right, transparent, black 12%, black 88%, transparent), linear-gradient(to bottom, transparent, black 14%, black 52%, transparent 98%)';
 
-const DirectorsNavigation = ({ label, onBack, scrolled }) => (
+const DirectorsNavigation = ({ label, onBack, onFind, scrolled }) => (
   <>
     <div
       aria-hidden="true"
@@ -185,6 +186,17 @@ const DirectorsNavigation = ({ label, onBack, scrolled }) => (
         scrolled ? 'opacity-100' : 'opacity-0'
       }`}
     />
+    {onFind && (
+      <button
+        type="button"
+        data-director-fade="chrome"
+        aria-label="Find a director"
+        onClick={onFind}
+        className={`absolute right-[calc(4.25rem+var(--safe-right))] top-[max(1rem,calc(var(--safe-top)+0.5rem))] z-20 flex size-11 items-center justify-center rounded-full bg-stone-950/75 text-stone-100 ring-1 ring-stone-100/15 backdrop-blur ${focusRing}`}
+      >
+        <Search className="h-5 w-5" aria-hidden="true" />
+      </button>
+    )}
     <button
       type="button"
       data-director-fade="chrome"
@@ -485,6 +497,8 @@ const DirectorsCollectionView = ({
   const activeFilm = stage.film;
   const carouselIndex = useRef(0);
   const [expanded, setExpanded] = useState(false);
+  const [finding, setFinding] = useState(false);
+  const [turnTo, setTurnTo] = useState(null);
   const focusFirstRevealed = useRef(false);
   const [preview, setPreview] = useState(null);
   const [previewLoading, setPreviewLoading] = useState(false);
@@ -666,6 +680,7 @@ const DirectorsCollectionView = ({
         <DirectorsNavigation
           label={selected ? 'Close director' : 'Close collection'}
           onBack={back}
+          onFind={!selected && !splash ? () => setFinding(true) : undefined}
           scrolled={scrolled}
         />
       )}
@@ -743,6 +758,7 @@ const DirectorsCollectionView = ({
                 items={catalog.directors}
                 initialIndex={carouselIndex.current}
                 onOpen={openDirector}
+                turnTo={turnTo}
                 renderItem={(entry) =>
                   renderDirectorCard(entry, loadedPortrait.current === entry.id)
                 }
@@ -858,6 +874,17 @@ const DirectorsCollectionView = ({
               </p>
             </section>
           </>
+        )}
+        {finding && !selected && (
+          <DirectorFinder
+            directors={catalog.directors}
+            onClose={() => setFinding(false)}
+            onPick={(index) => {
+              carouselIndex.current = index;
+              setFinding(false);
+              setTurnTo({ index });
+            }}
+          />
         )}
         {selected && activeFilm && (
           <Dialog

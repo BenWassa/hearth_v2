@@ -1182,9 +1182,7 @@
             "tomatometer": 98,
             "reviews": 58
           },
-          "flags": [
-            "documentary"
-          ]
+          "flags": ["documentary"]
         },
         {
           "rank": 3,

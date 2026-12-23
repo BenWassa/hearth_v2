@@ -624,6 +624,14 @@ const DirectorsCollectionView = ({
   }, [selected]);
 
   const heading = selectedDirector?.name || catalog.title;
+  const scoresRead = new Date(
+    selectedDirector?.scoresReadOn || catalog.scoresReadOn,
+  ).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
   const introFirst = `${
     COUNT_WORDS[catalog.directors.length] ?? catalog.directors.length
   } filmmakers.`;
@@ -846,7 +854,7 @@ const DirectorsCollectionView = ({
                 </button>
               )}
               <p className="mt-5 text-xs text-stone-400">
-                Scores from IMDb and Rotten Tomatoes, read 13 Nov 2026
+                Scores from IMDb and Rotten Tomatoes, read {scoresRead}
               </p>
             </section>
           </>

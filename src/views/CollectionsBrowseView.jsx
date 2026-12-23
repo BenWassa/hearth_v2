@@ -151,7 +151,7 @@ const CollectionsBrowseView = ({
                     The Directors
                   </span>
                   <span className="block text-xs text-stone-400">
-                    Explore twelve filmmakers and their films
+                    Explore fifteen filmmakers and their films
                   </span>
                 </span>
                 <span aria-hidden="true" className="text-amber-300">

@@ -59,7 +59,7 @@ const pop = async (state) =>
     window.history.replaceState(state, '');
     window.dispatchEvent(new PopStateEvent('popstate', { state }));
   });
-it('shows exactly the approved twelve in an accessible swipeable directory without writes', async () => {
+it('shows exactly the approved fifteen in an accessible swipeable directory without writes', async () => {
   const onAddItem = vi.fn();
   await mount({ onAddItem });
   expect(
@@ -67,9 +67,7 @@ it('shows exactly the approved twelve in an accessible swipeable directory witho
       (el) => el.dataset.directorCard,
     ),
   ).toEqual(catalog.directors.map((d) => d.id));
-  expect(host.textContent).not.toMatch(
-    /Nolan|Tarantino|Campion|Coppola|Anderson|Spike Lee/,
-  );
+  expect(host.textContent).not.toMatch(/Campion|Anderson|Spike Lee/);
   const cards = host.querySelectorAll('[data-director-card]');
   cards[0].focus();
   await act(async () =>
@@ -92,7 +90,7 @@ it('shows the carousel as the only directory, with no dots', async () => {
   expect(host.querySelector('footer')).toBeNull();
   expect(button('Carousel (trial)')).toBeUndefined();
   expect(host.querySelector('[aria-label="Choose a director"]')).toBeNull();
-  expect(host.querySelectorAll('[data-director-card]')).toHaveLength(12);
+  expect(host.querySelectorAll('[data-director-card]')).toHaveLength(15);
 });
 
 it('restores the opened director to the front on Back', async () => {

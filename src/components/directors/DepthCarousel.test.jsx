@@ -50,14 +50,16 @@ const key = (name) =>
     ),
   );
 
-it('renders all twelve names and gives only the front card a tab stop', () => {
+it('renders all fifteen names and gives only the front card a tab stop', () => {
   expect(
     [...host.querySelectorAll('[data-director-card]')].map(
       (el) => el.textContent,
     ),
   ).toEqual(directors.map(({ name }) => name));
   expect(front()).toBe(card(0));
-  expect(card(0).getAttribute('aria-label')).toBe('Akira Kurosawa, 1 of 12');
+  expect(card(0).getAttribute('aria-label')).toBe(
+    `Akira Kurosawa, 1 of ${directors.length}`,
+  );
   expect(
     host.querySelectorAll('[data-director-card][tabindex="0"]'),
   ).toHaveLength(1);
@@ -68,7 +70,7 @@ it('moves the front card and keyboard focus with Right, Left, End and Home', asy
   for (const [name, index] of [
     ['ArrowRight', 1],
     ['ArrowLeft', 0],
-    ['End', 11],
+    ['End', directors.length - 1],
     ['Home', 0],
   ]) {
     await key(name);
@@ -156,16 +158,19 @@ it('jumps without animation and settles one at a time when reduced motion is pre
 
 it('wraps across the ends and updates the hidden position counter', async () => {
   const counter = host.querySelector('p[aria-hidden="true"]');
-  expect(counter.textContent).toBe('01 / 12');
+  expect(counter.textContent).toBe(`01 / ${directors.length}`);
   card(0).focus();
 
   await key('ArrowLeft');
-  expect(front()).toBe(card(11));
-  expect(counter.textContent).toBe('12 / 12');
+  expect(front()).toBe(card(directors.length - 1));
+  expect(counter.textContent).toBe(`${directors.length} / ${directors.length}`);
   await click(front());
-  expect(onOpen).toHaveBeenCalledExactlyOnceWith(directors[11], card(11));
+  expect(onOpen).toHaveBeenCalledExactlyOnceWith(
+    directors[directors.length - 1],
+    card(directors.length - 1),
+  );
 
   await key('ArrowRight');
   expect(front()).toBe(card(0));
-  expect(counter.textContent).toBe('01 / 12');
+  expect(counter.textContent).toBe(`01 / ${directors.length}`);
 });

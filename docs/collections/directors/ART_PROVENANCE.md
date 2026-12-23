@@ -55,3 +55,15 @@ Paths above are relative to `public/assets/collections/legendary-directors/direc
 ## Directors entry splash background (2026-12-22)
 
 `splash.webp` (900x1350, 2:3) is the same owner-generated lens image as the cover, exported from the untitled master (`cover-master.png`) so the title can be live text that animates. Used only by the Directors entry splash.
+
+## Nolan, Tarantino, Coppola — added 2026-12-22
+
+Portraits (1200×1800 WebP) and signatures (public-domain SVGs from Wikimedia Commons) were staged in `art-source/legendary-directors/new-three/`; full source URLs, credits and read dates are in the `SOURCES.md` there (outside the repo).
+
+| Director | Portrait | Notes |
+|---|---|---|
+| Christopher Nolan | Philip Romano, Wikimedia Commons, CC BY-SA 4.0 | Small bit of backdrop lettering at the top |
+| Quentin Tarantino | Siebbi, Berlin Film Festival 2009, CC BY 3.0 | Slightly soft; the sharper 2015 shot has a microphone in frame |
+| Francis Ford Coppola | Bernard Gotfryd, 1973, Library of Congress, public domain | Colour 1970s slide, cropped to 2:3 |
+
+Essential 10 lists follow the documented ranking method; scores were read 22 Dec 2026 (stored per director as `scoresReadOn`). Nolan's list includes The Odyssey (2026) at rank 2 on its current scores — confirm it belongs.

@@ -33,16 +33,16 @@
 }
 
 [data-curated-scroller] [data-reveal='poster'] {
-  --reveal-from: translateY(12px) scale(0.95);
-  transition-delay: 250ms;
+  --reveal-from: translateY(12px) scale(0.9);
+  transition-delay: 700ms;
 }
 
 [data-curated-scroller] :last-child > [data-reveal='poster'] {
-  transition-delay: 320ms;
+  transition-delay: 880ms;
 }
 
 [data-curated-scroller] [data-reveal='rail'] {
-  transition-delay: 450ms;
+  transition-delay: 1400ms;
 }
 
 [data-curated-scroller] [data-revealed='false'] [data-reveal] {

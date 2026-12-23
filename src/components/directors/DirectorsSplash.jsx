@@ -5,7 +5,7 @@ const swap = 2800; // the title has landed: caps swap to the real heading
 const light = 3750; // after a short pause, the heading switches on
 const bulbMs = 700;
 // One piece at a time: the light, a beat, the subtitle, time to read it, then the wheel.
-const details = light + bulbMs + 1000;
+const details = light + bulbMs + 500;
 const wordMs = 150; // gap between words
 const sentenceMs = 450; // extra beat between the two sentences
 const readMs = 700; // time to read the subtitle before the wheel spins in

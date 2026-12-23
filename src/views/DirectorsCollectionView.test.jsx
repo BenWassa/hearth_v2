@@ -76,7 +76,17 @@ it('shows exactly the approved fifteen in an accessible swipeable directory with
     ),
   );
   expect(document.activeElement).toBe(cards[1]);
-  expect(getMediaDetails).not.toHaveBeenCalled();
+  // The wheel only warms the first three films of the directors around the
+  // front card (here the last, first, second, and one ahead of the move).
+  const n = catalog.directors.length;
+  const warmed = [n - 1, 0, 1, 2, 3].flatMap((index) =>
+    catalog.directors[index].films.slice(0, 3).map((f) => String(f.tmdbId)),
+  );
+  const asked = getMediaDetails.mock.calls.map(
+    ([{ providerId }]) => providerId,
+  );
+  expect(asked.every((id) => warmed.includes(id))).toBe(true);
+  expect(new Set(asked).size).toBe(asked.length);
   expect(onAddItem).not.toHaveBeenCalled();
 });
 it('shows the carousel as the only directory, with no dots', async () => {

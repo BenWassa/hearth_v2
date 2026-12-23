@@ -16,7 +16,11 @@ import {
   toWatchlistPayload,
 } from '../components/curated/watchlistFilm.js';
 import catalog from '../config/directorEssentials.json';
-import { loadFilm, retryWhenOnline } from '../components/curated/filmMedia.js';
+import {
+  loadFilm,
+  prefetchFilms,
+  retryWhenOnline,
+} from '../components/curated/filmMedia.js';
 import { getMediaDetails } from '../services/mediaApi/client.js';
 import DirectorsSplash from '../components/directors/DirectorsSplash.jsx';
 import DirectorFinder from '../components/directors/DirectorFinder.jsx';
@@ -586,6 +590,27 @@ const DirectorsCollectionView = ({
       ?.focus({ preventScroll: true });
   }, [expanded]);
 
+  // Warm the first three films of the front director and both neighbours, plus
+  // one more in the direction the wheel is travelling.
+  const warmWheel = useCallback((index, direction) => {
+    const { directors } = catalog;
+    const spots = [0, -1, 1];
+    if (direction) spots.push(2 * direction);
+    spots.forEach((offset, i) => {
+      const entry =
+        directors[(index + offset + directors.length) % directors.length];
+      prefetchFilms(entry.films.slice(0, 3), { low: i > 0 });
+    });
+  }, []);
+  // Opening a director: the first three now, the rest straight after.
+  useEffect(() => {
+    if (!selected) return;
+    const entry = catalog.directors.find((d) => d.id === selected);
+    if (!entry) return;
+    prefetchFilms(entry.films.slice(0, 3), { low: false });
+    prefetchFilms(entry.films.slice(3));
+  }, [selected]);
+
   const openDirector = (entry) => {
     if (transition.current) return;
     carouselIndex.current = catalog.directors.indexOf(entry);
@@ -759,6 +784,7 @@ const DirectorsCollectionView = ({
                 initialIndex={carouselIndex.current}
                 onOpen={openDirector}
                 turnTo={turnTo}
+                onActiveChange={warmWheel}
                 renderItem={(entry) =>
                   renderDirectorCard(entry, loadedPortrait.current === entry.id)
                 }

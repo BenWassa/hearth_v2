@@ -39,3 +39,29 @@ it('retries once when the connection comes back, and can be cancelled', async ()
   window.dispatchEvent(new Event('online'));
   expect(cancelled).not.toHaveBeenCalled();
 });
+
+it('serves a film someone needs before films only being guessed at', async () => {
+  const { loadFilm, prefetchFilms } = await import('./filmMedia.js');
+  getMediaDetails.mockReset();
+  const order = [];
+  const release = [];
+  getMediaDetails.mockImplementation(({ providerId }) => {
+    order.push(providerId);
+    return new Promise((resolve) =>
+      release.push(() =>
+        resolve({ provider: 'tmdb', providerId, type: 'movie' }),
+      ),
+    );
+  });
+  const ids = [701, 702, 703, 704, 705];
+  // Three guesses fill every slot, two more guesses wait, then one is needed.
+  prefetchFilms(ids.slice(0, 5).map((tmdbId) => ({ tmdbId })));
+  const needed = loadFilm({ tmdbId: 705 });
+  expect(order).toEqual(['701', '702', '703']);
+  release.splice(0).forEach((done) => done());
+  await Promise.resolve();
+  await new Promise((r) => setTimeout(r, 0));
+  expect(order.slice(3)).toEqual(['705', '704']);
+  release.splice(0).forEach((done) => done());
+  expect((await needed)?.providerId).toBe('705');
+});

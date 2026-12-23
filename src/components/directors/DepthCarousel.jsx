@@ -52,6 +52,7 @@ const DepthCarousel = ({
   onOpen,
   initialIndex = 0,
   turnTo,
+  onActiveChange,
 }) => {
   const [reduced] = useState(reducedMotion);
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -129,6 +130,15 @@ const DepthCarousel = ({
         .off('pointerDown', onPointerDown);
     };
   }, [emblaApi, paint]);
+
+  const last = useRef(initialIndex);
+  useEffect(() => {
+    const step = (active - last.current + count) % count;
+    // +1 means the wheel moved towards the next director, -1 towards the previous.
+    const direction = step === 0 ? 0 : step <= count / 2 ? 1 : -1;
+    last.current = active;
+    onActiveChange?.(active, direction);
+  }, [active, count, onActiveChange]);
 
   useLayoutEffect(() => {
     if (!moveFocus.current) return;

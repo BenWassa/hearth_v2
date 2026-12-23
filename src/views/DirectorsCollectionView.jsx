@@ -612,6 +612,12 @@ const DirectorsCollectionView = ({
     }
   };
 
+  // The cover splash plays once, on the first landing, not after each director.
+  const [splash, setSplash] = useState(true);
+  useEffect(() => {
+    if (selected) setSplash(false);
+  }, [selected]);
+
   const heading = selectedDirector?.name || catalog.title;
   const films = useMemo(
     () =>
@@ -657,10 +663,25 @@ const DirectorsCollectionView = ({
           {heading}
         </h1>
         {!selected && (
-          <div className="flex h-full min-h-min flex-col">
+          <div
+            className={`flex h-full min-h-min flex-col ${
+              splash ? 'directors-splash' : ''
+            }`}
+          >
+            {splash && (
+              <img
+                src="/assets/collections/legendary-directors/cover.webp"
+                alt=""
+                aria-hidden="true"
+                onError={(event) => {
+                  event.currentTarget.hidden = true;
+                }}
+                className="directors-splash-art pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-0"
+              />
+            )}
             <div
               data-director-fade
-              className="shrink-0 border-b border-stone-800/80 pb-6 pt-16 [@media(max-height:720px)]:pb-3"
+              className="directors-splash-title shrink-0 border-b border-stone-800/80 pb-6 pt-16 [@media(max-height:720px)]:pb-3"
             >
               <div
                 aria-hidden="true"
@@ -679,7 +700,7 @@ const DirectorsCollectionView = ({
             </div>
             <section
               aria-label="Explore directors"
-              className="flex flex-1 flex-col pt-6 [@media(max-height:720px)]:pt-3"
+              className="directors-splash-carousel flex flex-1 flex-col pt-6 [@media(max-height:720px)]:pt-3"
             >
               <DepthCarousel
                 items={catalog.directors}

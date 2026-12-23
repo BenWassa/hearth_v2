@@ -254,3 +254,47 @@ body {
     animation: director-in 200ms both;
   }
 }
+
+/* The Directors cover splash: the lens cover fills the screen, then fades down
+   as the title and carousel arrive. Backwards fill only, so nothing is held
+   after it ends and the director transitions keep control of opacity. */
+@media (prefers-reduced-motion: no-preference) {
+  .directors-splash-art {
+    animation: directors-splash-art 2400ms ease-out forwards;
+  }
+  .directors-splash-title {
+    animation: directors-splash-rise 800ms ease-out 1100ms backwards;
+  }
+  .directors-splash-carousel {
+    animation: directors-splash-fade 700ms ease-out 1500ms backwards;
+  }
+}
+
+@keyframes directors-splash-art {
+  0% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  30%,
+  55% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes directors-splash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes directors-splash-fade {
+  from {
+    opacity: 0;
+  }
+}

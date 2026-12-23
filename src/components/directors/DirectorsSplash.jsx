@@ -6,7 +6,9 @@ const light = 3350; // after a short pause, the heading switches on
 const bulbMs = 700;
 // One piece at a time: the light, a beat, the subtitle, time to read it, then the wheel.
 const details = light + bulbMs + 1000;
-const wheel = details + 700 + 800;
+const wordMs = 150; // gap between words
+const sentenceMs = 450; // extra beat between the two sentences
+const readMs = 700; // time to read the subtitle before the wheel spins in
 const parchment = '#cbbfa8';
 const settle = 'cubic-bezier(.18,.8,.22,1)';
 const rise = [
@@ -76,8 +78,15 @@ export default function DirectorsSplash({ finish, index }) {
     // One scale for both directions: the letters must never look stretched.
     const lineScale = length / bounds.width;
     const homeScale = parseFloat(getComputedStyle(home).fontSize) / 48;
+    // Pin each word where it sits, so the spacing animation can't push the second word sideways.
+    const starts = Array.from(line.children).map((word) =>
+      word.getBoundingClientRect(),
+    );
     Array.from(line.children).forEach((word, i) => {
-      const from = word.getBoundingClientRect();
+      const from = starts[i];
+      word.style.position = 'absolute';
+      word.style.left = `${from.left - bounds.left}px`;
+      word.style.top = `${from.top - bounds.top}px`;
       const to = home.children[i].getBoundingClientRect();
       const x =
         box.left + box.width * 0.07 + from.height * lineScale - from.left;
@@ -97,7 +106,7 @@ export default function DirectorsSplash({ finish, index }) {
             transform: `translate(${x}px,${y}px) rotate(90deg) scale(${lineScale})`,
             letterSpacing: '.12em',
           },
-          { transform: end, letterSpacing: '-.01em' },
+          { transform: end, letterSpacing: '-.025em' },
         ],
         travel,
         1150,
@@ -118,13 +127,7 @@ export default function DirectorsSplash({ finish, index }) {
         { offset: 0, color: parchment, textShadow: off },
         { offset: at(hold), color: parchment, textShadow: off },
         {
-          offset: at(hold + 110),
-          color: '#e3c673',
-          textShadow: '0 0 10px rgba(251,191,36,.35)',
-        },
-        { offset: at(hold + 200), color: '#9d8f6c', textShadow: off },
-        {
-          offset: at(hold + 340),
+          offset: at(hold + 140),
           color: '#ffe08a',
           textShadow:
             '0 0 26px rgba(251,191,36,.75), 0 0 6px rgba(252,211,77,.6)',
@@ -141,7 +144,25 @@ export default function DirectorsSplash({ finish, index }) {
       details,
       700,
     );
-    play(header.lastElementChild, rise, details, 700);
+    // The subtitle arrives word by word, with a beat between its sentences.
+    const words = Array.from(header.querySelectorAll('[data-reveal-word]'));
+    let textEnd = 700;
+    words.forEach((word, i) => {
+      const delay =
+        i * wordMs + (word.dataset.revealWord === '2' ? sentenceMs : 0);
+      textEnd = delay + 420;
+      play(
+        word,
+        [
+          { opacity: 0, transform: 'translateY(5px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        details + delay,
+        420,
+        'ease-out',
+      );
+    });
+    const wheel = details + textEnd + readMs;
 
     // Individual transforms compose with Embla's loop translation on each slide.
     const cards = carousel.querySelectorAll('[data-director-card]');
@@ -189,7 +210,7 @@ export default function DirectorsSplash({ finish, index }) {
         className="pointer-events-none absolute inset-0 h-full w-full object-cover"
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/80 to-transparent backdrop-brightness-50" />
-      <div className="pointer-events-none absolute left-0 top-0 whitespace-nowrap text-[48px] font-bold leading-none tracking-[.12em] text-[#cbbfa8] [font-family:Georgia,serif]">
+      <div className="pointer-events-none absolute left-0 top-0 whitespace-nowrap text-[48px] font-semibold leading-none tracking-[.12em] text-[#cbbfa8] [font-family:Georgia,serif]">
         <span className="inline-block origin-top-left">THE</span>{' '}
         <span className="inline-block origin-top-left">DIRECTORS</span>
       </div>

@@ -21,6 +21,8 @@ import { getMediaDetails } from '../services/mediaApi/client.js';
 import DirectorsSplash from '../components/directors/DirectorsSplash.jsx';
 import DepthCarousel from '../components/directors/DepthCarousel.jsx';
 
+const COUNT_WORDS = { 12: 'Twelve', 15: 'Fifteen' };
+
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400';
 
@@ -622,6 +624,14 @@ const DirectorsCollectionView = ({
   }, [selected]);
 
   const heading = selectedDirector?.name || catalog.title;
+  const introFirst = `${
+    COUNT_WORDS[catalog.directors.length] ?? catalog.directors.length
+  } filmmakers.`;
+  const introSecond = 'A considered selection of their essential films.';
+  const intro = [
+    ['1', introFirst.split(' ')],
+    ['2', introSecond.split(' ')],
+  ];
   const films = useMemo(
     () =>
       (selectedDirector?.films || []).map((film) => ({
@@ -682,7 +692,7 @@ const DirectorsCollectionView = ({
             >
               <div
                 aria-hidden="true"
-                className="relative font-serif text-[clamp(2rem,14.5vw,4rem)] font-semibold leading-[0.95] tracking-tight text-amber-300"
+                className="relative font-serif text-[clamp(1.75rem,11.5vw,3.5rem)] font-semibold uppercase leading-[0.95] tracking-tight text-amber-300"
               >
                 {catalog.title.split(' ').map((word) => (
                   <span key={word} className="block w-fit">
@@ -697,8 +707,24 @@ const DirectorsCollectionView = ({
                 />
               )}
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-stone-400">
-                Twelve filmmakers. A considered selection of their essential
-                films.
+                {splash ? (
+                  <>
+                    {intro.map(([sentence, words]) =>
+                      words.map((word, i) => (
+                        <React.Fragment key={`${sentence}-${i}`}>
+                          <span
+                            data-reveal-word={sentence}
+                            className="inline-block"
+                          >
+                            {word}
+                          </span>{' '}
+                        </React.Fragment>
+                      )),
+                    )}
+                  </>
+                ) : (
+                  `${introFirst} ${introSecond}`
+                )}
               </p>
             </div>
             <section

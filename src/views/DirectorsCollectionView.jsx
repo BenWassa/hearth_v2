@@ -681,7 +681,9 @@ const DirectorsCollectionView = ({
             )}
             <div
               data-director-fade
-              className="directors-splash-title shrink-0 border-b border-stone-800/80 pb-6 pt-16 [@media(max-height:720px)]:pb-3"
+              className={`${
+                splash ? 'directors-splash-title ' : ''
+              }shrink-0 border-b border-stone-800/80 pb-6 pt-16 [@media(max-height:720px)]:pb-3`}
             >
               <div
                 aria-hidden="true"
@@ -700,7 +702,9 @@ const DirectorsCollectionView = ({
             </div>
             <section
               aria-label="Explore directors"
-              className="directors-splash-carousel flex flex-1 flex-col pt-6 [@media(max-height:720px)]:pt-3"
+              className={`${
+                splash ? 'directors-splash-carousel ' : ''
+              }flex flex-1 flex-col pt-6 [@media(max-height:720px)]:pt-3`}
             >
               <DepthCarousel
                 items={catalog.directors}

@@ -1,6 +1,7 @@
 import { getCuratedPacks } from '../config/curatedPacks.js';
 import useCollectionsIndexHistory from '../app/useCollectionsIndexHistory.js';
 import useCuratedPackHistory from '../app/useCuratedPackHistory.js';
+import useDetailsHistory from '../app/useDetailsHistory.js';
 import CuratedPackPage from './CuratedPackPage.jsx';
 import { allocateTonightThemes } from '../domain/media/tonightClassification.js';
 import { composeTonightRows } from '../domain/media/tonightComposition.js';
@@ -351,7 +352,12 @@ const TonightView = ({
   const tonightRows = tonight.rows;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [localDetailItem, setDetailItem] = useState(null);
+  const {
+    item: localDetailItem,
+    open: openDetailItem,
+    replace: setDetailItem,
+    close: closeDetailItem,
+  } = useDetailsHistory();
   const [collectionDetail, setCollectionDetail] = useState(null);
   const indexCollection = collections.find(
     (entry) => entry.id === collectionsIndex?.collectionId,
@@ -396,9 +402,7 @@ const TonightView = ({
     return 'Good Evening';
   }, []);
 
-  const openDetails = useCallback((item) => {
-    setDetailItem(item);
-  }, []);
+  const openDetails = openDetailItem;
 
   // A card on Tonight passes itself so closing the saga returns focus to it
   // once the background is no longer inert; opens from the browser pass none.
@@ -408,9 +412,7 @@ const TonightView = ({
     setCollectionDetail(collection);
   }, []);
 
-  const closeDetails = () => {
-    setDetailItem(null);
-  };
+  const closeDetails = closeDetailItem;
 
   const closeCollection = () => {
     setCollectionDetail(null);

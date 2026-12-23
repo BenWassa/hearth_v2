@@ -58,7 +58,7 @@ it('renders all fifteen names and gives only the front card a tab stop', () => {
   ).toEqual(directors.map(({ name }) => name));
   expect(front()).toBe(card(0));
   expect(card(0).getAttribute('aria-label')).toBe(
-    `Akira Kurosawa, 1 of ${directors.length}`,
+    `${directors[0].name}, 1 of ${directors.length}`,
   );
   expect(
     host.querySelectorAll('[data-director-card][tabindex="0"]'),

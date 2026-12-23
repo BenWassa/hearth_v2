@@ -11,173 +11,6 @@
   },
   "directors": [
     {
-      "id": "akira-kurosawa",
-      "name": "Akira Kurosawa",
-      "tmdbPersonId": 5026,
-      "films": [
-        {
-          "rank": 1,
-          "title": "Seven Samurai",
-          "year": 1954,
-          "tmdbId": 346,
-          "imdbId": "tt0047478",
-          "imdb": {
-            "rating": 8.6,
-            "votes": 407861
-          },
-          "rt": {
-            "tomatometer": 100,
-            "reviews": 104
-          },
-          "flags": []
-        },
-        {
-          "rank": 2,
-          "title": "High and Low",
-          "year": 1963,
-          "tmdbId": 12493,
-          "imdbId": "tt0057565",
-          "imdb": {
-            "rating": 8.4,
-            "votes": 74501
-          },
-          "rt": {
-            "tomatometer": 97,
-            "reviews": 70
-          },
-          "flags": []
-        },
-        {
-          "rank": 3,
-          "title": "Ikiru",
-          "year": 1952,
-          "tmdbId": 3782,
-          "imdbId": "tt0044741",
-          "imdb": {
-            "rating": 8.3,
-            "votes": 104712
-          },
-          "rt": {
-            "tomatometer": 98,
-            "reviews": 55
-          },
-          "flags": []
-        },
-        {
-          "rank": 4,
-          "title": "Rashomon",
-          "year": 1950,
-          "tmdbId": 548,
-          "imdbId": "tt0042876",
-          "imdb": {
-            "rating": 8.1,
-            "votes": 199721
-          },
-          "rt": {
-            "tomatometer": 98,
-            "reviews": 61
-          },
-          "flags": []
-        },
-        {
-          "rank": 5,
-          "title": "Stray Dog",
-          "year": 1949,
-          "tmdbId": 30368,
-          "imdbId": "tt0041699",
-          "imdb": {
-            "rating": 7.8,
-            "votes": 21384
-          },
-          "rt": {
-            "tomatometer": 100,
-            "reviews": 23
-          },
-          "flags": []
-        },
-        {
-          "rank": 6,
-          "title": "Ran",
-          "year": 1985,
-          "tmdbId": 11645,
-          "imdbId": "tt0089881",
-          "imdb": {
-            "rating": 8.2,
-            "votes": 155985
-          },
-          "rt": {
-            "tomatometer": 96,
-            "reviews": 90
-          },
-          "flags": []
-        },
-        {
-          "rank": 7,
-          "title": "Yojimbo",
-          "year": 1961,
-          "tmdbId": 11878,
-          "imdbId": "tt0055630",
-          "imdb": {
-            "rating": 8.2,
-            "votes": 145466
-          },
-          "rt": {
-            "tomatometer": 96,
-            "reviews": 49
-          },
-          "flags": []
-        },
-        {
-          "rank": 8,
-          "title": "Red Beard",
-          "year": 1965,
-          "tmdbId": 3780,
-          "imdbId": "tt0058888",
-          "imdb": {
-            "rating": 8.3,
-            "votes": 23951
-          },
-          "rt": {
-            "tomatometer": 73,
-            "reviews": 15
-          },
-          "flags": []
-        },
-        {
-          "rank": 9,
-          "title": "The Hidden Fortress",
-          "year": 1958,
-          "tmdbId": 1059,
-          "imdbId": "tt0051808",
-          "imdb": {
-            "rating": 8.0,
-            "votes": 46646
-          },
-          "rt": {
-            "tomatometer": 96,
-            "reviews": 53
-          },
-          "flags": []
-        },
-        {
-          "rank": 10,
-          "title": "Throne of Blood",
-          "year": 1957,
-          "tmdbId": 3777,
-          "imdbId": "tt0050613",
-          "imdb": {
-            "rating": 8.0,
-            "votes": 61310
-          },
-          "rt": {
-            "tomatometer": 95,
-            "reviews": 44
-          },
-          "flags": []
-        }
-      ]
-    },
-    {
       "id": "alfred-hitchcock",
       "name": "Alfred Hitchcock",
       "tmdbPersonId": 2636,
@@ -342,174 +175,178 @@
           },
           "flags": []
         }
-      ]
+      ],
+      "debutYear": 1925,
+      "debutFilm": "The Pleasure Garden"
     },
     {
-      "id": "stanley-kubrick",
-      "name": "Stanley Kubrick",
-      "tmdbPersonId": 240,
+      "id": "akira-kurosawa",
+      "name": "Akira Kurosawa",
+      "tmdbPersonId": 5026,
       "films": [
         {
           "rank": 1,
-          "title": "Paths of Glory",
-          "year": 1957,
-          "tmdbId": 975,
-          "imdbId": "tt0050825",
+          "title": "Seven Samurai",
+          "year": 1954,
+          "tmdbId": 346,
+          "imdbId": "tt0047478",
           "imdb": {
-            "rating": 8.4,
-            "votes": 244083
+            "rating": 8.6,
+            "votes": 407861
           },
           "rt": {
-            "tomatometer": 96,
-            "reviews": 114
+            "tomatometer": 100,
+            "reviews": 104
           },
           "flags": []
         },
         {
           "rank": 2,
-          "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
-          "year": 1964,
-          "tmdbId": 935,
-          "imdbId": "tt0057012",
+          "title": "High and Low",
+          "year": 1963,
+          "tmdbId": 12493,
+          "imdbId": "tt0057565",
           "imdb": {
-            "rating": 8.3,
-            "votes": 557046
+            "rating": 8.4,
+            "votes": 74501
           },
           "rt": {
             "tomatometer": 97,
-            "reviews": 145
+            "reviews": 70
           },
           "flags": []
         },
         {
           "rank": 3,
-          "title": "2001: A Space Odyssey",
-          "year": 1968,
-          "tmdbId": 62,
-          "imdbId": "tt0062622",
+          "title": "Ikiru",
+          "year": 1952,
+          "tmdbId": 3782,
+          "imdbId": "tt0044741",
           "imdb": {
             "rating": 8.3,
-            "votes": 797159
+            "votes": 104712
           },
           "rt": {
-            "tomatometer": 91,
-            "reviews": 169
+            "tomatometer": 98,
+            "reviews": 55
           },
           "flags": []
         },
         {
           "rank": 4,
-          "title": "The Killing",
-          "year": 1956,
-          "tmdbId": 247,
-          "imdbId": "tt0049406",
+          "title": "Rashomon",
+          "year": 1950,
+          "tmdbId": 548,
+          "imdbId": "tt0042876",
           "imdb": {
-            "rating": 7.9,
-            "votes": 108178
+            "rating": 8.1,
+            "votes": 199721
           },
           "rt": {
-            "tomatometer": 96,
-            "reviews": 74
+            "tomatometer": 98,
+            "reviews": 61
           },
           "flags": []
         },
         {
           "rank": 5,
-          "title": "The Shining",
-          "year": 1980,
-          "tmdbId": 694,
-          "imdbId": "tt0081505",
+          "title": "Stray Dog",
+          "year": 1949,
+          "tmdbId": 30368,
+          "imdbId": "tt0041699",
           "imdb": {
-            "rating": 8.4,
-            "votes": 1253919
+            "rating": 7.8,
+            "votes": 21384
           },
           "rt": {
-            "tomatometer": 75,
-            "reviews": 178
+            "tomatometer": 100,
+            "reviews": 23
           },
           "flags": []
         },
         {
           "rank": 6,
-          "title": "Full Metal Jacket",
-          "year": 1987,
-          "tmdbId": 600,
-          "imdbId": "tt0093058",
+          "title": "Ran",
+          "year": 1985,
+          "tmdbId": 11645,
+          "imdbId": "tt0089881",
           "imdb": {
             "rating": 8.2,
-            "votes": 864363
+            "votes": 155985
           },
           "rt": {
-            "tomatometer": 84,
-            "reviews": 158
+            "tomatometer": 96,
+            "reviews": 90
           },
           "flags": []
         },
         {
           "rank": 7,
-          "title": "A Clockwork Orange",
-          "year": 1971,
-          "tmdbId": 185,
-          "imdbId": "tt0066921",
+          "title": "Yojimbo",
+          "year": 1961,
+          "tmdbId": 11878,
+          "imdbId": "tt0055630",
           "imdb": {
             "rating": 8.2,
-            "votes": 949692
+            "votes": 145466
           },
           "rt": {
-            "tomatometer": 83,
-            "reviews": 129
+            "tomatometer": 96,
+            "reviews": 49
           },
           "flags": []
         },
         {
           "rank": 8,
-          "title": "Spartacus",
-          "year": 1960,
-          "tmdbId": 967,
-          "imdbId": "tt0054331",
+          "title": "Red Beard",
+          "year": 1965,
+          "tmdbId": 3780,
+          "imdbId": "tt0058888",
           "imdb": {
-            "rating": 7.9,
-            "votes": 153045
+            "rating": 8.3,
+            "votes": 23951
           },
           "rt": {
-            "tomatometer": 90,
-            "reviews": 107
+            "tomatometer": 73,
+            "reviews": 15
           },
           "flags": []
         },
         {
           "rank": 9,
-          "title": "Barry Lyndon",
-          "year": 1975,
-          "tmdbId": 3175,
-          "imdbId": "tt0072684",
+          "title": "The Hidden Fortress",
+          "year": 1958,
+          "tmdbId": 1059,
+          "imdbId": "tt0051808",
           "imdb": {
-            "rating": 8.1,
-            "votes": 210233
+            "rating": 8.0,
+            "votes": 46646
           },
           "rt": {
-            "tomatometer": 77,
-            "reviews": 159
+            "tomatometer": 96,
+            "reviews": 53
           },
           "flags": []
         },
         {
           "rank": 10,
-          "title": "Eyes Wide Shut",
-          "year": 1999,
-          "tmdbId": 345,
-          "imdbId": "tt0120663",
+          "title": "Throne of Blood",
+          "year": 1957,
+          "tmdbId": 3777,
+          "imdbId": "tt0050613",
           "imdb": {
-            "rating": 7.5,
-            "votes": 445052
+            "rating": 8.0,
+            "votes": 61310
           },
           "rt": {
-            "tomatometer": 79,
-            "reviews": 228
+            "tomatometer": 95,
+            "reviews": 44
           },
           "flags": []
         }
-      ]
+      ],
+      "debutYear": 1943,
+      "debutFilm": "Sanshiro Sugata"
     },
     {
       "id": "ingmar-bergman",
@@ -676,7 +513,9 @@
           },
           "flags": []
         }
-      ]
+      ],
+      "debutYear": 1946,
+      "debutFilm": "Crisis"
     },
     {
       "id": "federico-fellini",
@@ -827,7 +666,178 @@
           },
           "flags": []
         }
-      ]
+      ],
+      "debutYear": 1950,
+      "debutFilm": "Variety Lights"
+    },
+    {
+      "id": "stanley-kubrick",
+      "name": "Stanley Kubrick",
+      "tmdbPersonId": 240,
+      "films": [
+        {
+          "rank": 1,
+          "title": "Paths of Glory",
+          "year": 1957,
+          "tmdbId": 975,
+          "imdbId": "tt0050825",
+          "imdb": {
+            "rating": 8.4,
+            "votes": 244083
+          },
+          "rt": {
+            "tomatometer": 96,
+            "reviews": 114
+          },
+          "flags": []
+        },
+        {
+          "rank": 2,
+          "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+          "year": 1964,
+          "tmdbId": 935,
+          "imdbId": "tt0057012",
+          "imdb": {
+            "rating": 8.3,
+            "votes": 557046
+          },
+          "rt": {
+            "tomatometer": 97,
+            "reviews": 145
+          },
+          "flags": []
+        },
+        {
+          "rank": 3,
+          "title": "2001: A Space Odyssey",
+          "year": 1968,
+          "tmdbId": 62,
+          "imdbId": "tt0062622",
+          "imdb": {
+            "rating": 8.3,
+            "votes": 797159
+          },
+          "rt": {
+            "tomatometer": 91,
+            "reviews": 169
+          },
+          "flags": []
+        },
+        {
+          "rank": 4,
+          "title": "The Killing",
+          "year": 1956,
+          "tmdbId": 247,
+          "imdbId": "tt0049406",
+          "imdb": {
+            "rating": 7.9,
+            "votes": 108178
+          },
+          "rt": {
+            "tomatometer": 96,
+            "reviews": 74
+          },
+          "flags": []
+        },
+        {
+          "rank": 5,
+          "title": "The Shining",
+          "year": 1980,
+          "tmdbId": 694,
+          "imdbId": "tt0081505",
+          "imdb": {
+            "rating": 8.4,
+            "votes": 1253919
+          },
+          "rt": {
+            "tomatometer": 75,
+            "reviews": 178
+          },
+          "flags": []
+        },
+        {
+          "rank": 6,
+          "title": "Full Metal Jacket",
+          "year": 1987,
+          "tmdbId": 600,
+          "imdbId": "tt0093058",
+          "imdb": {
+            "rating": 8.2,
+            "votes": 864363
+          },
+          "rt": {
+            "tomatometer": 84,
+            "reviews": 158
+          },
+          "flags": []
+        },
+        {
+          "rank": 7,
+          "title": "A Clockwork Orange",
+          "year": 1971,
+          "tmdbId": 185,
+          "imdbId": "tt0066921",
+          "imdb": {
+            "rating": 8.2,
+            "votes": 949692
+          },
+          "rt": {
+            "tomatometer": 83,
+            "reviews": 129
+          },
+          "flags": []
+        },
+        {
+          "rank": 8,
+          "title": "Spartacus",
+          "year": 1960,
+          "tmdbId": 967,
+          "imdbId": "tt0054331",
+          "imdb": {
+            "rating": 7.9,
+            "votes": 153045
+          },
+          "rt": {
+            "tomatometer": 90,
+            "reviews": 107
+          },
+          "flags": []
+        },
+        {
+          "rank": 9,
+          "title": "Barry Lyndon",
+          "year": 1975,
+          "tmdbId": 3175,
+          "imdbId": "tt0072684",
+          "imdb": {
+            "rating": 8.1,
+            "votes": 210233
+          },
+          "rt": {
+            "tomatometer": 77,
+            "reviews": 159
+          },
+          "flags": []
+        },
+        {
+          "rank": 10,
+          "title": "Eyes Wide Shut",
+          "year": 1999,
+          "tmdbId": 345,
+          "imdbId": "tt0120663",
+          "imdb": {
+            "rating": 7.5,
+            "votes": 445052
+          },
+          "rt": {
+            "tomatometer": 79,
+            "reviews": 228
+          },
+          "flags": []
+        }
+      ],
+      "debutYear": 1953,
+      "debutFilm": "Fear and Desire"
     },
     {
       "id": "satyajit-ray",
@@ -994,7 +1004,9 @@
           },
           "flags": []
         }
-      ]
+      ],
+      "debutYear": 1955,
+      "debutFilm": "Pather Panchali"
     },
     {
       "id": "agnes-varda",
@@ -1145,1098 +1157,9 @@
           },
           "flags": []
         }
-      ]
-    },
-    {
-      "id": "martin-scorsese",
-      "name": "Martin Scorsese",
-      "tmdbPersonId": 1032,
-      "films": [
-        {
-          "rank": 1,
-          "title": "GoodFellas",
-          "year": 1990,
-          "tmdbId": 769,
-          "imdbId": "tt0099685",
-          "imdb": {
-            "rating": 8.7,
-            "votes": 1423581
-          },
-          "rt": {
-            "tomatometer": 93,
-            "reviews": 169
-          },
-          "flags": []
-        },
-        {
-          "rank": 2,
-          "title": "The Last Waltz",
-          "year": 1978,
-          "tmdbId": 13963,
-          "imdbId": "tt0077838",
-          "imdb": {
-            "rating": 8.1,
-            "votes": 22644
-          },
-          "rt": {
-            "tomatometer": 98,
-            "reviews": 58
-          },
-          "flags": ["documentary"]
-        },
-        {
-          "rank": 3,
-          "title": "The Departed",
-          "year": 2006,
-          "tmdbId": 1422,
-          "imdbId": "tt0407887",
-          "imdb": {
-            "rating": 8.5,
-            "votes": 1590164
-          },
-          "rt": {
-            "tomatometer": 91,
-            "reviews": 286
-          },
-          "flags": []
-        },
-        {
-          "rank": 4,
-          "title": "Raging Bull",
-          "year": 1980,
-          "tmdbId": 1578,
-          "imdbId": "tt0081398",
-          "imdb": {
-            "rating": 8.1,
-            "votes": 416403
-          },
-          "rt": {
-            "tomatometer": 92,
-            "reviews": 151
-          },
-          "flags": []
-        },
-        {
-          "rank": 5,
-          "title": "Killers of the Flower Moon",
-          "year": 2023,
-          "tmdbId": 466420,
-          "imdbId": "tt5537002",
-          "imdb": {
-            "rating": 7.5,
-            "votes": 316591
-          },
-          "rt": {
-            "tomatometer": 93,
-            "reviews": 476
-          },
-          "flags": []
-        },
-        {
-          "rank": 6,
-          "title": "Taxi Driver",
-          "year": 1976,
-          "tmdbId": 103,
-          "imdbId": "tt0075314",
-          "imdb": {
-            "rating": 8.2,
-            "votes": 1048567
-          },
-          "rt": {
-            "tomatometer": 89,
-            "reviews": 163
-          },
-          "flags": []
-        },
-        {
-          "rank": 7,
-          "title": "Casino",
-          "year": 1995,
-          "tmdbId": 524,
-          "imdbId": "tt0112641",
-          "imdb": {
-            "rating": 8.2,
-            "votes": 631744
-          },
-          "rt": {
-            "tomatometer": 78,
-            "reviews": 73
-          },
-          "flags": []
-        },
-        {
-          "rank": 8,
-          "title": "Mean Streets",
-          "year": 1973,
-          "tmdbId": 203,
-          "imdbId": "tt0070379",
-          "imdb": {
-            "rating": 7.1,
-            "votes": 130484
-          },
-          "rt": {
-            "tomatometer": 92,
-            "reviews": 75
-          },
-          "flags": []
-        },
-        {
-          "rank": 9,
-          "title": "After Hours",
-          "year": 1985,
-          "tmdbId": 10843,
-          "imdbId": "tt0088680",
-          "imdb": {
-            "rating": 7.6,
-            "votes": 102089
-          },
-          "rt": {
-            "tomatometer": 90,
-            "reviews": 67
-          },
-          "flags": []
-        },
-        {
-          "rank": 10,
-          "title": "The King of Comedy",
-          "year": 1982,
-          "tmdbId": 262,
-          "imdbId": "tt0085794",
-          "imdb": {
-            "rating": 7.8,
-            "votes": 136588
-          },
-          "rt": {
-            "tomatometer": 89,
-            "reviews": 71
-          },
-          "flags": []
-        }
-      ]
-    },
-    {
-      "id": "steven-spielberg",
-      "name": "Steven Spielberg",
-      "tmdbPersonId": 488,
-      "films": [
-        {
-          "rank": 1,
-          "title": "Schindler's List",
-          "year": 1993,
-          "tmdbId": 424,
-          "imdbId": "tt0108052",
-          "imdb": {
-            "rating": 9.0,
-            "votes": 1613369
-          },
-          "rt": {
-            "tomatometer": 98,
-            "reviews": 135
-          },
-          "flags": []
-        },
-        {
-          "rank": 2,
-          "title": "Saving Private Ryan",
-          "year": 1998,
-          "tmdbId": 857,
-          "imdbId": "tt0120815",
-          "imdb": {
-            "rating": 8.6,
-            "votes": 1672798
-          },
-          "rt": {
-            "tomatometer": 94,
-            "reviews": 147
-          },
-          "flags": []
-        },
-        {
-          "rank": 3,
-          "title": "E.T. the Extra-Terrestrial",
-          "year": 1982,
-          "tmdbId": 601,
-          "imdbId": "tt0083866",
-          "imdb": {
-            "rating": 7.9,
-            "votes": 479403
-          },
-          "rt": {
-            "tomatometer": 99,
-            "reviews": 147
-          },
-          "flags": []
-        },
-        {
-          "rank": 4,
-          "title": "Raiders of the Lost Ark",
-          "year": 1981,
-          "tmdbId": 85,
-          "imdbId": "tt0082971",
-          "imdb": {
-            "rating": 8.4,
-            "votes": 1125699
-          },
-          "rt": {
-            "tomatometer": 94,
-            "reviews": 157
-          },
-          "flags": []
-        },
-        {
-          "rank": 5,
-          "title": "Jaws",
-          "year": 1975,
-          "tmdbId": 578,
-          "imdbId": "tt0073195",
-          "imdb": {
-            "rating": 8.1,
-            "votes": 754342
-          },
-          "rt": {
-            "tomatometer": 97,
-            "reviews": 178
-          },
-          "flags": []
-        },
-        {
-          "rank": 6,
-          "title": "Catch Me If You Can",
-          "year": 2002,
-          "tmdbId": 640,
-          "imdbId": "tt0264464",
-          "imdb": {
-            "rating": 8.1,
-            "votes": 1274186
-          },
-          "rt": {
-            "tomatometer": 96,
-            "reviews": 203
-          },
-          "flags": []
-        },
-        {
-          "rank": 7,
-          "title": "Jurassic Park",
-          "year": 1993,
-          "tmdbId": 329,
-          "imdbId": "tt0107290",
-          "imdb": {
-            "rating": 8.2,
-            "votes": 1206398
-          },
-          "rt": {
-            "tomatometer": 91,
-            "reviews": 203
-          },
-          "flags": []
-        },
-        {
-          "rank": 8,
-          "title": "Close Encounters of the Third Kind",
-          "year": 1977,
-          "tmdbId": 840,
-          "imdbId": "tt0075860",
-          "imdb": {
-            "rating": 7.6,
-            "votes": 239993
-          },
-          "rt": {
-            "tomatometer": 91,
-            "reviews": 118
-          },
-          "flags": []
-        },
-        {
-          "rank": 9,
-          "title": "Minority Report",
-          "year": 2002,
-          "tmdbId": 180,
-          "imdbId": "tt0181689",
-          "imdb": {
-            "rating": 7.6,
-            "votes": 630118
-          },
-          "rt": {
-            "tomatometer": 89,
-            "reviews": 261
-          },
-          "flags": []
-        },
-        {
-          "rank": 10,
-          "title": "Munich",
-          "year": 2005,
-          "tmdbId": 612,
-          "imdbId": "tt0408306",
-          "imdb": {
-            "rating": 7.5,
-            "votes": 257093
-          },
-          "rt": {
-            "tomatometer": 78,
-            "reviews": 209
-          },
-          "flags": []
-        }
-      ]
-    },
-    {
-      "id": "hayao-miyazaki",
-      "name": "Hayao Miyazaki",
-      "tmdbPersonId": 608,
-      "films": [
-        {
-          "rank": 1,
-          "title": "Spirited Away",
-          "year": 2001,
-          "tmdbId": 129,
-          "imdbId": "tt0245429",
-          "imdb": {
-            "rating": 8.6,
-            "votes": 993496
-          },
-          "rt": {
-            "tomatometer": 96,
-            "reviews": 226
-          },
-          "flags": []
-        },
-        {
-          "rank": 2,
-          "title": "Princess Mononoke",
-          "year": 1997,
-          "tmdbId": 128,
-          "imdbId": "tt0119698",
-          "imdb": {
-            "rating": 8.3,
-            "votes": 494423
-          },
-          "rt": {
-            "tomatometer": 94,
-            "reviews": 124
-          },
-          "flags": []
-        },
-        {
-          "rank": 3,
-          "title": "Kiki's Delivery Service",
-          "year": 1989,
-          "tmdbId": 16859,
-          "imdbId": "tt0097814",
-          "imdb": {
-            "rating": 7.8,
-            "votes": 193692
-          },
-          "rt": {
-            "tomatometer": 98,
-            "reviews": 48
-          },
-          "flags": []
-        },
-        {
-          "rank": 4,
-          "title": "Castle in the Sky",
-          "year": 1986,
-          "tmdbId": 10515,
-          "imdbId": "tt0092067",
-          "imdb": {
-            "rating": 8.0,
-            "votes": 201764
-          },
-          "rt": {
-            "tomatometer": 96,
-            "reviews": 28
-          },
-          "flags": []
-        },
-        {
-          "rank": 5,
-          "title": "My Neighbor Totoro",
-          "year": 1988,
-          "tmdbId": 8392,
-          "imdbId": "tt0096283",
-          "imdb": {
-            "rating": 8.1,
-            "votes": 443270
-          },
-          "rt": {
-            "tomatometer": 94,
-            "reviews": 64
-          },
-          "flags": []
-        },
-        {
-          "rank": 6,
-          "title": "Howl's Moving Castle",
-          "year": 2004,
-          "tmdbId": 4935,
-          "imdbId": "tt0347149",
-          "imdb": {
-            "rating": 8.2,
-            "votes": 525711
-          },
-          "rt": {
-            "tomatometer": 87,
-            "reviews": 183
-          },
-          "flags": []
-        },
-        {
-          "rank": 7,
-          "title": "Porco Rosso",
-          "year": 1992,
-          "tmdbId": 11621,
-          "imdbId": "tt0104652",
-          "imdb": {
-            "rating": 7.7,
-            "votes": 119666
-          },
-          "rt": {
-            "tomatometer": 96,
-            "reviews": 23
-          },
-          "flags": []
-        },
-        {
-          "rank": 8,
-          "title": "The Boy and the Heron",
-          "year": 2023,
-          "tmdbId": 508883,
-          "imdbId": "tt6587046",
-          "imdb": {
-            "rating": 7.3,
-            "votes": 152775
-          },
-          "rt": {
-            "tomatometer": 96,
-            "reviews": 276
-          },
-          "flags": []
-        },
-        {
-          "rank": 9,
-          "title": "Nausicaä of the Valley of the Wind",
-          "year": 1984,
-          "tmdbId": 81,
-          "imdbId": "tt0087544",
-          "imdb": {
-            "rating": 8.0,
-            "votes": 200328
-          },
-          "rt": {
-            "tomatometer": 87,
-            "reviews": 23
-          },
-          "flags": []
-        },
-        {
-          "rank": 10,
-          "title": "The Wind Rises",
-          "year": 2013,
-          "tmdbId": 149870,
-          "imdbId": "tt2013293",
-          "imdb": {
-            "rating": 7.8,
-            "votes": 116131
-          },
-          "rt": {
-            "tomatometer": 89,
-            "reviews": 183
-          },
-          "flags": []
-        }
-      ]
-    },
-    {
-      "id": "wong-kar-wai",
-      "name": "Wong Kar-wai",
-      "tmdbPersonId": 12453,
-      "films": [
-        {
-          "rank": 1,
-          "title": "In the Mood for Love",
-          "year": 2000,
-          "tmdbId": 843,
-          "imdbId": "tt0118694",
-          "imdb": {
-            "rating": 8.0,
-            "votes": 192928
-          },
-          "rt": {
-            "tomatometer": 92,
-            "reviews": 191
-          },
-          "flags": []
-        },
-        {
-          "rank": 2,
-          "title": "Fallen Angels",
-          "year": 1995,
-          "tmdbId": 11220,
-          "imdbId": "tt0112913",
-          "imdb": {
-            "rating": 7.5,
-            "votes": 62011
-          },
-          "rt": {
-            "tomatometer": 95,
-            "reviews": 22
-          },
-          "flags": []
-        },
-        {
-          "rank": 3,
-          "title": "Chungking Express",
-          "year": 1994,
-          "tmdbId": 11104,
-          "imdbId": "tt0109424",
-          "imdb": {
-            "rating": 7.9,
-            "votes": 115106
-          },
-          "rt": {
-            "tomatometer": 88,
-            "reviews": 68
-          },
-          "flags": []
-        },
-        {
-          "rank": 4,
-          "title": "Days of Being Wild",
-          "year": 1990,
-          "tmdbId": 18311,
-          "imdbId": "tt0101258",
-          "imdb": {
-            "rating": 7.4,
-            "votes": 29212
-          },
-          "rt": {
-            "tomatometer": 91,
-            "reviews": 32
-          },
-          "flags": []
-        },
-        {
-          "rank": 5,
-          "title": "Happy Together",
-          "year": 1997,
-          "tmdbId": 18329,
-          "imdbId": "tt0118845",
-          "imdb": {
-            "rating": 7.6,
-            "votes": 39173
-          },
-          "rt": {
-            "tomatometer": 83,
-            "reviews": 42
-          },
-          "flags": []
-        },
-        {
-          "rank": 6,
-          "title": "2046",
-          "year": 2004,
-          "tmdbId": 844,
-          "imdbId": "tt0212712",
-          "imdb": {
-            "rating": 7.4,
-            "votes": 65225
-          },
-          "rt": {
-            "tomatometer": 87,
-            "reviews": 119
-          },
-          "flags": []
-        },
-        {
-          "rank": 7,
-          "title": "Ashes of Time",
-          "year": 1994,
-          "tmdbId": 40751,
-          "imdbId": "tt0109688",
-          "imdb": {
-            "rating": 7.0,
-            "votes": 18532
-          },
-          "rt": {
-            "tomatometer": null,
-            "reviews": 3
-          },
-          "flags": []
-        },
-        {
-          "rank": 8,
-          "title": "The Grandmaster",
-          "year": 2013,
-          "tmdbId": 44865,
-          "imdbId": "tt1462900",
-          "imdb": {
-            "rating": 6.6,
-            "votes": 39181
-          },
-          "rt": {
-            "tomatometer": 78,
-            "reviews": 139
-          },
-          "flags": []
-        }
-      ]
-    },
-    {
-      "id": "bong-joon-ho",
-      "name": "Bong Joon-ho",
-      "tmdbPersonId": 21684,
-      "films": [
-        {
-          "rank": 1,
-          "title": "Parasite",
-          "year": 2019,
-          "tmdbId": 496243,
-          "imdbId": "tt6751668",
-          "imdb": {
-            "rating": 8.5,
-            "votes": 1208785
-          },
-          "rt": {
-            "tomatometer": 99,
-            "reviews": 484
-          },
-          "flags": []
-        },
-        {
-          "rank": 2,
-          "title": "Memories of Murder",
-          "year": 2003,
-          "tmdbId": 11423,
-          "imdbId": "tt0353969",
-          "imdb": {
-            "rating": 8.1,
-            "votes": 278761
-          },
-          "rt": {
-            "tomatometer": 95,
-            "reviews": 78
-          },
-          "flags": []
-        },
-        {
-          "rank": 3,
-          "title": "Mother",
-          "year": 2009,
-          "tmdbId": 30018,
-          "imdbId": "tt1216496",
-          "imdb": {
-            "rating": 7.7,
-            "votes": 82353
-          },
-          "rt": {
-            "tomatometer": 96,
-            "reviews": 120
-          },
-          "flags": []
-        },
-        {
-          "rank": 4,
-          "title": "Snowpiercer",
-          "year": 2013,
-          "tmdbId": 110415,
-          "imdbId": "tt1706620",
-          "imdb": {
-            "rating": 7.1,
-            "votes": 427503
-          },
-          "rt": {
-            "tomatometer": 94,
-            "reviews": 264
-          },
-          "flags": []
-        },
-        {
-          "rank": 5,
-          "title": "The Host",
-          "year": 2006,
-          "tmdbId": 1255,
-          "imdbId": "tt0468492",
-          "imdb": {
-            "rating": 7.1,
-            "votes": 145535
-          },
-          "rt": {
-            "tomatometer": 93,
-            "reviews": 154
-          },
-          "flags": []
-        },
-        {
-          "rank": 6,
-          "title": "Okja",
-          "year": 2017,
-          "tmdbId": 387426,
-          "imdbId": "tt3967856",
-          "imdb": {
-            "rating": 7.3,
-            "votes": 143941
-          },
-          "rt": {
-            "tomatometer": 87,
-            "reviews": 238
-          },
-          "flags": []
-        },
-        {
-          "rank": 7,
-          "title": "Barking Dogs Never Bite",
-          "year": 2000,
-          "tmdbId": 21531,
-          "imdbId": "tt0269743",
-          "imdb": {
-            "rating": 6.9,
-            "votes": 12295
-          },
-          "rt": {
-            "tomatometer": 88,
-            "reviews": 17
-          },
-          "flags": []
-        }
-      ]
-    },
-    {
-      "id": "christopher-nolan",
-      "name": "Christopher Nolan",
-      "tmdbPersonId": 525,
-      "scoresReadOn": "2026-12-22",
-      "films": [
-        {
-          "rank": 1,
-          "title": "The Dark Knight",
-          "year": 2008,
-          "tmdbId": 155,
-          "imdbId": "tt0468569",
-          "imdb": {
-            "rating": 9.1,
-            "votes": 3262568
-          },
-          "rt": {
-            "tomatometer": 94,
-            "reviews": 337
-          },
-          "flags": []
-        },
-        {
-          "rank": 2,
-          "title": "The Odyssey",
-          "year": 2026,
-          "tmdbId": 1368337,
-          "imdbId": "tt33764258",
-          "imdb": {
-            "rating": 8.3,
-            "votes": 636643
-          },
-          "rt": {
-            "tomatometer": 94,
-            "reviews": 520
-          },
-          "flags": []
-        },
-        {
-          "rank": 3,
-          "title": "Inception",
-          "year": 2010,
-          "tmdbId": 27205,
-          "imdbId": "tt1375666",
-          "imdb": {
-            "rating": 8.8,
-            "votes": 2900622
-          },
-          "rt": {
-            "tomatometer": 86,
-            "reviews": 364
-          },
-          "flags": []
-        },
-        {
-          "rank": 4,
-          "title": "Memento",
-          "year": 2000,
-          "tmdbId": 77,
-          "imdbId": "tt0209144",
-          "imdb": {
-            "rating": 8.4,
-            "votes": 1471931
-          },
-          "rt": {
-            "tomatometer": 93,
-            "reviews": 184
-          },
-          "flags": []
-        },
-        {
-          "rank": 5,
-          "title": "The Dark Knight Rises",
-          "year": 2012,
-          "tmdbId": 49026,
-          "imdbId": "tt1345836",
-          "imdb": {
-            "rating": 8.4,
-            "votes": 2045314
-          },
-          "rt": {
-            "tomatometer": 87,
-            "reviews": 376
-          },
-          "flags": []
-        },
-        {
-          "rank": 6,
-          "title": "Oppenheimer",
-          "year": 2023,
-          "tmdbId": 872585,
-          "imdbId": "tt15398776",
-          "imdb": {
-            "rating": 8.2,
-            "votes": 1120447
-          },
-          "rt": {
-            "tomatometer": 93,
-            "reviews": 510
-          },
-          "flags": []
-        },
-        {
-          "rank": 7,
-          "title": "Interstellar",
-          "year": 2014,
-          "tmdbId": 157336,
-          "imdbId": "tt0816692",
-          "imdb": {
-            "rating": 8.7,
-            "votes": 2649442
-          },
-          "rt": {
-            "tomatometer": 73,
-            "reviews": 374
-          },
-          "flags": []
-        },
-        {
-          "rank": 8,
-          "title": "The Prestige",
-          "year": 2006,
-          "tmdbId": 1124,
-          "imdbId": "tt0482571",
-          "imdb": {
-            "rating": 8.5,
-            "votes": 1649132
-          },
-          "rt": {
-            "tomatometer": 77,
-            "reviews": 210
-          },
-          "flags": []
-        },
-        {
-          "rank": 9,
-          "title": "Dunkirk",
-          "year": 2017,
-          "tmdbId": 374720,
-          "imdbId": "tt5013056",
-          "imdb": {
-            "rating": 7.8,
-            "votes": 836163
-          },
-          "rt": {
-            "tomatometer": 92,
-            "reviews": 469
-          },
-          "flags": []
-        },
-        {
-          "rank": 10,
-          "title": "Batman Begins",
-          "year": 2005,
-          "tmdbId": 272,
-          "imdbId": "tt0372784",
-          "imdb": {
-            "rating": 8.2,
-            "votes": 1760860
-          },
-          "rt": {
-            "tomatometer": 85,
-            "reviews": 283
-          },
-          "flags": []
-        }
-      ]
-    },
-    {
-      "id": "quentin-tarantino",
-      "name": "Quentin Tarantino",
-      "tmdbPersonId": 138,
-      "scoresReadOn": "2026-12-22",
-      "films": [
-        {
-          "rank": 1,
-          "title": "Pulp Fiction",
-          "year": 1994,
-          "tmdbId": 680,
-          "imdbId": "tt0110912",
-          "imdb": {
-            "rating": 8.8,
-            "votes": 2490711
-          },
-          "rt": {
-            "tomatometer": 92,
-            "reviews": 186
-          },
-          "flags": []
-        },
-        {
-          "rank": 2,
-          "title": "Inglourious Basterds",
-          "year": 2009,
-          "tmdbId": 16869,
-          "imdbId": "tt0361748",
-          "imdb": {
-            "rating": 8.4,
-            "votes": 1837107
-          },
-          "rt": {
-            "tomatometer": 89,
-            "reviews": 329
-          },
-          "flags": []
-        },
-        {
-          "rank": 3,
-          "title": "Reservoir Dogs",
-          "year": 1992,
-          "tmdbId": 500,
-          "imdbId": "tt0105236",
-          "imdb": {
-            "rating": 8.2,
-            "votes": 1190875
-          },
-          "rt": {
-            "tomatometer": 90,
-            "reviews": 84
-          },
-          "flags": []
-        },
-        {
-          "rank": 4,
-          "title": "Django Unchained",
-          "year": 2012,
-          "tmdbId": 68718,
-          "imdbId": "tt1853728",
-          "imdb": {
-            "rating": 8.5,
-            "votes": 1933100
-          },
-          "rt": {
-            "tomatometer": 87,
-            "reviews": 296
-          },
-          "flags": []
-        },
-        {
-          "rank": 5,
-          "title": "Kill Bill: Vol. 1",
-          "year": 2003,
-          "tmdbId": 24,
-          "imdbId": "tt0266697",
-          "imdb": {
-            "rating": 8.2,
-            "votes": 1336646
-          },
-          "rt": {
-            "tomatometer": 85,
-            "reviews": 234
-          },
-          "flags": []
-        },
-        {
-          "rank": 6,
-          "title": "Jackie Brown",
-          "year": 1997,
-          "tmdbId": 184,
-          "imdbId": "tt0119396",
-          "imdb": {
-            "rating": 7.5,
-            "votes": 411239
-          },
-          "rt": {
-            "tomatometer": 88,
-            "reviews": 97
-          },
-          "flags": []
-        },
-        {
-          "rank": 7,
-          "title": "Kill Bill: Vol. 2",
-          "year": 2004,
-          "tmdbId": 393,
-          "imdbId": "tt0378194",
-          "imdb": {
-            "rating": 8.0,
-            "votes": 887209
-          },
-          "rt": {
-            "tomatometer": 84,
-            "reviews": 241
-          },
-          "flags": []
-        },
-        {
-          "rank": 8,
-          "title": "Once Upon a Time in... Hollywood",
-          "year": 2019,
-          "tmdbId": 466272,
-          "imdbId": "tt7131622",
-          "imdb": {
-            "rating": 7.6,
-            "votes": 992702
-          },
-          "rt": {
-            "tomatometer": 86,
-            "reviews": 581
-          },
-          "flags": []
-        },
-        {
-          "rank": 9,
-          "title": "The Hateful Eight",
-          "year": 2015,
-          "tmdbId": 273248,
-          "imdbId": "tt3460252",
-          "imdb": {
-            "rating": 7.8,
-            "votes": 737806
-          },
-          "rt": {
-            "tomatometer": 74,
-            "reviews": 331
-          },
-          "flags": []
-        },
-        {
-          "rank": 10,
-          "title": "Death Proof",
-          "year": 2007,
-          "tmdbId": 1991,
-          "imdbId": "tt1028528",
-          "imdb": {
-            "rating": 7.0,
-            "votes": 339101
-          },
-          "rt": {
-            "tomatometer": 67,
-            "reviews": 45
-          },
-          "flags": []
-        }
-      ]
+      ],
+      "debutYear": 1955,
+      "debutFilm": "La Pointe Courte"
     },
     {
       "id": "francis-ford-coppola",
@@ -2404,7 +1327,1115 @@
           },
           "flags": []
         }
-      ]
+      ],
+      "debutYear": 1963,
+      "debutFilm": "Dementia 13"
+    },
+    {
+      "id": "martin-scorsese",
+      "name": "Martin Scorsese",
+      "tmdbPersonId": 1032,
+      "films": [
+        {
+          "rank": 1,
+          "title": "GoodFellas",
+          "year": 1990,
+          "tmdbId": 769,
+          "imdbId": "tt0099685",
+          "imdb": {
+            "rating": 8.7,
+            "votes": 1423581
+          },
+          "rt": {
+            "tomatometer": 93,
+            "reviews": 169
+          },
+          "flags": []
+        },
+        {
+          "rank": 2,
+          "title": "The Last Waltz",
+          "year": 1978,
+          "tmdbId": 13963,
+          "imdbId": "tt0077838",
+          "imdb": {
+            "rating": 8.1,
+            "votes": 22644
+          },
+          "rt": {
+            "tomatometer": 98,
+            "reviews": 58
+          },
+          "flags": ["documentary"]
+        },
+        {
+          "rank": 3,
+          "title": "The Departed",
+          "year": 2006,
+          "tmdbId": 1422,
+          "imdbId": "tt0407887",
+          "imdb": {
+            "rating": 8.5,
+            "votes": 1590164
+          },
+          "rt": {
+            "tomatometer": 91,
+            "reviews": 286
+          },
+          "flags": []
+        },
+        {
+          "rank": 4,
+          "title": "Raging Bull",
+          "year": 1980,
+          "tmdbId": 1578,
+          "imdbId": "tt0081398",
+          "imdb": {
+            "rating": 8.1,
+            "votes": 416403
+          },
+          "rt": {
+            "tomatometer": 92,
+            "reviews": 151
+          },
+          "flags": []
+        },
+        {
+          "rank": 5,
+          "title": "Killers of the Flower Moon",
+          "year": 2023,
+          "tmdbId": 466420,
+          "imdbId": "tt5537002",
+          "imdb": {
+            "rating": 7.5,
+            "votes": 316591
+          },
+          "rt": {
+            "tomatometer": 93,
+            "reviews": 476
+          },
+          "flags": []
+        },
+        {
+          "rank": 6,
+          "title": "Taxi Driver",
+          "year": 1976,
+          "tmdbId": 103,
+          "imdbId": "tt0075314",
+          "imdb": {
+            "rating": 8.2,
+            "votes": 1048567
+          },
+          "rt": {
+            "tomatometer": 89,
+            "reviews": 163
+          },
+          "flags": []
+        },
+        {
+          "rank": 7,
+          "title": "Casino",
+          "year": 1995,
+          "tmdbId": 524,
+          "imdbId": "tt0112641",
+          "imdb": {
+            "rating": 8.2,
+            "votes": 631744
+          },
+          "rt": {
+            "tomatometer": 78,
+            "reviews": 73
+          },
+          "flags": []
+        },
+        {
+          "rank": 8,
+          "title": "Mean Streets",
+          "year": 1973,
+          "tmdbId": 203,
+          "imdbId": "tt0070379",
+          "imdb": {
+            "rating": 7.1,
+            "votes": 130484
+          },
+          "rt": {
+            "tomatometer": 92,
+            "reviews": 75
+          },
+          "flags": []
+        },
+        {
+          "rank": 9,
+          "title": "After Hours",
+          "year": 1985,
+          "tmdbId": 10843,
+          "imdbId": "tt0088680",
+          "imdb": {
+            "rating": 7.6,
+            "votes": 102089
+          },
+          "rt": {
+            "tomatometer": 90,
+            "reviews": 67
+          },
+          "flags": []
+        },
+        {
+          "rank": 10,
+          "title": "The King of Comedy",
+          "year": 1982,
+          "tmdbId": 262,
+          "imdbId": "tt0085794",
+          "imdb": {
+            "rating": 7.8,
+            "votes": 136588
+          },
+          "rt": {
+            "tomatometer": 89,
+            "reviews": 71
+          },
+          "flags": []
+        }
+      ],
+      "debutYear": 1967,
+      "debutFilm": "Who's That Knocking at My Door"
+    },
+    {
+      "id": "steven-spielberg",
+      "name": "Steven Spielberg",
+      "tmdbPersonId": 488,
+      "films": [
+        {
+          "rank": 1,
+          "title": "Schindler's List",
+          "year": 1993,
+          "tmdbId": 424,
+          "imdbId": "tt0108052",
+          "imdb": {
+            "rating": 9.0,
+            "votes": 1613369
+          },
+          "rt": {
+            "tomatometer": 98,
+            "reviews": 135
+          },
+          "flags": []
+        },
+        {
+          "rank": 2,
+          "title": "Saving Private Ryan",
+          "year": 1998,
+          "tmdbId": 857,
+          "imdbId": "tt0120815",
+          "imdb": {
+            "rating": 8.6,
+            "votes": 1672798
+          },
+          "rt": {
+            "tomatometer": 94,
+            "reviews": 147
+          },
+          "flags": []
+        },
+        {
+          "rank": 3,
+          "title": "E.T. the Extra-Terrestrial",
+          "year": 1982,
+          "tmdbId": 601,
+          "imdbId": "tt0083866",
+          "imdb": {
+            "rating": 7.9,
+            "votes": 479403
+          },
+          "rt": {
+            "tomatometer": 99,
+            "reviews": 147
+          },
+          "flags": []
+        },
+        {
+          "rank": 4,
+          "title": "Raiders of the Lost Ark",
+          "year": 1981,
+          "tmdbId": 85,
+          "imdbId": "tt0082971",
+          "imdb": {
+            "rating": 8.4,
+            "votes": 1125699
+          },
+          "rt": {
+            "tomatometer": 94,
+            "reviews": 157
+          },
+          "flags": []
+        },
+        {
+          "rank": 5,
+          "title": "Jaws",
+          "year": 1975,
+          "tmdbId": 578,
+          "imdbId": "tt0073195",
+          "imdb": {
+            "rating": 8.1,
+            "votes": 754342
+          },
+          "rt": {
+            "tomatometer": 97,
+            "reviews": 178
+          },
+          "flags": []
+        },
+        {
+          "rank": 6,
+          "title": "Catch Me If You Can",
+          "year": 2002,
+          "tmdbId": 640,
+          "imdbId": "tt0264464",
+          "imdb": {
+            "rating": 8.1,
+            "votes": 1274186
+          },
+          "rt": {
+            "tomatometer": 96,
+            "reviews": 203
+          },
+          "flags": []
+        },
+        {
+          "rank": 7,
+          "title": "Jurassic Park",
+          "year": 1993,
+          "tmdbId": 329,
+          "imdbId": "tt0107290",
+          "imdb": {
+            "rating": 8.2,
+            "votes": 1206398
+          },
+          "rt": {
+            "tomatometer": 91,
+            "reviews": 203
+          },
+          "flags": []
+        },
+        {
+          "rank": 8,
+          "title": "Close Encounters of the Third Kind",
+          "year": 1977,
+          "tmdbId": 840,
+          "imdbId": "tt0075860",
+          "imdb": {
+            "rating": 7.6,
+            "votes": 239993
+          },
+          "rt": {
+            "tomatometer": 91,
+            "reviews": 118
+          },
+          "flags": []
+        },
+        {
+          "rank": 9,
+          "title": "Minority Report",
+          "year": 2002,
+          "tmdbId": 180,
+          "imdbId": "tt0181689",
+          "imdb": {
+            "rating": 7.6,
+            "votes": 630118
+          },
+          "rt": {
+            "tomatometer": 89,
+            "reviews": 261
+          },
+          "flags": []
+        },
+        {
+          "rank": 10,
+          "title": "Munich",
+          "year": 2005,
+          "tmdbId": 612,
+          "imdbId": "tt0408306",
+          "imdb": {
+            "rating": 7.5,
+            "votes": 257093
+          },
+          "rt": {
+            "tomatometer": 78,
+            "reviews": 209
+          },
+          "flags": []
+        }
+      ],
+      "debutYear": 1971,
+      "debutFilm": "Duel"
+    },
+    {
+      "id": "hayao-miyazaki",
+      "name": "Hayao Miyazaki",
+      "tmdbPersonId": 608,
+      "films": [
+        {
+          "rank": 1,
+          "title": "Spirited Away",
+          "year": 2001,
+          "tmdbId": 129,
+          "imdbId": "tt0245429",
+          "imdb": {
+            "rating": 8.6,
+            "votes": 993496
+          },
+          "rt": {
+            "tomatometer": 96,
+            "reviews": 226
+          },
+          "flags": []
+        },
+        {
+          "rank": 2,
+          "title": "Princess Mononoke",
+          "year": 1997,
+          "tmdbId": 128,
+          "imdbId": "tt0119698",
+          "imdb": {
+            "rating": 8.3,
+            "votes": 494423
+          },
+          "rt": {
+            "tomatometer": 94,
+            "reviews": 124
+          },
+          "flags": []
+        },
+        {
+          "rank": 3,
+          "title": "Kiki's Delivery Service",
+          "year": 1989,
+          "tmdbId": 16859,
+          "imdbId": "tt0097814",
+          "imdb": {
+            "rating": 7.8,
+            "votes": 193692
+          },
+          "rt": {
+            "tomatometer": 98,
+            "reviews": 48
+          },
+          "flags": []
+        },
+        {
+          "rank": 4,
+          "title": "Castle in the Sky",
+          "year": 1986,
+          "tmdbId": 10515,
+          "imdbId": "tt0092067",
+          "imdb": {
+            "rating": 8.0,
+            "votes": 201764
+          },
+          "rt": {
+            "tomatometer": 96,
+            "reviews": 28
+          },
+          "flags": []
+        },
+        {
+          "rank": 5,
+          "title": "My Neighbor Totoro",
+          "year": 1988,
+          "tmdbId": 8392,
+          "imdbId": "tt0096283",
+          "imdb": {
+            "rating": 8.1,
+            "votes": 443270
+          },
+          "rt": {
+            "tomatometer": 94,
+            "reviews": 64
+          },
+          "flags": []
+        },
+        {
+          "rank": 6,
+          "title": "Howl's Moving Castle",
+          "year": 2004,
+          "tmdbId": 4935,
+          "imdbId": "tt0347149",
+          "imdb": {
+            "rating": 8.2,
+            "votes": 525711
+          },
+          "rt": {
+            "tomatometer": 87,
+            "reviews": 183
+          },
+          "flags": []
+        },
+        {
+          "rank": 7,
+          "title": "Porco Rosso",
+          "year": 1992,
+          "tmdbId": 11621,
+          "imdbId": "tt0104652",
+          "imdb": {
+            "rating": 7.7,
+            "votes": 119666
+          },
+          "rt": {
+            "tomatometer": 96,
+            "reviews": 23
+          },
+          "flags": []
+        },
+        {
+          "rank": 8,
+          "title": "The Boy and the Heron",
+          "year": 2023,
+          "tmdbId": 508883,
+          "imdbId": "tt6587046",
+          "imdb": {
+            "rating": 7.3,
+            "votes": 152775
+          },
+          "rt": {
+            "tomatometer": 96,
+            "reviews": 276
+          },
+          "flags": []
+        },
+        {
+          "rank": 9,
+          "title": "Nausicaä of the Valley of the Wind",
+          "year": 1984,
+          "tmdbId": 81,
+          "imdbId": "tt0087544",
+          "imdb": {
+            "rating": 8.0,
+            "votes": 200328
+          },
+          "rt": {
+            "tomatometer": 87,
+            "reviews": 23
+          },
+          "flags": []
+        },
+        {
+          "rank": 10,
+          "title": "The Wind Rises",
+          "year": 2013,
+          "tmdbId": 149870,
+          "imdbId": "tt2013293",
+          "imdb": {
+            "rating": 7.8,
+            "votes": 116131
+          },
+          "rt": {
+            "tomatometer": 89,
+            "reviews": 183
+          },
+          "flags": []
+        }
+      ],
+      "debutYear": 1979,
+      "debutFilm": "The Castle of Cagliostro"
+    },
+    {
+      "id": "wong-kar-wai",
+      "name": "Wong Kar-wai",
+      "tmdbPersonId": 12453,
+      "films": [
+        {
+          "rank": 1,
+          "title": "In the Mood for Love",
+          "year": 2000,
+          "tmdbId": 843,
+          "imdbId": "tt0118694",
+          "imdb": {
+            "rating": 8.0,
+            "votes": 192928
+          },
+          "rt": {
+            "tomatometer": 92,
+            "reviews": 191
+          },
+          "flags": []
+        },
+        {
+          "rank": 2,
+          "title": "Fallen Angels",
+          "year": 1995,
+          "tmdbId": 11220,
+          "imdbId": "tt0112913",
+          "imdb": {
+            "rating": 7.5,
+            "votes": 62011
+          },
+          "rt": {
+            "tomatometer": 95,
+            "reviews": 22
+          },
+          "flags": []
+        },
+        {
+          "rank": 3,
+          "title": "Chungking Express",
+          "year": 1994,
+          "tmdbId": 11104,
+          "imdbId": "tt0109424",
+          "imdb": {
+            "rating": 7.9,
+            "votes": 115106
+          },
+          "rt": {
+            "tomatometer": 88,
+            "reviews": 68
+          },
+          "flags": []
+        },
+        {
+          "rank": 4,
+          "title": "Days of Being Wild",
+          "year": 1990,
+          "tmdbId": 18311,
+          "imdbId": "tt0101258",
+          "imdb": {
+            "rating": 7.4,
+            "votes": 29212
+          },
+          "rt": {
+            "tomatometer": 91,
+            "reviews": 32
+          },
+          "flags": []
+        },
+        {
+          "rank": 5,
+          "title": "Happy Together",
+          "year": 1997,
+          "tmdbId": 18329,
+          "imdbId": "tt0118845",
+          "imdb": {
+            "rating": 7.6,
+            "votes": 39173
+          },
+          "rt": {
+            "tomatometer": 83,
+            "reviews": 42
+          },
+          "flags": []
+        },
+        {
+          "rank": 6,
+          "title": "2046",
+          "year": 2004,
+          "tmdbId": 844,
+          "imdbId": "tt0212712",
+          "imdb": {
+            "rating": 7.4,
+            "votes": 65225
+          },
+          "rt": {
+            "tomatometer": 87,
+            "reviews": 119
+          },
+          "flags": []
+        },
+        {
+          "rank": 7,
+          "title": "Ashes of Time",
+          "year": 1994,
+          "tmdbId": 40751,
+          "imdbId": "tt0109688",
+          "imdb": {
+            "rating": 7.0,
+            "votes": 18532
+          },
+          "rt": {
+            "tomatometer": null,
+            "reviews": 3
+          },
+          "flags": []
+        },
+        {
+          "rank": 8,
+          "title": "The Grandmaster",
+          "year": 2013,
+          "tmdbId": 44865,
+          "imdbId": "tt1462900",
+          "imdb": {
+            "rating": 6.6,
+            "votes": 39181
+          },
+          "rt": {
+            "tomatometer": 78,
+            "reviews": 139
+          },
+          "flags": []
+        }
+      ],
+      "debutYear": 1988,
+      "debutFilm": "As Tears Go By"
+    },
+    {
+      "id": "quentin-tarantino",
+      "name": "Quentin Tarantino",
+      "tmdbPersonId": 138,
+      "scoresReadOn": "2026-12-22",
+      "films": [
+        {
+          "rank": 1,
+          "title": "Pulp Fiction",
+          "year": 1994,
+          "tmdbId": 680,
+          "imdbId": "tt0110912",
+          "imdb": {
+            "rating": 8.8,
+            "votes": 2490711
+          },
+          "rt": {
+            "tomatometer": 92,
+            "reviews": 186
+          },
+          "flags": []
+        },
+        {
+          "rank": 2,
+          "title": "Inglourious Basterds",
+          "year": 2009,
+          "tmdbId": 16869,
+          "imdbId": "tt0361748",
+          "imdb": {
+            "rating": 8.4,
+            "votes": 1837107
+          },
+          "rt": {
+            "tomatometer": 89,
+            "reviews": 329
+          },
+          "flags": []
+        },
+        {
+          "rank": 3,
+          "title": "Reservoir Dogs",
+          "year": 1992,
+          "tmdbId": 500,
+          "imdbId": "tt0105236",
+          "imdb": {
+            "rating": 8.2,
+            "votes": 1190875
+          },
+          "rt": {
+            "tomatometer": 90,
+            "reviews": 84
+          },
+          "flags": []
+        },
+        {
+          "rank": 4,
+          "title": "Django Unchained",
+          "year": 2012,
+          "tmdbId": 68718,
+          "imdbId": "tt1853728",
+          "imdb": {
+            "rating": 8.5,
+            "votes": 1933100
+          },
+          "rt": {
+            "tomatometer": 87,
+            "reviews": 296
+          },
+          "flags": []
+        },
+        {
+          "rank": 5,
+          "title": "Kill Bill: Vol. 1",
+          "year": 2003,
+          "tmdbId": 24,
+          "imdbId": "tt0266697",
+          "imdb": {
+            "rating": 8.2,
+            "votes": 1336646
+          },
+          "rt": {
+            "tomatometer": 85,
+            "reviews": 234
+          },
+          "flags": []
+        },
+        {
+          "rank": 6,
+          "title": "Jackie Brown",
+          "year": 1997,
+          "tmdbId": 184,
+          "imdbId": "tt0119396",
+          "imdb": {
+            "rating": 7.5,
+            "votes": 411239
+          },
+          "rt": {
+            "tomatometer": 88,
+            "reviews": 97
+          },
+          "flags": []
+        },
+        {
+          "rank": 7,
+          "title": "Kill Bill: Vol. 2",
+          "year": 2004,
+          "tmdbId": 393,
+          "imdbId": "tt0378194",
+          "imdb": {
+            "rating": 8.0,
+            "votes": 887209
+          },
+          "rt": {
+            "tomatometer": 84,
+            "reviews": 241
+          },
+          "flags": []
+        },
+        {
+          "rank": 8,
+          "title": "Once Upon a Time in... Hollywood",
+          "year": 2019,
+          "tmdbId": 466272,
+          "imdbId": "tt7131622",
+          "imdb": {
+            "rating": 7.6,
+            "votes": 992702
+          },
+          "rt": {
+            "tomatometer": 86,
+            "reviews": 581
+          },
+          "flags": []
+        },
+        {
+          "rank": 9,
+          "title": "The Hateful Eight",
+          "year": 2015,
+          "tmdbId": 273248,
+          "imdbId": "tt3460252",
+          "imdb": {
+            "rating": 7.8,
+            "votes": 737806
+          },
+          "rt": {
+            "tomatometer": 74,
+            "reviews": 331
+          },
+          "flags": []
+        },
+        {
+          "rank": 10,
+          "title": "Death Proof",
+          "year": 2007,
+          "tmdbId": 1991,
+          "imdbId": "tt1028528",
+          "imdb": {
+            "rating": 7.0,
+            "votes": 339101
+          },
+          "rt": {
+            "tomatometer": 67,
+            "reviews": 45
+          },
+          "flags": []
+        }
+      ],
+      "debutYear": 1992,
+      "debutFilm": "Reservoir Dogs"
+    },
+    {
+      "id": "christopher-nolan",
+      "name": "Christopher Nolan",
+      "tmdbPersonId": 525,
+      "scoresReadOn": "2026-12-22",
+      "films": [
+        {
+          "rank": 1,
+          "title": "The Dark Knight",
+          "year": 2008,
+          "tmdbId": 155,
+          "imdbId": "tt0468569",
+          "imdb": {
+            "rating": 9.1,
+            "votes": 3262568
+          },
+          "rt": {
+            "tomatometer": 94,
+            "reviews": 337
+          },
+          "flags": []
+        },
+        {
+          "rank": 2,
+          "title": "The Odyssey",
+          "year": 2026,
+          "tmdbId": 1368337,
+          "imdbId": "tt33764258",
+          "imdb": {
+            "rating": 8.3,
+            "votes": 636643
+          },
+          "rt": {
+            "tomatometer": 94,
+            "reviews": 520
+          },
+          "flags": []
+        },
+        {
+          "rank": 3,
+          "title": "Inception",
+          "year": 2010,
+          "tmdbId": 27205,
+          "imdbId": "tt1375666",
+          "imdb": {
+            "rating": 8.8,
+            "votes": 2900622
+          },
+          "rt": {
+            "tomatometer": 86,
+            "reviews": 364
+          },
+          "flags": []
+        },
+        {
+          "rank": 4,
+          "title": "Memento",
+          "year": 2000,
+          "tmdbId": 77,
+          "imdbId": "tt0209144",
+          "imdb": {
+            "rating": 8.4,
+            "votes": 1471931
+          },
+          "rt": {
+            "tomatometer": 93,
+            "reviews": 184
+          },
+          "flags": []
+        },
+        {
+          "rank": 5,
+          "title": "The Dark Knight Rises",
+          "year": 2012,
+          "tmdbId": 49026,
+          "imdbId": "tt1345836",
+          "imdb": {
+            "rating": 8.4,
+            "votes": 2045314
+          },
+          "rt": {
+            "tomatometer": 87,
+            "reviews": 376
+          },
+          "flags": []
+        },
+        {
+          "rank": 6,
+          "title": "Oppenheimer",
+          "year": 2023,
+          "tmdbId": 872585,
+          "imdbId": "tt15398776",
+          "imdb": {
+            "rating": 8.2,
+            "votes": 1120447
+          },
+          "rt": {
+            "tomatometer": 93,
+            "reviews": 510
+          },
+          "flags": []
+        },
+        {
+          "rank": 7,
+          "title": "Interstellar",
+          "year": 2014,
+          "tmdbId": 157336,
+          "imdbId": "tt0816692",
+          "imdb": {
+            "rating": 8.7,
+            "votes": 2649442
+          },
+          "rt": {
+            "tomatometer": 73,
+            "reviews": 374
+          },
+          "flags": []
+        },
+        {
+          "rank": 8,
+          "title": "The Prestige",
+          "year": 2006,
+          "tmdbId": 1124,
+          "imdbId": "tt0482571",
+          "imdb": {
+            "rating": 8.5,
+            "votes": 1649132
+          },
+          "rt": {
+            "tomatometer": 77,
+            "reviews": 210
+          },
+          "flags": []
+        },
+        {
+          "rank": 9,
+          "title": "Dunkirk",
+          "year": 2017,
+          "tmdbId": 374720,
+          "imdbId": "tt5013056",
+          "imdb": {
+            "rating": 7.8,
+            "votes": 836163
+          },
+          "rt": {
+            "tomatometer": 92,
+            "reviews": 469
+          },
+          "flags": []
+        },
+        {
+          "rank": 10,
+          "title": "Batman Begins",
+          "year": 2005,
+          "tmdbId": 272,
+          "imdbId": "tt0372784",
+          "imdb": {
+            "rating": 8.2,
+            "votes": 1760860
+          },
+          "rt": {
+            "tomatometer": 85,
+            "reviews": 283
+          },
+          "flags": []
+        }
+      ],
+      "debutYear": 1998,
+      "debutFilm": "Following"
+    },
+    {
+      "id": "bong-joon-ho",
+      "name": "Bong Joon-ho",
+      "tmdbPersonId": 21684,
+      "films": [
+        {
+          "rank": 1,
+          "title": "Parasite",
+          "year": 2019,
+          "tmdbId": 496243,
+          "imdbId": "tt6751668",
+          "imdb": {
+            "rating": 8.5,
+            "votes": 1208785
+          },
+          "rt": {
+            "tomatometer": 99,
+            "reviews": 484
+          },
+          "flags": []
+        },
+        {
+          "rank": 2,
+          "title": "Memories of Murder",
+          "year": 2003,
+          "tmdbId": 11423,
+          "imdbId": "tt0353969",
+          "imdb": {
+            "rating": 8.1,
+            "votes": 278761
+          },
+          "rt": {
+            "tomatometer": 95,
+            "reviews": 78
+          },
+          "flags": []
+        },
+        {
+          "rank": 3,
+          "title": "Mother",
+          "year": 2009,
+          "tmdbId": 30018,
+          "imdbId": "tt1216496",
+          "imdb": {
+            "rating": 7.7,
+            "votes": 82353
+          },
+          "rt": {
+            "tomatometer": 96,
+            "reviews": 120
+          },
+          "flags": []
+        },
+        {
+          "rank": 4,
+          "title": "Snowpiercer",
+          "year": 2013,
+          "tmdbId": 110415,
+          "imdbId": "tt1706620",
+          "imdb": {
+            "rating": 7.1,
+            "votes": 427503
+          },
+          "rt": {
+            "tomatometer": 94,
+            "reviews": 264
+          },
+          "flags": []
+        },
+        {
+          "rank": 5,
+          "title": "The Host",
+          "year": 2006,
+          "tmdbId": 1255,
+          "imdbId": "tt0468492",
+          "imdb": {
+            "rating": 7.1,
+            "votes": 145535
+          },
+          "rt": {
+            "tomatometer": 93,
+            "reviews": 154
+          },
+          "flags": []
+        },
+        {
+          "rank": 6,
+          "title": "Okja",
+          "year": 2017,
+          "tmdbId": 387426,
+          "imdbId": "tt3967856",
+          "imdb": {
+            "rating": 7.3,
+            "votes": 143941
+          },
+          "rt": {
+            "tomatometer": 87,
+            "reviews": 238
+          },
+          "flags": []
+        },
+        {
+          "rank": 7,
+          "title": "Barking Dogs Never Bite",
+          "year": 2000,
+          "tmdbId": 21531,
+          "imdbId": "tt0269743",
+          "imdb": {
+            "rating": 6.9,
+            "votes": 12295
+          },
+          "rt": {
+            "tomatometer": 88,
+            "reviews": 17
+          },
+          "flags": []
+        }
+      ],
+      "debutYear": 2000,
+      "debutFilm": "Barking Dogs Never Bite"
     }
-  ]
+  ],
+  "wheelOrder": "By the year each director made a first feature, oldest first."
 }

@@ -180,76 +180,26 @@ it('keeps the signature licence where attribution is required', async () => {
   expect(footer.textContent).toContain('CC BY-SA 3.0, via Wikimedia Commons');
   expect(footer.querySelector('a').textContent).toBe('Excreto');
 });
-it('opens a nested modal, Escape closes only it, returns focus and retains profile scroll', async () => {
-  await mount();
-  await open();
-  const state = window.history.state;
-  const scroller = host.querySelector('.overflow-y-auto');
-  scroller.scrollTop = 123;
-  const opener = section('Essentials').querySelector('button');
-  await click(opener);
-  expect(host.querySelectorAll('[role="dialog"]')).toHaveLength(2);
-  const back = vi.spyOn(window.history, 'back').mockImplementation(() => {});
-  await act(async () =>
-    document.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-    ),
-  );
-  expect(back).toHaveBeenCalledTimes(1);
-  back.mockRestore();
-  await pop(state);
-  expect(host.querySelectorAll('[role="dialog"]')).toHaveLength(1);
-  expect(document.activeElement).toBe(opener);
-  expect(scroller.scrollTop).toBe(123);
-});
-it.each(['added', 'exists', 'restored', 'removed', undefined])(
-  'adds explicitly with exact identity and reports %s honestly',
-  async (status) => {
-    const onAddItem = vi.fn().mockResolvedValue({ status });
-    await mount({ onAddItem });
+it.each(['Essentials', 'Watch Next'])(
+  'opens shared details from %s without leaving the profile',
+  async (list) => {
+    const onOpenItem = vi.fn();
+    await mount({ onOpenItem });
     await open();
-    await click(section('Essentials').querySelector('button'));
-    expect(onAddItem).not.toHaveBeenCalled();
-    await click(button('Add to shelf'));
-    expect(onAddItem).toHaveBeenCalledExactlyOnceWith(
+    const state = window.history.state;
+    const scroller = host.querySelector('.overflow-y-auto');
+    scroller.scrollTop = 123;
+    const opener = section(list).querySelector('button');
+    await click(opener);
+    expect(onOpenItem).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({
-        source: expect.objectContaining({
-          provider: 'tmdb',
-          providerId: String(first.tmdbId),
-        }),
+        providerId: String(first.tmdbId),
+        type: 'movie',
       }),
-      { allowRestore: false },
     );
-    const messages = {
-      added: 'Added to your shared shelf.',
-      exists: 'Already on your shared shelf.',
-      restored: 'Restored to your shared shelf.',
-      removed: 'This title is in Recently removed.',
-      undefined: 'Could not confirm the save.',
-    };
-    expect(host.textContent).toContain(messages[status]);
-  },
-);
-it.each(['owned', 'removed', 'mismatch', 'failure'])(
-  'guards Add for %s',
-  async (scenario) => {
-    if (scenario === 'mismatch')
-      getMediaDetails.mockResolvedValue({
-        provider: 'tmdb',
-        providerId: 'wrong',
-      });
-    if (scenario === 'failure')
-      getMediaDetails.mockRejectedValue(new Error('offline'));
-    const onAddItem = vi.fn();
-    await mount({
-      onAddItem,
-      items: scenario === 'owned' ? [owned(first)] : [],
-      removedItems: scenario === 'removed' ? [owned(first)] : [],
-    });
-    await open();
-    await click(section('Essentials').querySelector('button'));
-    expect(button('Add to shelf')).toBeUndefined();
-    expect(onAddItem).not.toHaveBeenCalled();
+    expect(window.history.state).toEqual(state);
+    expect(host.querySelectorAll('[role="dialog"]')).toHaveLength(1);
+    expect(scroller.scrollTop).toBe(123);
   },
 );
 it('applies the warm monochrome filter only to the directory portrait', async () => {
@@ -351,30 +301,6 @@ it('clamps Watch Next titles while retaining their full text and accessible name
     expect(title.title).toBe(title.textContent);
     expect(tile.textContent).toContain(title.title);
   }
-});
-
-it('retries failed details without adding and removes a broken modal poster', async () => {
-  const onAddItem = vi.fn();
-  await mount({ onAddItem });
-  await open();
-  getMediaDetails.mockRejectedValue(new Error('offline'));
-  await click(section('Essentials').querySelector('button'));
-  expect(host.querySelector('[role="alert"]')).toBeTruthy();
-  getMediaDetails.mockClear();
-  getMediaDetails.mockImplementation(async ({ providerId }) => ({
-    provider: 'tmdb',
-    providerId,
-    type: 'movie',
-    posterUrl: '/broken-modal',
-    overview: 'Recovered synopsis',
-  }));
-  await click(button('Try again'));
-  expect(getMediaDetails).toHaveBeenCalledTimes(1);
-  expect(host.textContent).toContain('Recovered synopsis');
-  const poster = host.querySelector('img[src="/broken-modal"]');
-  await act(async () => poster.dispatchEvent(new Event('error')));
-  expect(poster.isConnected).toBe(false);
-  expect(onAddItem).not.toHaveBeenCalled();
 });
 
 it('fades the rest first, then morphs only the tapped photo, name and signature', async () => {

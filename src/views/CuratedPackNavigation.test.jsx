@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { afterEach, expect, it, vi } from 'vitest';
 import { CURATED_PACKS } from '../config/curatedPacks.js';
 import TonightView from './TonightView.jsx';
+import CuratedPackPage from './CuratedPackPage.jsx';
 import { useViewHistory } from '../app/useViewHistory.js';
 
 vi.mock('./components/tonight/HeroCarousel.jsx', () => ({
@@ -229,5 +230,40 @@ it('keeps draft content out of production even with the preview query', async ()
     expect(host.querySelector('[data-curated-pack]')).toBeNull();
   } finally {
     await close();
+  }
+});
+
+it('opens shared details for both chapter banner posters', async () => {
+  const pack = CURATED_PACKS.find(
+    (entry) => entry.id === 'black-comedy-excellence',
+  );
+  const items = pack.chapters[0].films.slice(0, 2).map((film) => ({
+    id: film.id,
+    provider: 'tmdb',
+    providerId: String(film.tmdbId),
+    type: 'movie',
+  }));
+  const onOpenItem = vi.fn();
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  try {
+    await act(async () =>
+      root.render(
+        <CuratedPackPage
+          pack={pack}
+          items={items}
+          onOpenItem={onOpenItem}
+          onClose={vi.fn()}
+        />,
+      ),
+    );
+    const posters = host.querySelectorAll('button[data-reveal="poster"]');
+    await click(posters[0]);
+    await click(posters[1]);
+    expect(onOpenItem.mock.calls).toEqual([[items[0]], [items[1]]]);
+  } finally {
+    await act(async () => root.unmount());
+    host.remove();
   }
 });

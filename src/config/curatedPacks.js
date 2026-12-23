@@ -35,32 +35,6 @@ const PACKS = [
         ],
       },
       {
-        id: 'comic-icons-star-turns',
-        title: 'Comic Icons & Star Turns',
-        description:
-          'Find performer-led films and showcases centered on comic personas.',
-        films: [
-          { id: 'coming-to-america', title: 'Coming to America', year: 1988 },
-          {
-            id: 'the-nutty-professor',
-            title: 'The Nutty Professor',
-            year: 1996,
-          },
-          {
-            id: 'the-original-kings-of-comedy',
-            title: 'The Original Kings of Comedy',
-            year: 2000,
-          },
-          {
-            id: 'dolemite-is-my-name',
-            title: 'Dolemite Is My Name',
-            year: 2019,
-          },
-          { id: 'top-five', title: 'Top Five', year: 2014 },
-          { id: 'sister-act', title: 'Sister Act', year: 1992 },
-        ],
-      },
-      {
         id: 'friends-family-community',
         title: 'Friends, Family & Community',
         description:
@@ -82,6 +56,17 @@ const PACKS = [
           { id: 'life', title: 'Life', year: 1999 },
           { id: 'baps', title: 'B.A.P.S.', year: 1997 },
           { id: 'how-high', title: 'How High', year: 2001 },
+          {
+            id: 'the-nutty-professor',
+            title: 'The Nutty Professor',
+            year: 1996,
+          },
+          { id: 'sister-act', title: 'Sister Act', year: 1992 },
+          {
+            id: 'diary-of-a-mad-black-woman',
+            title: 'Diary of a Mad Black Woman',
+            year: 2005,
+          },
         ],
       },
       {
@@ -115,6 +100,11 @@ const PACKS = [
           { id: 'soul-plane', title: 'Soul Plane', year: 2004 },
           { id: 'scary-movie', title: 'Scary Movie', year: 2000 },
           { id: 'cb4', title: 'CB4', year: 1993 },
+          {
+            id: 'dolemite-is-my-name',
+            title: 'Dolemite Is My Name',
+            year: 2019,
+          },
         ],
       },
       {
@@ -131,17 +121,13 @@ const PACKS = [
             year: 1996,
           },
           { id: 'booty-call', title: 'Booty Call', year: 1997 },
-          {
-            id: 'diary-of-a-mad-black-woman',
-            title: 'Diary of a Mad Black Woman',
-            year: 2005,
-          },
           { id: 'the-best-man', title: 'The Best Man', year: 1999 },
           { id: 'waiting-to-exhale', title: 'Waiting to Exhale', year: 1995 },
           { id: 'poetic-justice', title: 'Poetic Justice', year: 1993 },
           { id: 'brown-sugar', title: 'Brown Sugar', year: 2002 },
           { id: 'love-and-basketball', title: 'Love & Basketball', year: 2000 },
           { id: 'love-jones', title: 'Love Jones', year: 1997 },
+          { id: 'coming-to-america', title: 'Coming to America', year: 1988 },
         ],
       },
       {

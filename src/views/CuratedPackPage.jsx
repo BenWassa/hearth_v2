@@ -3,9 +3,9 @@ import Dialog from '../components/ui/Dialog.jsx';
 import { ChevronDown, X } from 'lucide-react';
 import IconButton from '../components/ui/IconButton.jsx';
 import FilmRail from '../components/curated/FilmRail.jsx';
-import FilmPreview from '../components/curated/FilmPreview.jsx';
+import { openFilmDetails } from '../components/curated/filmDetails.js';
 import PackArt from '../components/curated/PackArt.jsx';
-import { loadFilms } from '../components/curated/filmMedia.js';
+import { loadFilms, prefetchFilms } from '../components/curated/filmMedia.js';
 import './CuratedPackPage.css';
 
 function ChapterArt({ chapter, onOpen }) {
@@ -58,7 +58,7 @@ function ChapterArt({ chapter, onOpen }) {
             type="button"
             data-reveal="poster"
             aria-label={`${film.title} (${film.year})`}
-            onClick={(event) => onOpen(film, event.currentTarget)}
+            onClick={() => onOpen(film)}
             className="block aspect-[2/3] w-full overflow-hidden rounded-sm bg-stone-800 shadow-lg shadow-stone-950/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
           >
             <PackArt
@@ -144,59 +144,48 @@ const SlotPlaceholder = ({ label, className = '' }) => (
   </div>
 );
 
-export default function CuratedPackPage({
-  pack,
-  onClose,
-  items,
-  removedItems,
-  onAddItem,
-  onOpenItem,
-  onOpenRemoved,
-}) {
-  const [activeFilm, setActiveFilm] = useState(null);
+export default function CuratedPackPage({ pack, onClose, items, onOpenItem }) {
   const [showBackScrim, setShowBackScrim] = useState(false);
   const heroEnd = useRef(null);
-  const pendingBack = useRef(false);
-  const films = useMemo(() => {
-    const byId = new Map();
-    for (const chapter of pack.chapters) {
-      for (const film of chapter.films) {
-        if (!byId.has(film.id)) byId.set(film.id, film);
-      }
-    }
-    return byId;
-  }, [pack.chapters]);
   // Stable arrays: the grid restarts its loader when its films change identity.
   const gridFilms = useMemo(
     () => new Map(pack.chapters.map((c) => [c.id, c.films.slice(2)])),
     [pack.chapters],
   );
-  useEffect(() => {
-    const onPop = (event) => {
-      pendingBack.current = false;
-      const id = event.state?.__hearthCuratedFilm;
-      setActiveFilm(films.get(id) || null);
-    };
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
-  }, [films]);
-  const openFilm = (film, opener) => {
-    if (pendingBack.current) return;
-    opener.focus({ preventScroll: true });
-    window.history.pushState(
-      { ...window.history.state, __hearthCuratedFilm: film.id },
-      '',
-    );
-    setActiveFilm(film);
-  };
-  const closeFilm = () => {
-    if (pendingBack.current) return;
-    pendingBack.current = true;
-    window.history.back();
-  };
+  const openFilm = (film) => openFilmDetails(film, items, onOpenItem);
   const heading = useRef(null);
   const scroller = useRef(null);
   const sectionProps = useStorySections(scroller);
+  // Warm a chapter and the next one a screen before they are reached, quietly
+  // behind anything on screen, so the grid is filled by the time it scrolls in.
+  useEffect(() => {
+    const root = scroller.current;
+    if (!root || !window.IntersectionObserver) return undefined;
+    const warmed = new Set();
+    const warm = (index) => {
+      const chapter = pack.chapters[index];
+      if (!chapter || warmed.has(index)) return;
+      warmed.add(index);
+      prefetchFilms(chapter.films);
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const index = pack.chapters.findIndex(
+            (chapter) => chapter.id === entry.target.dataset.section,
+          );
+          if (index >= 0) {
+            warm(index);
+            warm(index + 1);
+          }
+        }
+      },
+      { root, rootMargin: '100% 0px' },
+    );
+    for (const section of root.children) observer.observe(section);
+    return () => observer.disconnect();
+  }, [pack.chapters]);
   useEffect(() => heading.current?.focus({ preventScroll: true }), []);
   useEffect(() => {
     if (!window.IntersectionObserver) return undefined;
@@ -322,18 +311,6 @@ export default function CuratedPackPage({
           </section>
         ))}
       </div>
-      {activeFilm && (
-        <FilmPreview
-          key={activeFilm.id}
-          film={activeFilm}
-          items={items}
-          removedItems={removedItems}
-          onAddItem={onAddItem}
-          onOpenItem={onOpenItem}
-          onOpenRemoved={onOpenRemoved}
-          onClose={closeFilm}
-        />
-      )}
     </Dialog>
   );
 }

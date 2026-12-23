@@ -40,6 +40,7 @@ let root,
   host,
   observers,
   id = 800000;
+const onOpenItem = vi.fn();
 const mount = async ({ grid = false } = {}) => {
   const films = Array.from({ length: 5 }, (_, i) => ({
     id: `film-${i}`,
@@ -67,7 +68,11 @@ const mount = async ({ grid = false } = {}) => {
       grid ? (
         <FilmRail films={films} label="Grid films" onOpen={vi.fn()} grid />
       ) : (
-        <CuratedPackPage pack={pack} onClose={vi.fn()} onAddItem={vi.fn()} />
+        <CuratedPackPage
+          pack={pack}
+          onClose={vi.fn()}
+          onOpenItem={onOpenItem}
+        />
       ),
     ),
   );
@@ -98,13 +103,6 @@ const click = async (node) =>
   act(async () => {
     node.focus();
     node.click();
-  });
-const back = async () =>
-  act(async () => {
-    await new Promise((resolve) => {
-      window.addEventListener('popstate', resolve, { once: true });
-      window.history.back();
-    });
   });
 beforeEach(() => {
   observers = [];
@@ -147,7 +145,7 @@ afterEach(async () => {
   vi.clearAllMocks();
   vi.unstubAllGlobals();
 });
-it('loads only near rails, deduplicates shared films and caches preview requests', async () => {
+it('loads only near rails and reuses cached details on click', async () => {
   await mount();
   expect(getMediaDetails).not.toHaveBeenCalled();
   expect(observerFor(filmList('One films')).options.root).toBe(
@@ -162,18 +160,20 @@ it('loads only near rails, deduplicates shared films and caches preview requests
   expect(host.querySelector('ul[aria-label] img').alt).toBe('');
   await click(host.querySelector('ul button'));
   expect(getMediaDetails).toHaveBeenCalledTimes(2);
-  expect(host.querySelector('#curated-film-title').textContent).toBe('Film 2');
-  expect(host.textContent).toContain('Provider synopsis');
-  expect(host.textContent).toContain('90 min');
-  expect(host.textContent).toContain('Comedy');
-  expect(host.textContent).toContain('Add to Library');
+  expect(onOpenItem).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({
+      title: 'Film 2',
+      overview: 'Provider synopsis',
+      runtimeMinutes: 90,
+      genres: ['Comedy'],
+    }),
+  );
   await act(async () =>
     host
       .querySelector('[data-curated-scroller]')
       .dispatchEvent(new Event('scroll')),
   );
   expectNoWrites();
-  await back();
 });
 it('retains programme cards on failure, missing posters and image errors', async () => {
   getMediaDetails.mockRejectedValueOnce(new Error('offline'));
@@ -196,67 +196,6 @@ it('retains programme cards on failure, missing posters and image errors', async
   await act(async () => image.dispatchEvent(new Event('error')));
   expect(image.isConnected).toBe(false);
 });
-it('opens from chapter posters, traps focus, closes with Escape and Back, restores focus without closing the pack', async () => {
-  await mount();
-  const tile = filmList('One films').querySelector('button');
-  await click(tile);
-  const close = host.querySelector('[aria-label="Close film details"]');
-  expect(document.activeElement).toBe(close);
-  const controls = host.querySelectorAll(
-    '[aria-labelledby="curated-film-title"] button',
-  );
-  expect(controls).toHaveLength(2);
-  const tab = new KeyboardEvent('keydown', {
-    key: 'Tab',
-    bubbles: true,
-    cancelable: true,
-  });
-  await act(async () => {
-    controls[1].focus();
-    expect(document.activeElement).toBe(controls[1]);
-    controls[1].dispatchEvent(tab);
-  });
-  expect(tab.defaultPrevented).toBe(true);
-  expect(document.activeElement).toBe(close);
-  await act(async () => {
-    const popped = new Promise((resolve) =>
-      window.addEventListener('popstate', resolve, { once: true }),
-    );
-    document.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-    );
-    await popped;
-  });
-  expect(host.querySelector('#curated-film-title')).toBeNull();
-  expect(document.activeElement).toBe(tile);
-  expect(host.querySelector('#curated-pack-heading')).not.toBeNull();
-  await click(tile);
-  await back();
-  expect(document.activeElement).toBe(tile);
-  expect(window.history.state.__hearthCuratedPack).toBe(
-    'black-comedy-excellence',
-  );
-  expectNoWrites();
-});
-
-it('shows an unavailable detail state and closes using the named close button', async () => {
-  getMediaDetails.mockRejectedValue(new Error('offline'));
-  await mount();
-  const tile = filmList('One films').querySelector('button');
-  await click(tile);
-  expect(host.textContent).toContain('Film details are unavailable right now.');
-  await act(async () => {
-    const popped = new Promise((resolve) =>
-      window.addEventListener('popstate', resolve, { once: true }),
-    );
-    host.querySelector('[aria-label="Close film details"]').click();
-    await popped;
-  });
-  expect(host.querySelector('#curated-film-title')).toBeNull();
-  expect(document.activeElement).toBe(tile);
-  expectNoWrites();
-});
-
 it('shows text only as a poster fallback and keeps each rail button focusable', async () => {
   await mount();
   const rails = host.querySelectorAll('ul[aria-label]');
@@ -309,29 +248,6 @@ it('preserves grid poster order and retries nearby cards online', async () => {
   await act(async () => image.dispatchEvent(new Event('load')));
   expect(card.querySelector('button').textContent).toBe('');
   expectNoWrites();
-});
-
-it('refetches unavailable details on Try again without household writes', async () => {
-  getMediaDetails.mockRejectedValue(new Error('offline'));
-  await mount();
-  await click(host.querySelector('ul button'));
-  expect(host.textContent).toContain('Film details are unavailable right now.');
-  getMediaDetails.mockImplementation(async ({ providerId }) => ({
-    provider: 'tmdb',
-    providerId,
-    type: 'movie',
-    overview: 'Recovered synopsis',
-  }));
-  const calls = getMediaDetails.mock.calls.length;
-  await click(
-    [...host.querySelectorAll('button')].find(
-      (el) => el.textContent === 'Try again',
-    ),
-  );
-  expect(getMediaDetails).toHaveBeenCalledTimes(calls + 1);
-  expect(host.textContent).toContain('Recovered synopsis');
-  expectNoWrites();
-  await back();
 });
 
 it('retries grid failures when the connection returns before the batch settles', async () => {

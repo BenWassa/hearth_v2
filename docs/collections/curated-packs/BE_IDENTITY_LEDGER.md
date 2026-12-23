@@ -88,3 +88,7 @@ Each film has one chapter, chosen in this order: Roots (up to 1984), Spoofs & Sa
 Thirteen films added so every chapter has at least six: 48 Hrs., Trading Places, Beverly Hills Cop and The Bingo Long Traveling All-Stars & Motor Kings (Roots); Top Five and Sister Act (Comic Icons); Scary Movie and CB4 (Spoofs); Men in Black and Keanu (Action & Buddy); Brown Sugar, Love & Basketball and Love Jones (Love). TMDB ids were checked against title and year. The pack now has 60 films (9, 6, 12, 12, 11, 10).
 
 **Stand-up specials are out for now** (owner decision): Pryor Live in Concert, Eddie Murphy Raw, Dave Chappelle's Block Party, the Kevin Hart specials and Chris Rock: Bring the Pain were proposed and not added. Stand-up is a larger area to scope on its own. The Original Kings of Comedy stays, as an earlier owner-kept title. Sister Act and Keanu were the research agent's weaker "maybe" fits.
+
+## Comic Icons & Star Turns removed (decided 2026-12-22)
+
+The chapter was thin once stand-up was excluded, so it is cut. The pack has five chapters and 58 films (9, 15, 13, 11, 10). Its films moved: Coming to America to Love & Relationships; The Nutty Professor and Sister Act to Friends, Family & Community; Dolemite Is My Name to Spoofs & Satire. Dropped: The Original Kings of Comedy (stand-up) and Top Five. Diary of a Mad Black Woman moved from Love & Relationships to Friends, Family & Community. Roots up to 1984 is unchanged.

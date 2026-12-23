@@ -6,22 +6,18 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { Plus, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { flushSync } from 'react-dom';
 import useDirectorsHistory from '../app/useDirectorsHistory.js';
 import Dialog from '../components/ui/Dialog.jsx';
-import {
-  providerIdFor,
-  findByFilmId,
-  toWatchlistPayload,
-} from '../components/curated/watchlistFilm.js';
+import { openFilmDetails } from '../components/curated/filmDetails.js';
+import { findByFilmId } from '../components/curated/watchlistFilm.js';
 import catalog from '../config/directorEssentials.json';
 import {
   loadFilm,
   prefetchFilms,
   retryWhenOnline,
 } from '../components/curated/filmMedia.js';
-import { getMediaDetails } from '../services/mediaApi/client.js';
 import DirectorsSplash from '../components/directors/DirectorsSplash.jsx';
 import DirectorFinder from '../components/directors/DirectorFinder.jsx';
 import DepthCarousel from '../components/directors/DepthCarousel.jsx';
@@ -368,13 +364,7 @@ const Scores = ({ film }) => {
   );
 };
 
-const DirectorsCollectionView = ({
-  items = [],
-  removedItems = [],
-  onClose,
-  onAddItem,
-  onOpenRemoved,
-}) => {
+const DirectorsCollectionView = ({ items = [], onClose, onOpenItem }) => {
   const transition = useRef(null);
   const loadedPortrait = useRef(null);
   const changeStage = (from, to, commit) => {
@@ -498,19 +488,11 @@ const DirectorsCollectionView = ({
   };
   const { stage, navigate, back } = useDirectorsHistory(onClose, changeStage);
   const selected = stage.director;
-  const activeFilm = stage.film;
   const carouselIndex = useRef(0);
   const [expanded, setExpanded] = useState(false);
   const [finding, setFinding] = useState(false);
   const [turnTo, setTurnTo] = useState(null);
   const focusFirstRevealed = useRef(false);
-  const [preview, setPreview] = useState(null);
-  const [previewLoading, setPreviewLoading] = useState(false);
-  const [previewError, setPreviewError] = useState('');
-  const [retry, setRetry] = useState(0);
-  const [posterFailed, setPosterFailed] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [saveNotice, setSaveNotice] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const scrollRef = useRef(null);
   const headingRef = useRef(null);
@@ -520,53 +502,6 @@ const DirectorsCollectionView = ({
   const selectedDirector = catalog.directors.find(
     (entry) => entry.id === selected,
   );
-  const ownedIds = useMemo(
-    () => new Set(items.map(providerIdFor).filter(Boolean)),
-    [items],
-  );
-  const removedIds = useMemo(
-    () => new Set(removedItems.map(providerIdFor).filter(Boolean)),
-    [removedItems],
-  );
-
-  useEffect(() => {
-    if (!activeFilm) {
-      setPreview(null);
-      setPreviewError('');
-      return undefined;
-    }
-    let active = true;
-    setPreview(null);
-    setPreviewError('');
-    setPreviewLoading(true);
-    setPosterFailed(false);
-    getMediaDetails({
-      provider: 'tmdb',
-      providerId: activeFilm.providerId,
-      type: 'movie',
-    })
-      .then((data) => {
-        if (!active) return;
-        if (
-          data?.provider !== 'tmdb' ||
-          String(data.providerId) !== String(activeFilm.providerId) ||
-          (data.type && data.type !== 'movie')
-        ) {
-          throw new Error('Provider identity mismatch');
-        }
-        setPreview(data);
-      })
-      .catch(() => {
-        if (active) setPreviewError('Film details could not be verified.');
-      })
-      .finally(() => {
-        if (active) setPreviewLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [activeFilm?.providerId, retry]);
-
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = selected ? 0 : directoryScroll.current;
@@ -619,42 +554,7 @@ const DirectorsCollectionView = ({
     setExpanded(false);
     navigate({ director: entry.id, film: null });
   };
-  const openFilm = (film) => {
-    navigate({ director: selected, film });
-    setSaveNotice('');
-  };
-  const saveFilm = async () => {
-    if (!preview || saving || !activeFilm) return;
-    if (removedIds.has(activeFilm.providerId)) return;
-    if (ownedIds.has(activeFilm.providerId)) return;
-    setSaving(true);
-    setSaveNotice('');
-    try {
-      if (typeof onAddItem !== 'function')
-        throw new Error('Saving is unavailable.');
-      const outcome = await onAddItem(toWatchlistPayload(preview), {
-        allowRestore: false,
-      });
-      if (outcome?.status === 'added') {
-        setSaveNotice('Added to your shared shelf.');
-      } else if (outcome?.status === 'restored') {
-        setSaveNotice('Restored to your shared shelf.');
-      } else if (outcome?.status === 'exists') {
-        setSaveNotice('Already on your shared shelf.');
-      } else if (outcome?.status === 'removed') {
-        setSaveNotice('This title is in Recently removed. Restore it there.');
-      } else {
-        setSaveNotice(
-          'Could not confirm the save. Check your shelf and try again.',
-        );
-      }
-    } catch {
-      setSaveNotice('Could not save this title. Try again.');
-    } finally {
-      setSaving(false);
-    }
-  };
-
+  const openFilm = (film) => openFilmDetails(film, items, onOpenItem);
   // The cover splash plays once, on the first landing, not after each director.
   const [splash, setSplash] = useState(true);
   const finishSplash = useCallback(() => setSplash(false), []);
@@ -701,14 +601,12 @@ const DirectorsCollectionView = ({
       aria-labelledby="directors-page-heading"
       className="fixed inset-0 z-40 mx-auto flex max-w-md flex-col bg-stone-950 pb-[var(--safe-bottom)]"
     >
-      {!activeFilm && (
-        <DirectorsNavigation
-          label={selected ? 'Close director' : 'Close collection'}
-          onBack={back}
-          onFind={!selected && !splash ? () => setFinding(true) : undefined}
-          scrolled={scrolled}
-        />
-      )}
+      <DirectorsNavigation
+        label={selected ? 'Close director' : 'Close collection'}
+        onBack={back}
+        onFind={!selected && !splash ? () => setFinding(true) : undefined}
+        scrolled={scrolled}
+      />
       <div
         ref={scrollRef}
         onScroll={(event) => setScrolled(event.currentTarget.scrollTop > 0)}
@@ -911,104 +809,6 @@ const DirectorsCollectionView = ({
               setTurnTo({ index });
             }}
           />
-        )}
-        {selected && activeFilm && (
-          <Dialog
-            onClose={back}
-            aria-labelledby="director-film-title"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/85 p-4"
-          >
-            <section
-              className="max-h-[85dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-stone-700 bg-stone-900 p-5"
-              aria-label="Film details"
-            >
-              <button
-                type="button"
-                onClick={back}
-                className={`mb-4 min-h-11 text-sm text-stone-300 ${focusRing}`}
-              >
-                Close film details
-              </button>
-              <p className="mb-3 text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-amber-300">
-                Directed by {selectedDirector?.name}
-              </p>
-              <h2
-                id="director-film-title"
-                className="font-serif text-3xl text-stone-100"
-              >
-                {activeFilm.title}
-              </h2>
-              <p className="mt-2 text-sm text-stone-400">{activeFilm.year}</p>
-              {previewLoading && (
-                <p role="status" className="mt-6 text-sm text-stone-400">
-                  Verifying film details…
-                </p>
-              )}
-              {previewError && (
-                <p role="alert" className="mt-6 text-sm text-stone-300">
-                  {previewError}
-                  <button
-                    type="button"
-                    onClick={() => setRetry((value) => value + 1)}
-                    className={`mt-2 block min-h-11 text-sm text-amber-200 ${focusRing}`}
-                  >
-                    Try again
-                  </button>
-                </p>
-              )}
-              {preview && (
-                <>
-                  <div className="mt-5 flex items-start gap-4">
-                    {preview.posterUrl && !posterFailed && (
-                      <img
-                        src={preview.posterUrl}
-                        onError={() => setPosterFailed(true)}
-                        alt=""
-                        className="w-28 shrink-0 rounded-lg object-cover"
-                      />
-                    )}
-                    <p className="text-sm leading-relaxed text-stone-300">
-                      {preview.overview || 'No synopsis available.'}
-                    </p>
-                  </div>
-                  {ownedIds.has(activeFilm.providerId) ? (
-                    <p className="mt-6 text-sm text-amber-200">On your shelf</p>
-                  ) : removedIds.has(activeFilm.providerId) ? (
-                    <div className="mt-6 rounded-xl border border-stone-800 bg-stone-900 p-3">
-                      <p className="text-sm text-stone-300">
-                        This title is in Recently removed. Restore it there to
-                        preserve your previous details.
-                      </p>
-                      {onOpenRemoved && (
-                        <button
-                          type="button"
-                          onClick={onOpenRemoved}
-                          className={`mt-2 min-h-11 text-sm text-amber-300 ${focusRing}`}
-                        >
-                          Open Recently removed
-                        </button>
-                      )}
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled={saving || typeof onAddItem !== 'function'}
-                      onClick={saveFilm}
-                      className={`mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-600 px-5 py-2 text-sm font-semibold text-stone-950 disabled:opacity-50 ${focusRing}`}
-                    >
-                      <Plus className="h-4 w-4" />
-                      {saving ? 'Saving…' : 'Add to shelf'}
-                    </button>
-                  )}
-                  {saveNotice && (
-                    <p role="status" className="mt-3 text-xs text-stone-400">
-                      {saveNotice}
-                    </p>
-                  )}
-                </>
-              )}
-            </section>
-          </Dialog>
         )}
         {SIGNATURE_CREDIT[selected] && (
           <footer className="mt-10 border-t border-stone-800/60 pt-5 text-[0.6875rem] leading-relaxed text-stone-400">

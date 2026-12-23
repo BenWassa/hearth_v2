@@ -194,7 +194,6 @@ const TonightView = ({
   onExport,
   onDeleteAll,
   hasRemovedItems = false,
-  removedItems = [],
   onOpenRemoved,
   onDelete,
   onToggleStatus,
@@ -762,11 +761,8 @@ const TonightView = ({
         <Suspense fallback={null}>
           <DirectorsCollectionView
             items={items}
-            removedItems={removedItems}
             onClose={closeDirectors}
             onOpenItem={openDetails}
-            onAddItem={onAddItem}
-            onOpenRemoved={onOpenRemoved}
           />
         </Suspense>
       )}
@@ -776,10 +772,7 @@ const TonightView = ({
           pack={curatedPack}
           onClose={closePack}
           items={items}
-          removedItems={removedItems}
-          onAddItem={onAddItem}
           onOpenItem={openDetails}
-          onOpenRemoved={onOpenRemoved}
         />
       )}
 

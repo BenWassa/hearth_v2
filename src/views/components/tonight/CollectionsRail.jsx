@@ -89,7 +89,7 @@ const CollectionsRail = ({
                     event.currentTarget.focus({ preventScroll: true });
                     onOpenDirectors(event.currentTarget);
                   }}
-                  className={`relative flex aspect-[2/3] w-full flex-col justify-between overflow-hidden rounded-lg border border-stone-700/80 bg-stone-900 p-3 text-left shadow-lg shadow-black/20 ${focusRing}`}
+                  className={`relative block aspect-[2/3] w-full overflow-hidden rounded-lg border border-stone-700/80 bg-stone-900 text-left shadow-lg shadow-black/20 ${focusRing}`}
                 >
                   <img
                     src="/assets/collections/legendary-directors/cover.webp"
@@ -99,15 +99,6 @@ const CollectionsRail = ({
                       event.currentTarget.hidden = true;
                     }}
                   />
-                  <span className="relative text-[0.6875rem] font-bold uppercase leading-relaxed tracking-[0.15em] text-amber-300">
-                    Curated
-                  </span>
-                  <span className="relative font-serif text-[1.35rem] leading-tight text-stone-100">
-                    The Directors
-                  </span>
-                  <span className="relative text-[0.6875rem] leading-snug text-stone-400">
-                    A filmmaker collection
-                  </span>
                 </button>
               </li>
             )}

@@ -66,8 +66,7 @@ const DepthCarousel = ({
   const [active, setActive] = useState(initialIndex);
   const cards = useRef([]);
   const moveFocus = useRef(false);
-  // True while the wheel is moving; a touch then only catches it.
-  const moving = useRef(false);
+  // True when a touch landed on a visibly moving wheel; it only catches it.
   const caught = useRef(false);
   const count = items.length;
   const label = (index) => `${items[index].name}, ${index + 1} of ${count}`;
@@ -97,37 +96,23 @@ const DepthCarousel = ({
     };
     const onPaint = () => paint(emblaApi);
     const onReInit = () => {
-      moving.current = false;
       setActive(emblaApi.selectedScrollSnap());
       onPaint();
     };
-    const onScroll = () => {
-      moving.current = true;
-      paint(emblaApi);
-    };
-    const onSettle = () => {
-      moving.current = false;
-    };
-    const onPointerDown = () => {
-      caught.current = moving.current;
-    };
+    const onScroll = () => paint(emblaApi);
     paint(emblaApi);
     onSelect();
     emblaApi
       .on('select', onSelect)
       .on('scroll', onScroll)
       .on('reInit', onReInit)
-      .on('slideFocus', onPaint)
-      .on('settle', onSettle)
-      .on('pointerDown', onPointerDown);
+      .on('slideFocus', onPaint);
     return () => {
       emblaApi
         .off('select', onSelect)
         .off('scroll', onScroll)
         .off('reInit', onReInit)
-        .off('slideFocus', onPaint)
-        .off('settle', onSettle)
-        .off('pointerDown', onPointerDown);
+        .off('slideFocus', onPaint);
     };
   }, [emblaApi, paint]);
 
@@ -182,6 +167,14 @@ const DepthCarousel = ({
       aria-roledescription="carousel"
       aria-label="Director directory"
       onKeyDown={onKeyDown}
+      onPointerDownCapture={() => {
+        // Runs before Embla grabs the wheel. Same 2px test Embla uses, so the
+        // slow tail of a fling, which looks stopped, does not swallow the tap.
+        const engine = emblaApi?.internalEngine();
+        caught.current = engine
+          ? Math.abs(engine.target.get() - engine.location.get()) >= 2
+          : false;
+      }}
       className="flex min-h-0 flex-1 flex-col gap-2 [@media(min-height:721px)]:pt-2"
     >
       <div

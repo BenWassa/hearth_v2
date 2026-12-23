@@ -38,7 +38,12 @@ afterEach(async () => {
 const card = (index) =>
   host.querySelector(`[data-director-card="${directors[index].id}"]`);
 const front = () => host.querySelector('[data-director-card][tabindex="0"]');
-const click = (element) => act(async () => element.click());
+// A tap: the pointer goes down, then the click follows.
+const click = (element) =>
+  act(async () => {
+    element.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    element.click();
+  });
 const key = (name) =>
   act(async () =>
     document.activeElement.dispatchEvent(
@@ -114,9 +119,17 @@ it('does not schedule autoplay or advance on its own', async () => {
 
 it('a tap that lands while the wheel is moving only stops it', async () => {
   const { lastApi } = await import('./__fixtures__/fakeEmbla.js');
-  await act(async () => lastApi().touchWhileMoving());
+  await act(async () => lastApi().coast(40));
   await click(card(0));
   expect(onOpen).not.toHaveBeenCalled();
+  await act(async () => lastApi().coast(0));
+  await click(card(0));
+  expect(onOpen).toHaveBeenCalledOnce();
+});
+
+it('opens on the first tap once the wheel looks stopped, even mid-settle', async () => {
+  const { lastApi } = await import('./__fixtures__/fakeEmbla.js');
+  await act(async () => lastApi().coast(0.5));
   await click(card(0));
   expect(onOpen).toHaveBeenCalledOnce();
 });

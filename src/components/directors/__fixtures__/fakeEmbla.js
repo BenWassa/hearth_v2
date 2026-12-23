@@ -9,6 +9,8 @@ export const lastApi = () => emblaCalls.apis.at(-1);
 const createApi = (options, count) => {
   const listeners = {};
   let selected = options.startIndex || 0;
+  // Pixels the wheel still has to travel before it comes to rest.
+  let remaining = 0;
   const api = {
     on(event, fn) {
       (listeners[event] ||= new Set()).add(fn);
@@ -22,10 +24,10 @@ const createApi = (options, count) => {
       listeners[event]?.forEach((fn) => fn(api, event));
     },
     selectedScrollSnap: () => selected,
-    // Test hook: a touch landing while the wheel is still moving.
-    touchWhileMoving() {
+    // Test hook: the wheel is coasting with this many pixels still to go.
+    coast(px) {
+      remaining = px;
       api.emit('scroll');
-      api.emit('pointerDown');
     },
     scrollTo(index, jump) {
       emblaCalls.scrollTo.push([index, jump]);
@@ -43,6 +45,8 @@ const createApi = (options, count) => {
       options,
       slideRegistry: Array.from({ length: count() }, (_, i) => [i]),
       slideLooper: { loopPoints: [] },
+      target: { get: () => remaining },
+      location: { get: () => 0 },
     }),
   };
   return api;

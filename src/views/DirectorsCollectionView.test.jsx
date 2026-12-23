@@ -367,3 +367,27 @@ it('skips the cover on tap and keeps it dismissed on Back', async () => {
     vi.restoreAllMocks();
   }
 });
+
+it('after a find, Back returns to the director last opened, not the one found', async () => {
+  await mount();
+  const directory = window.history.state;
+  const found = catalog.directors[5];
+  const neighbour = catalog.directors[6];
+  await click(host.querySelector('[aria-label="Find a director"]'));
+  const finder = host.querySelector('[aria-labelledby="find-director-title"]');
+  await click(
+    [...finder.querySelectorAll('button')].find((el) =>
+      el.textContent.includes(found.name),
+    ),
+  );
+  expect(
+    host.querySelector('[aria-labelledby="find-director-title"]'),
+  ).toBeNull();
+  const card = (id) => carousel().querySelector(`[data-director-card="${id}"]`);
+  expect(card(found.id).tabIndex).toBe(0);
+
+  await openCard(neighbour.id);
+  expect(host.querySelector('h2').textContent).toBe(neighbour.name);
+  await pop(directory);
+  expect(card(neighbour.id).tabIndex).toBe(0);
+});

@@ -551,6 +551,8 @@ const DirectorsCollectionView = ({ items = [], onClose, onOpenItem }) => {
     carouselIndex.current = catalog.directors.indexOf(entry);
     directoryScroll.current = scrollRef.current?.scrollTop || 0;
     openerRef.current = entry.id;
+    // The wheel remounts on the way back; a stale finder jump would replay.
+    setTurnTo(null);
     setExpanded(false);
     navigate({ director: entry.id, film: null });
   };

@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-const DETAILS_KEY = '__hearthDetails';
-
 // The film details modal gets its own history entry, so the Android back
-// gesture closes the modal and lands exactly where the person was.
-export default function useDetailsHistory() {
+// gesture closes the modal and lands exactly where the person was. Other
+// overlays (the director finder) pass their own key.
+export default function useDetailsHistory(DETAILS_KEY = '__hearthDetails') {
   const [item, setItem] = useState(null);
   const pendingBack = useRef(false);
 
@@ -15,28 +14,31 @@ export default function useDetailsHistory() {
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
-  }, []);
+  }, [DETAILS_KEY]);
 
-  const open = useCallback((next) => {
-    if (pendingBack.current) return;
-    const current = window.history.state || {};
-    // Already open (for example a refreshed item): swap it, add no entry.
-    if (!current[DETAILS_KEY]) {
-      const navigation = current.__hearthNavigation;
-      window.history.pushState(
-        {
-          ...current,
-          __hearthNavigation: {
-            view: navigation?.view || 'tonight',
-            depth: (navigation?.depth || 0) + 1,
+  const open = useCallback(
+    (next) => {
+      if (pendingBack.current) return;
+      const current = window.history.state || {};
+      // Already open (for example a refreshed item): swap it, add no entry.
+      if (!current[DETAILS_KEY]) {
+        const navigation = current.__hearthNavigation;
+        window.history.pushState(
+          {
+            ...current,
+            __hearthNavigation: {
+              view: navigation?.view || 'tonight',
+              depth: (navigation?.depth || 0) + 1,
+            },
+            [DETAILS_KEY]: true,
           },
-          [DETAILS_KEY]: true,
-        },
-        '',
-      );
-    }
-    setItem(next);
-  }, []);
+          '',
+        );
+      }
+      setItem(next);
+    },
+    [DETAILS_KEY],
+  );
 
   const close = useCallback(() => {
     if (pendingBack.current) return;
@@ -46,7 +48,7 @@ export default function useDetailsHistory() {
     } else {
       setItem(null);
     }
-  }, []);
+  }, [DETAILS_KEY]);
 
   return { item, open, replace: setItem, close };
 }

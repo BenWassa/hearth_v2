@@ -9,6 +9,7 @@ import React, {
 import { Search, X } from 'lucide-react';
 import { flushSync } from 'react-dom';
 import useDirectorsHistory from '../app/useDirectorsHistory.js';
+import useDetailsHistory from '../app/useDetailsHistory.js';
 import Dialog from '../components/ui/Dialog.jsx';
 import { openFilmDetails } from '../components/curated/filmDetails.js';
 import { findByFilmId } from '../components/curated/watchlistFilm.js';
@@ -490,7 +491,8 @@ const DirectorsCollectionView = ({ items = [], onClose, onOpenItem }) => {
   const selected = stage.director;
   const carouselIndex = useRef(0);
   const [expanded, setExpanded] = useState(false);
-  const [finding, setFinding] = useState(false);
+  // The finder gets a history entry, so Back closes only the finder.
+  const finder = useDetailsHistory('__hearthDirectorFinder');
   const [turnTo, setTurnTo] = useState(null);
   const focusFirstRevealed = useRef(false);
   const [scrolled, setScrolled] = useState(false);
@@ -606,7 +608,7 @@ const DirectorsCollectionView = ({ items = [], onClose, onOpenItem }) => {
       <DirectorsNavigation
         label={selected ? 'Close director' : 'Close collection'}
         onBack={back}
-        onFind={!selected && !splash ? () => setFinding(true) : undefined}
+        onFind={!selected && !splash ? () => finder.open(true) : undefined}
         scrolled={scrolled}
       />
       <div
@@ -801,13 +803,13 @@ const DirectorsCollectionView = ({ items = [], onClose, onOpenItem }) => {
             </section>
           </>
         )}
-        {finding && !selected && (
+        {finder.item && !selected && (
           <DirectorFinder
             directors={catalog.directors}
-            onClose={() => setFinding(false)}
+            onClose={finder.close}
             onPick={(index) => {
               carouselIndex.current = index;
-              setFinding(false);
+              finder.close();
               setTurnTo({ index });
             }}
           />

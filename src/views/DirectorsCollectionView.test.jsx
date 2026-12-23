@@ -380,6 +380,8 @@ it('after a find, Back returns to the director last opened, not the one found', 
       el.textContent.includes(found.name),
     ),
   );
+  // Picking closes the finder through history.back(), which jsdom runs async.
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
   expect(
     host.querySelector('[aria-labelledby="find-director-title"]'),
   ).toBeNull();
@@ -390,4 +392,18 @@ it('after a find, Back returns to the director last opened, not the one found', 
   expect(host.querySelector('h2').textContent).toBe(neighbour.name);
   await pop(directory);
   expect(card(neighbour.id).tabIndex).toBe(0);
+});
+
+it('Back with the finder open closes only the finder', async () => {
+  const onClose = vi.fn();
+  await mount({ onClose });
+  const directory = window.history.state;
+  await click(host.querySelector('[aria-label="Find a director"]'));
+  const finder = () =>
+    host.querySelector('[aria-labelledby="find-director-title"]');
+  expect(finder()).toBeTruthy();
+  await pop(directory);
+  expect(finder()).toBeNull();
+  expect(carousel()).toBeTruthy();
+  expect(onClose).not.toHaveBeenCalled();
 });

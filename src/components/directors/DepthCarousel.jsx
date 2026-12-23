@@ -168,11 +168,11 @@ const DepthCarousel = ({
       aria-label="Director directory"
       onKeyDown={onKeyDown}
       onPointerDownCapture={() => {
-        // Runs before Embla grabs the wheel. Same 2px test Embla uses, so the
-        // slow tail of a fling, which looks stopped, does not swallow the tap.
+        // Runs before Embla grabs the wheel. Under 16px from rest the wheel
+        // only crawls and looks stopped, so the tap opens instead of catching.
         const engine = emblaApi?.internalEngine();
         caught.current = engine
-          ? Math.abs(engine.target.get() - engine.location.get()) >= 2
+          ? Math.abs(engine.target.get() - engine.location.get()) >= 16
           : false;
       }}
       className="flex min-h-0 flex-1 flex-col gap-2 [@media(min-height:721px)]:pt-2"

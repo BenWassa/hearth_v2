@@ -48,6 +48,8 @@ const CollectionsRail = ({
     (saga) => !railWorldIds.includes(worldForSaga(saga)?.id),
   );
   const hasHiddenSagas = sagas.length < ranked.length;
+  const showAllCollections =
+    packs.length > 0 || sagas.length > 3 || hasHiddenSagas;
   const cell = 'w-[clamp(7rem,32vw,9rem)] shrink-0';
   return (
     <section aria-label="Collections" className="space-y-2 shrink-0">
@@ -102,6 +104,16 @@ const CollectionsRail = ({
                 </button>
               </li>
             )}
+            {(packs.length > 0 || onOpenDirectors) &&
+              (sagas.length > 0 || showAllCollections) && (
+                <li
+                  aria-hidden="true"
+                  role="presentation"
+                  className="relative mx-1 w-px shrink-0"
+                >
+                  <span className="absolute inset-x-0 inset-y-[17%] rounded-full bg-stone-700/80" />
+                </li>
+              )}
             {sagas.map((saga) => (
               <li
                 key={saga.id}
@@ -135,7 +147,7 @@ const CollectionsRail = ({
               </li>
             ))}
             {/* The row already shows everything when there are only a few. */}
-            {(packs.length > 0 || sagas.length > 3 || hasHiddenSagas) && (
+            {showAllCollections && (
               <li className={cell} style={{ scrollSnapAlign: 'start' }}>
                 <WorldCover
                   neutral

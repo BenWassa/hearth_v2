@@ -47,3 +47,7 @@ Only the three missing portraits and two missing autographs were approved; do no
 | `agnes-varda/signature.svg` | [2018 letter, PDF page 3](https://www.diamantinolabophoto.com/files/lettres-de-soutien.pdf#page=3). | Retrieved page 1191×1684 → 366×132 | **Unverified**. Owner explicitly approved adding to preview branch despite uncertain redistribution rights. |
 
 Paths above are relative to `public/assets/collections/legendary-directors/directors/`. Signatures were isolated via cropping and luminance-to-alpha conversion from the source images (black ink, transparent background). SVG wrappers embed the unchanged raster PNGs to match the existing app's signature.svg lookup; they are not vector traces. No handwriting was fabricated. Do not deploy either autograph publicly until reuse rights are resolved. No UI or existing asset changes; visual integration/crop tests remain pending.
+
+## Tonight cover (2026-12-22)
+
+`cover.webp` (480x720, 2:3) is an owner-generated image of a vintage camera lens, warm sepia, amber glow. Master: 1024x1536 PNG at `art-source/legendary-directors/cover/cover-master.png` (outside the repo). The tile draws "Curated", "The Directors" and "A filmmaker collection" over it.

@@ -1,5 +1,6 @@
 import React, {
   useEffect,
+  useCallback,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -17,6 +18,7 @@ import {
 import catalog from '../config/directorEssentials.json';
 import { loadFilm, retryWhenOnline } from '../components/curated/filmMedia.js';
 import { getMediaDetails } from '../services/mediaApi/client.js';
+import DirectorsSplash from '../components/directors/DirectorsSplash.jsx';
 import DepthCarousel from '../components/directors/DepthCarousel.jsx';
 
 const focusRing =
@@ -614,6 +616,7 @@ const DirectorsCollectionView = ({
 
   // The cover splash plays once, on the first landing, not after each director.
   const [splash, setSplash] = useState(true);
+  const finishSplash = useCallback(() => setSplash(false), []);
   useEffect(() => {
     if (selected) setSplash(false);
   }, [selected]);
@@ -637,6 +640,7 @@ const DirectorsCollectionView = ({
   return (
     <Dialog
       onClose={back}
+      onKeyDownCapture={splash ? finishSplash : undefined}
       aria-labelledby="directors-page-heading"
       className="fixed inset-0 z-40 mx-auto flex max-w-md flex-col bg-stone-950 pb-[var(--safe-bottom)]"
     >
@@ -663,36 +667,40 @@ const DirectorsCollectionView = ({
           {heading}
         </h1>
         {!selected && (
-          <div
-            className={`flex h-full min-h-min flex-col ${
-              splash ? 'directors-splash' : ''
-            }`}
-          >
+          <div className="flex h-full min-h-min flex-col">
             {splash && (
-              <img
-                src="/assets/collections/legendary-directors/cover.webp"
-                alt=""
-                aria-hidden="true"
-                onError={(event) => {
-                  event.currentTarget.hidden = true;
-                }}
-                className="directors-splash-art pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-0"
+              <DirectorsSplash
+                finish={finishSplash}
+                index={carouselIndex.current}
               />
             )}
             <div
               data-director-fade
-              className="directors-splash-title shrink-0 border-b border-stone-800/80 pb-6 pt-16 [@media(max-height:720px)]:pb-3"
+              className={`relative shrink-0 border-b pb-6 pt-16 [@media(max-height:720px)]:pb-3 ${
+                splash ? 'border-transparent' : 'border-stone-800/80'
+              }`}
             >
               <div
                 aria-hidden="true"
-                className="font-serif text-[clamp(2rem,14.5vw,4rem)] font-semibold leading-[0.95] tracking-tight text-amber-300"
+                className="relative font-serif text-[clamp(2rem,14.5vw,4rem)] font-semibold leading-[0.95] tracking-tight text-amber-300"
               >
                 {catalog.title.split(' ').map((word) => (
-                  <span key={word} className="block">
+                  <span key={word} className="block w-fit">
                     {word}
                   </span>
                 ))}
+                {splash && (
+                  <span className="pointer-events-none absolute inset-0 whitespace-pre [text-shadow:0_0_20px_#fbbf2499]">
+                    {catalog.title.replace(' ', '\n')}
+                  </span>
+                )}
               </div>
+              {splash && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 -bottom-px h-px bg-stone-800/80"
+                />
+              )}
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-stone-400">
                 Twelve filmmakers. A considered selection of their essential
                 films.
@@ -700,7 +708,7 @@ const DirectorsCollectionView = ({
             </div>
             <section
               aria-label="Explore directors"
-              className="directors-splash-carousel flex flex-1 flex-col pt-6 [@media(max-height:720px)]:pt-3"
+              className="flex flex-1 flex-col pt-6 [@media(max-height:720px)]:pt-3"
             >
               <DepthCarousel
                 items={catalog.directors}

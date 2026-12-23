@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef } from 'react';
 
 const travel = 1700;
 const swap = 2800; // the title has landed: caps swap to the real heading
-const light = 3350; // after a short pause, the heading switches on
+const light = 3750; // after a short pause, the heading switches on
 const bulbMs = 700;
 // One piece at a time: the light, a beat, the subtitle, time to read it, then the wheel.
 const details = light + bulbMs + 1000;
@@ -193,6 +193,12 @@ export default function DirectorsSplash({ finish, index }) {
       motion?.removeEventListener?.('change', finish);
       last.onfinish = null;
       animations.forEach((animation) => animation.cancel());
+      // Unpin the words so a second run (React strict mode) measures them in flow again.
+      Array.from(line.children).forEach((word) => {
+        word.style.position = '';
+        word.style.left = '';
+        word.style.top = '';
+      });
     };
   }, [finish, index]);
 

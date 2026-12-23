@@ -2,6 +2,7 @@
 
 **Status:** working record, started 2026-12-22. Not a publication list. The owner decides every addition.
 **Purpose:** cast a wide net across published "best Black comedies" lists, so the collection can later be distilled from this pool instead of from memory.
+**Note:** the pool was built when the collection had 47 films. On the same day 13 of its films were added (48 Hrs., Trading Places, Beverly Hills Cop, Bingo Long, Top Five, Sister Act, Scary Movie, CB4, Men in Black, Keanu, Brown Sugar, Love & Basketball, Love Jones), so those now count as in the collection. See the ledger.
 **Collection compared against:** `src/config/curatedPacks.js` (47 films; Roots 5, Comic Icons 4, Friends 12, Spoofs 10, Love 8, Action 8). See `BE_IDENTITY_LEDGER.md` and `BLACK_COMEDY_EXCELLENCE_BLUEPRINT.md` for how it was built.
 
 "Black comedy" here means comedies made by, starring or centred on Black people, as the collection uses it. It does **not** mean the dark-comedy genre.

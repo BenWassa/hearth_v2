@@ -51,3 +51,7 @@ Paths above are relative to `public/assets/collections/legendary-directors/direc
 ## Tonight cover (2026-12-22)
 
 `cover.webp` (480x720, 2:3) is an owner-generated image of a vintage camera lens, warm sepia, amber glow. Master: 1024x1536 PNG at `art-source/legendary-directors/cover/cover-master.png` (outside the repo). The title is baked into the art (decision 2026-12-22): "THE DIRECTORS" as one line rotated 90 degrees, running top to bottom down the left edge, Georgia Bold caps in parchment `#cbbfa8`, set with ImageMagick on the unzoomed master (`cover-titled-master.png`, same folder; other tried layouts and colours are archived in `art-source/_archive/legendary-directors-cover-options-2026-12-22/`). The rail tile draws no live text over it.
+
+## Directors entry splash background (2026-12-22)
+
+`splash.webp` (900x1350, 2:3) is the same owner-generated lens image as the cover, exported from the untitled master (`cover-master.png`) so the title can be live text that animates. Used only by the Directors entry splash.

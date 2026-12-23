@@ -1,6 +1,6 @@
 // Rewritten by scripts/versioning.js on each build.
-const BUILD_VERSION = '3.18.0';
-const BUILD_ID = '3.18.0-20261223035326-b32c657';
+const BUILD_VERSION = '3.18.1';
+const BUILD_ID = '3.18.1-20261223044319-5c41ae0';
 const CACHE_NAME = `hearth-static-${BUILD_ID.replace(/[^a-zA-Z0-9-]/g, '-')}`;
 const OFFLINE_SHELL = '/index.html';
 

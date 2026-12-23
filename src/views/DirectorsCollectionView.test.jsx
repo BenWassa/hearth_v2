@@ -407,3 +407,29 @@ it('fades the rest first, then morphs only the tapped photo, name and signature'
     delete document.startViewTransition;
   }
 });
+
+it('skips the cover on tap and keeps it dismissed on Back', async () => {
+  const cancel = vi.fn();
+  const original = Element.prototype.animate;
+  Element.prototype.animate = () => ({ cancel });
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(
+    new DOMRect(0, 0, 390, 844),
+  );
+  try {
+    await mount();
+    const directory = window.history.state;
+    const splash = () => host.querySelector('img[src$="/splash.webp"]');
+    await click(splash());
+    expect(cancel).toHaveBeenCalled();
+    expect(splash()).toBeNull();
+    expect(carousel()).toBeTruthy();
+    await open();
+    await pop(directory);
+    expect(carousel()).toBeTruthy();
+    expect(splash()).toBeNull();
+  } finally {
+    if (original) Element.prototype.animate = original;
+    else delete Element.prototype.animate;
+    vi.restoreAllMocks();
+  }
+});

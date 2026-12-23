@@ -158,7 +158,7 @@ it('opens any saga, preserves search and scroll through details, and reaches its
     );
     expect(closeSaga).toBeDefined();
     await afterBack(() => closeSaga.click());
-    await afterBack(() => window.history.back());
+    await afterBack(() => button('Close collections').click());
     expect(
       host.querySelector('[aria-labelledby="collections-heading"]'),
     ).toBeNull();

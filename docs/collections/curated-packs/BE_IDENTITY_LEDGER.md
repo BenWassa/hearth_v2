@@ -23,7 +23,7 @@ Chapter placement is a working taxonomy, not film history. Source positions from
 | 5 | Stir Crazy | 1980 | Roots & Early Voices | [21629](https://www.themoviedb.org/movie/21629) | same |  | proposed |
 | 6 | Uptown Saturday Night | 1974 | Roots & Early Voices | [29464](https://www.themoviedb.org/movie/29464) | same |  | proposed |
 | 7 | Breakin' 2: Electric Boogaloo | 1984 | Roots & Early Voices | [17464](https://www.themoviedb.org/movie/17464) | same |  | keep_for_now |
-| 8 | Let's Do It Again | 1975 | Roots & Early Voices | [29473](https://www.themoviedb.org/movie/29473) | same |  | proposed |
+| 8 | Let's Do It Again | 1975 | Roots & Early Voices | [29473](https://www.themoviedb.org/movie/29473) | same |  | removed: one film per series |
 | 9 | Do the Right Thing | 1989 | Roots & Early Voices | [925](https://www.themoviedb.org/movie/925) | same |  | keep_for_now |
 | 10 | Dolemite | 1975 | Roots & Early Voices | [19174](https://www.themoviedb.org/movie/19174) | same |  | proposed |
 | 11 | Coming to America | 1988 | Comic Icons & Star Turns | [9602](https://www.themoviedb.org/movie/9602) | same | Start here | proposed |
@@ -41,7 +41,7 @@ Chapter placement is a working taxonomy, not film history. Source positions from
 | 23 | Barbershop | 2002 | Friends, Family & Community | [10611](https://www.themoviedb.org/movie/10611) | same |  | proposed |
 | 24 | Girls Trip | 2017 | Friends, Family & Community | [417870](https://www.themoviedb.org/movie/417870) | same | Start here | proposed |
 | 25 | The Wood | 1999 | Friends, Family & Community | [16158](https://www.themoviedb.org/movie/16158) | same |  | keep_for_now |
-| 26 | Next Friday | 2000 | Friends, Family & Community | [10471](https://www.themoviedb.org/movie/10471) | same |  | proposed |
+| 26 | Next Friday | 2000 | Friends, Family & Community | [10471](https://www.themoviedb.org/movie/10471) | same |  | removed: one film per series |
 | 27 | Set It Off | 1996 | Friends, Family & Community | [9400](https://www.themoviedb.org/movie/9400) | same |  | keep_for_now |
 | 28 | Dope | 2015 | Friends, Family & Community | [308639](https://www.themoviedb.org/movie/308639) | same |  | proposed |
 | 29 | Welcome Home Roscoe Jenkins | 2008 | Friends, Family & Community | [13490](https://www.themoviedb.org/movie/13490) | same |  | proposed |

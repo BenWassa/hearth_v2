@@ -30,7 +30,6 @@ const PACKS = [
             title: "Breakin' 2: Electric Boogaloo",
             year: 1984,
           },
-          { id: 'lets-do-it-again', title: "Let's Do It Again", year: 1975 },
           { id: 'do-the-right-thing', title: 'Do the Right Thing', year: 1989 },
           { id: 'dolemite', title: 'Dolemite', year: 1975 },
         ],
@@ -76,7 +75,6 @@ const PACKS = [
           { id: 'barbershop', title: 'Barbershop', year: 2002 },
           { id: 'girls-trip', title: 'Girls Trip', year: 2017 },
           { id: 'the-wood', title: 'The Wood', year: 1999 },
-          { id: 'next-friday', title: 'Next Friday', year: 2000 },
           { id: 'set-it-off', title: 'Set It Off', year: 1996 },
           { id: 'dope', title: 'Dope', year: 2015 },
           {

@@ -1,8 +1,8 @@
 # The Directors: signature and logo provenance
 
-**Updated:** 2026-11-22 · **Issues:** #61 (art), #65 (missing signatures) · **Status:** dev preview only. The image files are not in git; this file records where each came from. Read dates are 2026-11-22; licences were read from Wikimedia Commons file metadata, not from memory.
+**Updated:** 2026-12-22 · **Issues:** #61 (art), #65 (missing signatures) · **Status:** dev preview only. Most image files remain outside git. The five owner-reviewed additions below are committed to the directors feature branch. Read dates are 2026-11-22; licences were read from Wikimedia Commons file metadata, not from memory.
 
-## Signatures (all from Wikimedia Commons)
+## Signatures
 
 | Director | Source file | Licence | Credit needed in app |
 |---|---|---|---|
@@ -16,8 +16,8 @@
 | Ingmar Bergman | [Ingmar_Bergman_Signature.png](https://commons.wikimedia.org/wiki/File:Ingmar_Bergman_Signature.png) | CC BY-SA 3.0, by Excreto | **Yes**, shown as a small line in the page footer |
 | Martin Scorsese | [Scorsese-signature_2.svg](https://commons.wikimedia.org/wiki/File:Scorsese-signature_2.svg) | CC BY-SA 4.0, by Machete kills | **Yes**, same footer line |
 | Wong Kar-wai | [Wong_Kar_Wai's_autograph.png](https://commons.wikimedia.org/wiki/File:Wong_Kar_Wai%27s_autograph.png) | Public domain (signature); a scan, not a vector | No |
-| Federico Fellini | none found | n/a | Tracked in #65: owner to make |
-| Agnès Varda | none found | n/a | Tracked in #65: owner to make |
+| Federico Fellini | [Signed card](https://www.ebay.com/itm/225438638482) · [Direct scan](https://i.ebayimg.com/images/g/YG4AAOSw0PRj59eD/s-l1600.jpg) | **Unverified; preview only** | Seller's listing displays JSA certificate AH73165; certificate not independently checked. |
+| Agnès Varda | [Signed 25 June 2018 letter, page 3](https://www.diamantinolabophoto.com/files/lettres-de-soutien.pdf#page=3) | **Unverified; preview only** | Diamantino Labo Photo letter scan; author credited to Varda. |
 
 Full records (URLs, author, licence text, read date) are kept in `art-source/legendary-directors/signatures/PROVENANCE.json` outside the repo. The credit text shown in the app lives in `SIGNATURE_CREDIT` in `src/views/DirectorsCollectionView.jsx`.
 
@@ -32,3 +32,18 @@ Full records (URLs, author, licence text, read date) are kept in `art-source/leg
 | Rotten Tomatoes, rotten | [Rotten_Tomatoes_rotten.svg](https://commons.wikimedia.org/wiki/File:Rotten_Tomatoes_rotten.svg) | Same |
 
 Fresh or rotten follows Rotten Tomatoes' own rule: 60% or higher is fresh, below 60% is rotten. Get brand or licensing sign-off before any public release (tracked in #60).
+
+
+## Owner-approved additions — 2026-12-22
+
+Only the three missing portraits and two missing autographs were approved; do not use alternate or improvement candidates. Existing assets are untouched. Each portrait is taken from the exact selected source image via the available image retrieval service (which returned a downsampled copy), converted to WebP without enlargement, creative edits, or recropping. Original source dimensions and actual delivered dimensions are distinguished below.
+
+| Director / relative asset path | Source / attribution | Original → delivered | Rights |
+|---|---|---|---|
+| `federico-fellini/portrait.webp` | [Commons](https://commons.wikimedia.org/wiki/File:Federico_Fellini_NYWTS.jpg), [direct JPEG](https://upload.wikimedia.org/wikipedia/commons/7/70/Federico_Fellini_NYWTS.jpg), [LOC](https://hdl.loc.gov/loc.pnp/cph.3c14985). Walter Albertin, NYWTS, 1965. | 3000×2159 → 1000×720 | LOC/Commons: no known copyright restrictions. |
+| `ingmar-bergman/portrait.webp` | [Commons](https://commons.wikimedia.org/wiki/File:Ingmar_Bergman_(1966).jpg), [direct JPEG](https://upload.wikimedia.org/wikipedia/commons/f/f2/Ingmar_Bergman_%281966%29.jpg). Joost Evers / Anefo, 10 October 1966, Nationaal Archief. | 786×1050 → 749×1000 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). This WebP adaptation is distributed under the same licence. Changes: downsizing and WebP conversion. Credit in app before release. |
+| `agnes-varda/portrait.webp` | [Commons](https://commons.wikimedia.org/wiki/File:Identite-AgnesVarda-1962-Sacem.jpg), [direct JPEG](https://upload.wikimedia.org/wikipedia/commons/9/98/Identite-AgnesVarda-1962-Sacem.jpg), [SACEM museum](https://musee.sacem.fr/index.php/Detail/objects/29451). Unknown photographer, 1962. | 2127×2791 → 762×1000 | Commons tags PD-ID-France; verify jurisdictional position before release. |
+| `federico-fellini/signature.svg` | [Card listing](https://www.ebay.com/itm/225438638482), [direct scan](https://i.ebayimg.com/images/g/YG4AAOSw0PRj59eD/s-l1600.jpg). JSA certificate pictured AH73165. | Retrieved scan 1000×560 → 390×220 | **Unverified**. Owner explicitly approved adding to preview branch despite uncertain redistribution rights. |
+| `agnes-varda/signature.svg` | [2018 letter, PDF page 3](https://www.diamantinolabophoto.com/files/lettres-de-soutien.pdf#page=3). | Retrieved page 1191×1684 → 366×132 | **Unverified**. Owner explicitly approved adding to preview branch despite uncertain redistribution rights. |
+
+Paths above are relative to `public/assets/collections/legendary-directors/directors/`. Signatures were isolated via cropping and luminance-to-alpha conversion from the source images (black ink, transparent background). SVG wrappers embed the unchanged raster PNGs to match the existing app's signature.svg lookup; they are not vector traces. No handwriting was fabricated. Do not deploy either autograph publicly until reuse rights are resolved. No UI or existing asset changes; visual integration/crop tests remain pending.

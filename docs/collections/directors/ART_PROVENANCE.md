@@ -67,3 +67,7 @@ Portraits (1200×1800 WebP) and signatures (public-domain SVGs from Wikimedia Co
 | Francis Ford Coppola | Bernard Gotfryd, 1973, Library of Congress, public domain | Colour 1970s slide, cropped to 2:3 |
 
 Essential 10 lists follow the documented ranking method; scores were read 22 Dec 2026 (stored per director as `scoresReadOn`). Nolan's list includes The Odyssey (2026) at rank 2 on its current scores — confirm it belongs.
+
+## Portrait framing — re-centred 2026-12-22
+
+All 15 portraits were re-cropped from their source photos so the face is the same size (face box = 34% of the frame height), centred horizontally, with its centre at 37% of the frame height. Face boxes came from macOS Vision. Where a source photo ended above the bottom of the frame (Varda, Fellini, Miyazaki, Scorsese, Spielberg, Coppola, Nolan, and slightly Kurosawa), the bottom fades to the page black instead of inventing picture. Hitchcock and Ray come from small sources and are upscaled about 3.5×, so they are soft. The previous portraits are in `art-source/legendary-directors/_portraits-before-recentre/`.

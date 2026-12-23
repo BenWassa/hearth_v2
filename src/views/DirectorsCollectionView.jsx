@@ -809,7 +809,7 @@ const DirectorsCollectionView = ({
                       }}
                       className={`flex w-full items-center gap-3 py-2 text-left ${focusRing}`}
                     >
-                      <span className="w-11 shrink-0 text-center font-serif text-5xl font-semibold leading-none tabular-nums text-amber-300">
+                      <span className="w-14 shrink-0 text-center font-serif text-[2.75rem] font-semibold leading-none tabular-nums text-amber-300">
                         {film.rank}
                         <span className="sr-only">
                           {film.rank <= 3 ? ', signature film' : ''}

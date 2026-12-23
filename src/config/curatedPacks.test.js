@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CURATED_PACKS, getCuratedPacks } from './curatedPacks';
 
 describe('curated packs config', () => {
-  it('contains the complete draft Black Comedy Excellence collection with valid references', () => {
+  it('contains the complete published Black Comedy Excellence collection with valid references', () => {
     const [pack] = CURATED_PACKS;
     const films = pack.chapters.flatMap((chapter) => chapter.films);
     const ids = films.map((film) => film.id);
@@ -13,7 +13,7 @@ describe('curated packs config', () => {
       id: 'black-comedy-excellence',
       type: 'editorial-pack',
       version: 1,
-      status: 'draft',
+      status: 'published',
       title: 'Black Comedy Excellence',
       description: 'A celebration of Black comedy excellence.',
     });
@@ -33,7 +33,7 @@ describe('curated packs config', () => {
       'black-dynamite',
     ]);
     expect(pack.featuredIds.every((id) => filmIds.has(id))).toBe(true);
-    expect(getCuratedPacks()).toEqual([]);
+    expect(getCuratedPacks()).toEqual([pack]);
     expect(getCuratedPacks({ preview: true })).toEqual([pack]);
   });
 });

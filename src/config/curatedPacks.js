@@ -5,7 +5,7 @@ const PACKS = [
     id: 'black-comedy-excellence',
     type: 'editorial-pack',
     version: 1,
-    status: 'draft',
+    status: 'published',
     title: 'Black Comedy Excellence',
     description: 'A celebration of Black comedy excellence.',
     chapters: [

@@ -214,20 +214,11 @@ it('restores Directors from the index on Forward and reload', async () => {
   }
 });
 
-it('does not expose draft packs without an explicit dev preview', async () => {
+it('shows the published pack in production, with no dev preview', async () => {
+  vi.stubEnv('DEV', false);
   const { host, close } = await mount(false);
   try {
-    expect(host.querySelector('[data-curated-pack]')).toBeNull();
-  } finally {
-    await close();
-  }
-});
-
-it('keeps draft content out of production even with the preview query', async () => {
-  vi.stubEnv('DEV', false);
-  const { host, close } = await mount(true);
-  try {
-    expect(host.querySelector('[data-curated-pack]')).toBeNull();
+    expect(host.querySelector('[data-curated-pack]')).toBeTruthy();
   } finally {
     await close();
   }

@@ -73,13 +73,23 @@ const mount = async ({ grid = false } = {}) => {
   );
   return films;
 };
-const observerFor = (target) =>
-  observers.find((observer) =>
-    observer.observe.mock.calls.some(([node]) => node === target),
+// A chapter grid observes each poster; a rail observes its list. Match either.
+const observedWithin = (target) =>
+  observers.flatMap((observer) =>
+    observer.observe.mock.calls
+      .map(([node]) => node)
+      .filter((node) => node === target || node.parentNode === target)
+      .map((node) => ({ observer, node })),
   );
+const observerFor = (target) => observedWithin(target)[0]?.observer;
 const intersect = async (target) =>
   act(async () =>
-    observerFor(target).callback([{ isIntersecting: true, target }]),
+    observerFor(target).callback(
+      observedWithin(target).map(({ node }) => ({
+        isIntersecting: true,
+        target: node,
+      })),
+    ),
   );
 const filmList = (label) => host.querySelector(`ul[aria-label="${label}"]`);
 const click = async (node) =>

@@ -114,14 +114,12 @@ it('shows a pack with an empty library, closes via real Back and restores scroll
       const heading = section.querySelector('h2');
       expect(section.getAttribute('aria-labelledby')).toBe(heading.id);
       expect(heading.textContent).toBe(chapter.title);
-      expect(section.querySelector('p').textContent).toBe(
-        `${chapter.films.length} films`,
-      );
+      expect(section.querySelector('p')).toBeNull();
       expect(section.querySelector('ul').ariaLabel).toBe(
         `${chapter.title} films`,
       );
       expect(
-        section.querySelector('[data-reveal="art"] img').getAttribute('src'),
+        section.querySelector('[data-reveal="fade"] img').getAttribute('src'),
       ).toBe(chapter.art);
     }
     expect(story.textContent).not.toMatch(

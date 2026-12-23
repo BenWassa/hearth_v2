@@ -26,6 +26,12 @@
   transition-delay: 0ms;
 }
 
+[data-curated-scroller] [data-reveal='fade'] {
+  --reveal-from: none;
+  transition-duration: 600ms;
+  transition-delay: 0ms;
+}
+
 [data-curated-scroller] [data-reveal='poster'] {
   --reveal-from: translateY(12px) scale(0.95);
   transition-delay: 250ms;
@@ -50,6 +56,21 @@
     opacity: 0;
     transform: var(--reveal-from);
   }
+}
+
+/* Splash: the cover eases in from black with a slow settle, then the title
+   follows, so the jump into this big collection feels like entering a space. */
+[data-curated-scroller] [data-section='hero'] [data-reveal='art'] {
+  --reveal-from: scale(1.1);
+  transform-origin: 80% 30%;
+  transition-duration: 1600ms;
+  transition-delay: 0ms;
+}
+
+[data-curated-scroller] [data-section='hero'] [data-reveal='title'] {
+  --reveal-from: translateY(16px);
+  transition-duration: 800ms;
+  transition-delay: 700ms;
 }
 
 .curated-scroll-cue {

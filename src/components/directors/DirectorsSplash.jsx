@@ -1,9 +1,13 @@
 import React, { useLayoutEffect, useRef } from 'react';
 
 const travel = 1700;
-const light = 2630;
-const details = 2900;
-const wheel = 3400;
+const swap = 2800; // the title has landed: caps swap to the real heading
+const light = 3350; // after a short pause, the heading switches on
+const bulbMs = 700;
+// One piece at a time: the light, a beat, the subtitle, time to read it, then the wheel.
+const details = light + bulbMs + 1000;
+const wheel = details + 700 + 800;
+const parchment = '#cbbfa8';
 const settle = 'cubic-bezier(.18,.8,.22,1)';
 const rise = [
   { opacity: 0, transform: 'translateY(12px)' },
@@ -67,45 +71,68 @@ export default function DirectorsSplash({ finish, index }) {
 
     // Measure both words before rotating so their spacing scales with the cover.
     const bounds = line.getBoundingClientRect();
-    const length = box.height * 0.775;
-    const thickness = box.width * 0.115;
+    // Cap the length so the letters keep the cover's proportions on narrow phones.
+    const length = Math.min(box.height * 0.775, box.width * 1.3);
+    // One scale for both directions: the letters must never look stretched.
+    const lineScale = length / bounds.width;
+    const homeScale = parseFloat(getComputedStyle(home).fontSize) / 48;
     Array.from(line.children).forEach((word, i) => {
       const from = word.getBoundingClientRect();
       const to = home.children[i].getBoundingClientRect();
-      const x = box.left + box.width * 0.07 + thickness - from.left;
+      const x =
+        box.left + box.width * 0.07 + from.height * lineScale - from.left;
       const y =
         box.top +
         box.height * 0.93 -
         length +
-        ((from.left - bounds.left) * length) / bounds.width -
+        (from.left - bounds.left) * lineScale -
         from.top;
       const end = `translate(${to.left - from.left}px,${
         to.top - from.top
-      }px) rotate(0deg) scale(${to.width / from.width},${
-        to.height / from.height
-      })`;
+      }px) rotate(0deg) scale(${homeScale})`;
       play(
         word,
         [
           {
-            transform: `translate(${x}px,${y}px) rotate(90deg) scale(${
-              length / bounds.width
-            },${thickness / from.height})`,
+            transform: `translate(${x}px,${y}px) rotate(90deg) scale(${lineScale})`,
+            letterSpacing: '.12em',
           },
-          { transform: end },
+          { transform: end, letterSpacing: '-.01em' },
         ],
         travel,
         1150,
         'cubic-bezier(.55,0,.15,1)',
       );
     });
-    play(line, [{ opacity: 1 }, { opacity: 0 }], light, 190, 'ease-in');
-    play(home, [{ opacity: 0 }, { opacity: 1 }], light, 220, 'ease-in-out');
+    play(line, [{ opacity: 1 }, { opacity: 0 }], swap, 160, 'ease-in-out');
+    // The heading appears in the same parchment colour, holds, then switches on
+    // like a bulb: a warm flick, a small dip, an overexposed peak, then it settles.
+    play(home, [{ opacity: 0 }, { opacity: 1 }], swap, 160, 'ease-in-out');
+    const hold = light - swap;
+    const total = hold + bulbMs;
+    const at = (ms) => ms / total;
+    const off = '0 0 0 rgba(251,191,36,0)';
     play(
-      home.lastElementChild,
-      [{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 0 }],
-      light,
-      650,
+      home,
+      [
+        { offset: 0, color: parchment, textShadow: off },
+        { offset: at(hold), color: parchment, textShadow: off },
+        {
+          offset: at(hold + 110),
+          color: '#e3c673',
+          textShadow: '0 0 10px rgba(251,191,36,.35)',
+        },
+        { offset: at(hold + 200), color: '#9d8f6c', textShadow: off },
+        {
+          offset: at(hold + 340),
+          color: '#ffe08a',
+          textShadow:
+            '0 0 26px rgba(251,191,36,.75), 0 0 6px rgba(252,211,77,.6)',
+        },
+        { offset: 1, color: '#fcd34d', textShadow: off },
+      ],
+      swap,
+      total,
       'ease-out',
     );
     play(

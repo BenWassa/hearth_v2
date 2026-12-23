@@ -689,11 +689,6 @@ const DirectorsCollectionView = ({
                     {word}
                   </span>
                 ))}
-                {splash && (
-                  <span className="pointer-events-none absolute inset-0 whitespace-pre [text-shadow:0_0_20px_#fbbf2499]">
-                    {catalog.title.replace(' ', '\n')}
-                  </span>
-                )}
               </div>
               {splash && (
                 <span

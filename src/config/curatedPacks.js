@@ -16,8 +16,6 @@ const PACKS = [
           'Browse films from a range of earlier periods and comic approaches.',
         films: [
           { id: 'cooley-high', title: 'Cooley High', year: 1975 },
-          { id: 'hollywood-shuffle', title: 'Hollywood Shuffle', year: 1987 },
-          { id: 'school-daze', title: 'School Daze', year: 1988 },
           { id: 'car-wash', title: 'Car Wash', year: 1976 },
           { id: 'stir-crazy', title: 'Stir Crazy', year: 1980 },
           {
@@ -25,12 +23,6 @@ const PACKS = [
             title: 'Uptown Saturday Night',
             year: 1974,
           },
-          {
-            id: 'breakin-2-electric-boogaloo',
-            title: "Breakin' 2: Electric Boogaloo",
-            year: 1984,
-          },
-          { id: 'do-the-right-thing', title: 'Do the Right Thing', year: 1989 },
           { id: 'dolemite', title: 'Dolemite', year: 1975 },
         ],
       },
@@ -41,27 +33,21 @@ const PACKS = [
           'Find performer-led films and showcases centered on comic personas.',
         films: [
           { id: 'coming-to-america', title: 'Coming to America', year: 1988 },
-          { id: 'harlem-nights', title: 'Harlem Nights', year: 1989 },
-          { id: 'life', title: 'Life', year: 1999 },
           {
             id: 'the-nutty-professor',
             title: 'The Nutty Professor',
             year: 1996,
           },
-          { id: 'soul-plane', title: 'Soul Plane', year: 2004 },
-          { id: 'baps', title: 'B.A.P.S.', year: 1997 },
           {
             id: 'the-original-kings-of-comedy',
             title: 'The Original Kings of Comedy',
             year: 2000,
           },
-          { id: 'big-mommas-house', title: "Big Momma's House", year: 2000 },
           {
             id: 'dolemite-is-my-name',
             title: 'Dolemite Is My Name',
             year: 2019,
           },
-          { id: 'how-high', title: 'How High', year: 2001 },
         ],
       },
       {
@@ -75,13 +61,17 @@ const PACKS = [
           { id: 'barbershop', title: 'Barbershop', year: 2002 },
           { id: 'girls-trip', title: 'Girls Trip', year: 2017 },
           { id: 'the-wood', title: 'The Wood', year: 1999 },
-          { id: 'set-it-off', title: 'Set It Off', year: 1996 },
           { id: 'dope', title: 'Dope', year: 2015 },
           {
             id: 'welcome-home-roscoe-jenkins',
             title: 'Welcome Home Roscoe Jenkins',
             year: 2008,
           },
+          { id: 'school-daze', title: 'School Daze', year: 1988 },
+          { id: 'do-the-right-thing', title: 'Do the Right Thing', year: 1989 },
+          { id: 'life', title: 'Life', year: 1999 },
+          { id: 'baps', title: 'B.A.P.S.', year: 1997 },
+          { id: 'how-high', title: 'How High', year: 2001 },
         ],
       },
       {
@@ -111,6 +101,8 @@ const PACKS = [
           { id: 'pootie-tang', title: 'Pootie Tang', year: 2001 },
           { id: 'dear-white-people', title: 'Dear White People', year: 2014 },
           { id: 'black-dynamite', title: 'Black Dynamite', year: 2009 },
+          { id: 'hollywood-shuffle', title: 'Hollywood Shuffle', year: 1987 },
+          { id: 'soul-plane', title: 'Soul Plane', year: 2004 },
         ],
       },
       {
@@ -148,6 +140,9 @@ const PACKS = [
           { id: 'ride-along', title: 'Ride Along', year: 2014 },
           { id: 'national-security', title: 'National Security', year: 2003 },
           { id: 'rush-hour', title: 'Rush Hour', year: 1998 },
+          { id: 'harlem-nights', title: 'Harlem Nights', year: 1989 },
+          { id: 'big-mommas-house', title: "Big Momma's House", year: 2000 },
+          { id: 'set-it-off', title: 'Set It Off', year: 1996 },
         ],
       },
     ],

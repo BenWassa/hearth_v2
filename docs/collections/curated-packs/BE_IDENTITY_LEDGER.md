@@ -22,7 +22,7 @@ Chapter placement is a working taxonomy, not film history. Source positions from
 | 4 | Car Wash | 1976 | Roots & Early Voices | [15462](https://www.themoviedb.org/movie/15462) | same |  | proposed |
 | 5 | Stir Crazy | 1980 | Roots & Early Voices | [21629](https://www.themoviedb.org/movie/21629) | same |  | proposed |
 | 6 | Uptown Saturday Night | 1974 | Roots & Early Voices | [29464](https://www.themoviedb.org/movie/29464) | same |  | proposed |
-| 7 | Breakin' 2: Electric Boogaloo | 1984 | Roots & Early Voices | [17464](https://www.themoviedb.org/movie/17464) | same |  | keep_for_now |
+| 7 | Breakin' 2: Electric Boogaloo | 1984 | Roots & Early Voices | [17464](https://www.themoviedb.org/movie/17464) | same |  | removed: only remaining series film, dropped 2026-12-22 |
 | 8 | Let's Do It Again | 1975 | Roots & Early Voices | [29473](https://www.themoviedb.org/movie/29473) | same |  | removed: one film per series |
 | 9 | Do the Right Thing | 1989 | Roots & Early Voices | [925](https://www.themoviedb.org/movie/925) | same |  | keep_for_now |
 | 10 | Dolemite | 1975 | Roots & Early Voices | [19174](https://www.themoviedb.org/movie/19174) | same |  | proposed |
@@ -77,3 +77,8 @@ Chapter placement is a working taxonomy, not film history. Source positions from
 - Second-source confirmation of each TMDB identity.
 - Per-film editorial notes (none are written; none should be shown without a source).
 - Rights and attribution review for the collection credit.
+
+
+## Primary-home rule (decided 2026-12-22)
+
+Each film has one chapter, chosen in this order: Roots (up to 1984), Spoofs & Satire, Action & Buddy Comedy, Comic Icons, Love & Relationships, Friends, Family & Community (default). Moved: Hollywood Shuffle and Soul Plane to Spoofs; Harlem Nights, Big Momma's House and Set It Off to Action; School Daze, Do the Right Thing, Life, B.A.P.S. and How High to Friends. Breakin' 2 dropped. The pack now has 47 films (5, 4, 12, 10, 8, 8 per chapter).

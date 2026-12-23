@@ -50,4 +50,4 @@ Paths above are relative to `public/assets/collections/legendary-directors/direc
 
 ## Tonight cover (2026-12-22)
 
-`cover.webp` (480x720, 2:3) is an owner-generated image of a vintage camera lens, warm sepia, amber glow. Master: 1024x1536 PNG at `art-source/legendary-directors/cover/cover-master.png` (outside the repo). The title is baked into the art (decision 2026-12-22): "The" / "Directors", stacked top-left, Georgia Bold, amber-300 `#fcd34d`, set with ImageMagick on the master (`cover-titled-master.png`, same folder). The rail tile draws no live text over it.
+`cover.webp` (480x720, 2:3) is an owner-generated image of a vintage camera lens, warm sepia, amber glow. Master: 1024x1536 PNG at `art-source/legendary-directors/cover/cover-master.png` (outside the repo). The title is baked into the art (decision 2026-12-22): "The" / "Directors", stacked bottom-left over a soft dark fade, Georgia Bold, amber-300 `#fcd34d`, set with ImageMagick; the photo is shifted up and zoomed about 12% to make room (`cover-titled-master.png`, same folder). The rail tile draws no live text over it.

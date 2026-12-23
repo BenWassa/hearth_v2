@@ -81,22 +81,6 @@
         },
         {
           "rank": 5,
-          "title": "Stray Dog",
-          "year": 1949,
-          "tmdbId": 30368,
-          "imdbId": "tt0041699",
-          "imdb": {
-            "rating": 7.8,
-            "votes": 21384
-          },
-          "rt": {
-            "tomatometer": 100,
-            "reviews": 23
-          },
-          "flags": []
-        },
-        {
-          "rank": 6,
           "title": "Ran",
           "year": 1985,
           "tmdbId": 11645,
@@ -108,6 +92,22 @@
           "rt": {
             "tomatometer": 96,
             "reviews": 90
+          },
+          "flags": []
+        },
+        {
+          "rank": 6,
+          "title": "Stray Dog",
+          "year": 1949,
+          "tmdbId": 30368,
+          "imdbId": "tt0041699",
+          "imdb": {
+            "rating": 7.8,
+            "votes": 21384
+          },
+          "rt": {
+            "tomatometer": 100,
+            "reviews": 23
           },
           "flags": []
         },

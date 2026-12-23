@@ -241,35 +241,32 @@ export default function CuratedPackPage({
         <section
           {...sectionProps('hero')}
           aria-labelledby="curated-pack-heading"
-          className={`${sectionClass} flex flex-col justify-start overflow-hidden bg-stone-950 px-4 pb-[calc(var(--safe-bottom)+1.5rem)]`}
+          className={`${sectionClass} flex flex-col justify-end overflow-hidden bg-stone-900 px-4 pb-[calc(var(--safe-bottom)+1.5rem)] pt-[calc(var(--safe-top)+4.5rem)]`}
         >
           <span
             ref={heroEnd}
             aria-hidden="true"
             className="pointer-events-none absolute bottom-20 left-0 top-0 w-px"
           />
-          <div
-            data-reveal="art"
-            className="relative -mx-4 aspect-square shrink-0"
-          >
+          <div data-reveal="art" className="absolute inset-0">
             <PackArt
               src={pack.art?.hero}
-              className="absolute inset-0 h-full w-full object-cover object-[82%_center]"
+              className="absolute inset-0 h-full w-full object-cover"
               placeholder={
                 pack.status === 'draft' ? (
                   <SlotPlaceholder
-                    label="Hero artwork 1600×900"
+                    label="Hero artwork 1080×1920"
                     className="absolute inset-y-4 right-4 w-1/3"
                   />
                 ) : null
               }
             />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent"
-            />
           </div>
-          <div data-reveal="title" className="relative -mt-20 w-full">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent"
+          />
+          <div data-reveal="title" className="relative w-full">
             <h1
               id="curated-pack-heading"
               ref={heading}
@@ -292,7 +289,7 @@ export default function CuratedPackPage({
           </div>
           <ChevronDown
             aria-hidden="true"
-            className="curated-scroll-cue relative mt-auto size-5 shrink-0 self-center text-stone-400 motion-reduce:hidden"
+            className="curated-scroll-cue relative mt-8 size-5 self-center text-stone-400 motion-reduce:hidden"
           />
         </section>
         {pack.chapters.map((chapter) => (

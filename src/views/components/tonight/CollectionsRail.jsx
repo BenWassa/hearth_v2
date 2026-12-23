@@ -109,9 +109,9 @@ const CollectionsRail = ({
                 <li
                   aria-hidden="true"
                   role="presentation"
-                  className="relative mx-1 w-px shrink-0"
+                  className="relative mx-1.5 w-0.5 shrink-0"
                 >
-                  <span className="absolute inset-x-0 inset-y-[17%] rounded-full bg-stone-700/80" />
+                  <span className="absolute inset-x-0 inset-y-[4%] rounded-full bg-stone-500/70" />
                 </li>
               )}
             {sagas.map((saga) => (

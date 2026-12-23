@@ -83,14 +83,16 @@ const observedWithin = (target) =>
   );
 const observerFor = (target) => observedWithin(target)[0]?.observer;
 const intersect = async (target) =>
-  act(async () =>
+  act(async () => {
     observerFor(target).callback(
       observedWithin(target).map(({ node }) => ({
         isIntersecting: true,
         target: node,
       })),
-    ),
-  );
+    );
+    // The loader is async: let its results land inside act.
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
 const filmList = (label) => host.querySelector(`ul[aria-label="${label}"]`);
 const click = async (node) =>
   act(async () => {
@@ -152,15 +154,15 @@ it('loads only near rails, deduplicates shared films and caches preview requests
     host.querySelector('[data-curated-scroller]'),
   );
   await intersect(filmList('One films'));
-  expect(getMediaDetails).toHaveBeenCalledTimes(3);
+  expect(getMediaDetails).toHaveBeenCalledTimes(1);
   expect(filmList('Two films').querySelector('img')).toBeNull();
   await intersect(filmList('Two films'));
-  expect(getMediaDetails).toHaveBeenCalledTimes(5);
-  expect(host.querySelectorAll('ul[aria-label] img')).toHaveLength(6);
+  expect(getMediaDetails).toHaveBeenCalledTimes(2);
+  expect(host.querySelectorAll('ul[aria-label] img')).toHaveLength(2);
   expect(host.querySelector('ul[aria-label] img').alt).toBe('');
   await click(host.querySelector('ul button'));
-  expect(getMediaDetails).toHaveBeenCalledTimes(5);
-  expect(host.querySelector('#curated-film-title').textContent).toBe('Film 0');
+  expect(getMediaDetails).toHaveBeenCalledTimes(2);
+  expect(host.querySelector('#curated-film-title').textContent).toBe('Film 2');
   expect(host.textContent).toContain('Provider synopsis');
   expect(host.textContent).toContain('90 min');
   expect(host.textContent).toContain('Comedy');
@@ -187,9 +189,9 @@ it('retains programme cards on failure, missing posters and image errors', async
     providerId,
     posterUrl: '/broken',
   }));
-  expect(host.querySelector('ul button').textContent).toContain('2000');
+  expect(host.querySelector('ul button').textContent).toContain('2002');
   await act(async () => window.dispatchEvent(new Event('online')));
-  expect(getMediaDetails).toHaveBeenCalledTimes(4);
+  expect(getMediaDetails).toHaveBeenCalledTimes(2);
   const image = filmList('One films').querySelector('img');
   await act(async () => image.dispatchEvent(new Event('error')));
   expect(image.isConnected).toBe(false);
@@ -263,14 +265,14 @@ it('shows text only as a poster fallback and keeps each rail button focusable', 
   await act(async () => tile.focus());
   await intersect(filmList('One films'));
   expect(document.activeElement).toBe(tile);
-  expect(tile.textContent).toContain('Film 0');
+  expect(tile.textContent).toContain('Film 2');
   const image = tile.querySelector('img');
   await act(async () => image.dispatchEvent(new Event('load')));
   expect(tile.textContent).toBe('');
-  expect(tile.getAttribute('aria-label')).toBe('Film 0 (2000)');
+  expect(tile.getAttribute('aria-label')).toBe('Film 2 (2002)');
   await act(async () => image.dispatchEvent(new Event('error')));
-  expect(tile.textContent).toContain('2000');
-  expect(tile.textContent.match(/Film 0/g)).toHaveLength(1);
+  expect(tile.textContent).toContain('2002');
+  expect(tile.textContent.match(/Film 2/g)).toHaveLength(1);
 
   for (const rail of rails) {
     expect(rail.hasAttribute('tabindex')).toBe(false);

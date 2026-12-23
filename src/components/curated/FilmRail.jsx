@@ -130,6 +130,8 @@ export default function FilmRail({ films, label, onOpen, grid = false }) {
           <li
             key={film.id}
             data-film-index={grid ? index : undefined}
+            data-reveal={grid ? 'row' : undefined}
+            style={grid ? { '--row': Math.floor(index / 3) } : undefined}
             className={
               grid
                 ? 'min-w-0'

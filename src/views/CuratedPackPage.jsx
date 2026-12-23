@@ -8,7 +8,7 @@ import PackArt from '../components/curated/PackArt.jsx';
 import { loadFilms } from '../components/curated/filmMedia.js';
 import './CuratedPackPage.css';
 
-function ChapterArt({ chapter }) {
+function ChapterArt({ chapter, onOpen }) {
   const panel = useRef(null);
   const [posters, setPosters] = useState([]);
 
@@ -37,13 +37,10 @@ function ChapterArt({ chapter }) {
   }, [chapter.films]);
 
   return (
-    <div
-      ref={panel}
-      aria-hidden="true"
-      className="relative aspect-video w-full"
-    >
+    <div ref={panel} className="relative aspect-video w-full">
       <div
         data-reveal="fade"
+        aria-hidden="true"
         className="absolute inset-0 overflow-hidden rounded-md bg-stone-900"
       >
         <PackArt src={chapter.art} className="h-full w-full object-cover" />
@@ -57,15 +54,18 @@ function ChapterArt({ chapter }) {
               : 'left-[20%] top-[20%] rotate-[6deg]'
           }`}
         >
-          <div
+          <button
+            type="button"
             data-reveal="poster"
-            className="aspect-[2/3] overflow-hidden rounded-sm bg-stone-800 shadow-lg shadow-stone-950/80"
+            aria-label={`${film.title} (${film.year})`}
+            onClick={(event) => onOpen(film, event.currentTarget)}
+            className="block aspect-[2/3] w-full overflow-hidden rounded-sm bg-stone-800 shadow-lg shadow-stone-950/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
           >
             <PackArt
               src={posters[index]?.posterUrl}
               className="h-full w-full object-cover"
             />
-          </div>
+          </button>
         </div>
       ))}
     </div>
@@ -166,6 +166,11 @@ export default function CuratedPackPage({
     }
     return byId;
   }, [pack.chapters]);
+  // Stable arrays: the grid restarts its loader when its films change identity.
+  const gridFilms = useMemo(
+    () => new Map(pack.chapters.map((c) => [c.id, c.films.slice(2)])),
+    [pack.chapters],
+  );
   useEffect(() => {
     const onPop = (event) => {
       pendingBack.current = false;
@@ -305,15 +310,18 @@ export default function CuratedPackPage({
                 {chapter.title}
               </h2>
             </div>
-            <ChapterArt chapter={chapter} />
-            <div data-reveal="rail">
-              <FilmRail
-                onOpen={openFilm}
-                films={chapter.films}
-                grid
-                label={`${chapter.title} films`}
-              />
-            </div>
+            <ChapterArt chapter={chapter} onOpen={openFilm} />
+            {/* The banner already shows the first two films, so the grid has the rest. */}
+            {chapter.films.length > 2 && (
+              <div>
+                <FilmRail
+                  onOpen={openFilm}
+                  films={gridFilms.get(chapter.id)}
+                  grid
+                  label={`${chapter.title} films`}
+                />
+              </div>
+            )}
           </section>
         ))}
       </div>

@@ -90,9 +90,14 @@ it('shows a pack with an empty library, closes via real Back and restores scroll
         src.startsWith('/assets/packs/black-comedy-excellence/'),
       ),
     ).toBe(true);
+    // The banner shows each chapter's first two films; the grid lists the rest.
     expect(
       host.querySelectorAll('[aria-labelledby^="chapter-"] li'),
-    ).toHaveLength(50);
+    ).toHaveLength(
+      CURATED_PACKS.find(
+        (entry) => entry.id === 'black-comedy-excellence',
+      ).chapters.reduce((n, c) => n + Math.max(0, c.films.length - 2), 0),
+    );
     const story = host.querySelector('[data-curated-scroller]');
     const [hero, ...chapters] = story.querySelectorAll('section');
     expect(hero.querySelector('h1')).toBe(document.activeElement);

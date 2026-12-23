@@ -41,8 +41,11 @@
   transition-delay: 880ms;
 }
 
-[data-curated-scroller] [data-reveal='rail'] {
-  transition-delay: 1400ms;
+/* The rest of the films arrive one row at a time, after the posters. */
+[data-curated-scroller] [data-reveal='row'] {
+  --reveal-from: translateY(14px);
+  transition-duration: 700ms;
+  transition-delay: calc(1300ms + var(--row, 0) * 400ms);
 }
 
 [data-curated-scroller] [data-revealed='false'] [data-reveal] {

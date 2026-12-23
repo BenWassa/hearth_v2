@@ -192,6 +192,58 @@
     "rush-hour": {
       "tmdbId": 2109,
       "tmdbTitle": "Rush Hour"
+    },
+    "48-hrs": {
+      "tmdbId": 150,
+      "tmdbTitle": "48 Hrs."
+    },
+    "trading-places": {
+      "tmdbId": 1621,
+      "tmdbTitle": "Trading Places"
+    },
+    "beverly-hills-cop": {
+      "tmdbId": 90,
+      "tmdbTitle": "Beverly Hills Cop"
+    },
+    "bingo-long": {
+      "tmdbId": 42243,
+      "tmdbTitle": "The Bingo Long Traveling All-Stars & Motor Kings"
+    },
+    "top-five": {
+      "tmdbId": 284296,
+      "tmdbTitle": "Top Five"
+    },
+    "sister-act": {
+      "tmdbId": 2005,
+      "tmdbTitle": "Sister Act"
+    },
+    "scary-movie": {
+      "tmdbId": 4247,
+      "tmdbTitle": "Scary Movie"
+    },
+    "cb4": {
+      "tmdbId": 15278,
+      "tmdbTitle": "CB4"
+    },
+    "men-in-black": {
+      "tmdbId": 607,
+      "tmdbTitle": "Men in Black"
+    },
+    "keanu": {
+      "tmdbId": 342521,
+      "tmdbTitle": "Keanu"
+    },
+    "brown-sugar": {
+      "tmdbId": 37964,
+      "tmdbTitle": "Brown Sugar"
+    },
+    "love-and-basketball": {
+      "tmdbId": 14736,
+      "tmdbTitle": "Love & Basketball"
+    },
+    "love-jones": {
+      "tmdbId": 27322,
+      "tmdbTitle": "Love Jones"
     }
   }
 }

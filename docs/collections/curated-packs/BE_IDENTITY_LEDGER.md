@@ -82,3 +82,9 @@ Chapter placement is a working taxonomy, not film history. Source positions from
 ## Primary-home rule (decided 2026-12-22)
 
 Each film has one chapter, chosen in this order: Roots (up to 1984), Spoofs & Satire, Action & Buddy Comedy, Comic Icons, Love & Relationships, Friends, Family & Community (default). Moved: Hollywood Shuffle and Soul Plane to Spoofs; Harlem Nights, Big Momma's House and Set It Off to Action; School Daze, Do the Right Thing, Life, B.A.P.S. and How High to Friends. Breakin' 2 dropped. The pack now has 47 films (5, 4, 12, 10, 8, 8 per chapter).
+
+## Additions approved 2026-12-22
+
+Thirteen films added so every chapter has at least six: 48 Hrs., Trading Places, Beverly Hills Cop and The Bingo Long Traveling All-Stars & Motor Kings (Roots); Top Five and Sister Act (Comic Icons); Scary Movie and CB4 (Spoofs); Men in Black and Keanu (Action & Buddy); Brown Sugar, Love & Basketball and Love Jones (Love). TMDB ids were checked against title and year. The pack now has 60 films (9, 6, 12, 12, 11, 10).
+
+**Stand-up specials are out for now** (owner decision): Pryor Live in Concert, Eddie Murphy Raw, Dave Chappelle's Block Party, the Kevin Hart specials and Chris Rock: Bring the Pain were proposed and not added. Stand-up is a larger area to scope on its own. The Original Kings of Comedy stays, as an earlier owner-kept title. Sister Act and Keanu were the research agent's weaker "maybe" fits.

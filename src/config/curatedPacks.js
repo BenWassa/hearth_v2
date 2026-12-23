@@ -24,6 +24,14 @@ const PACKS = [
             year: 1974,
           },
           { id: 'dolemite', title: 'Dolemite', year: 1975 },
+          { id: '48-hrs', title: '48 Hrs.', year: 1982 },
+          { id: 'trading-places', title: 'Trading Places', year: 1983 },
+          { id: 'beverly-hills-cop', title: 'Beverly Hills Cop', year: 1984 },
+          {
+            id: 'bingo-long',
+            title: 'The Bingo Long Traveling All-Stars & Motor Kings',
+            year: 1976,
+          },
         ],
       },
       {
@@ -48,6 +56,8 @@ const PACKS = [
             title: 'Dolemite Is My Name',
             year: 2019,
           },
+          { id: 'top-five', title: 'Top Five', year: 2014 },
+          { id: 'sister-act', title: 'Sister Act', year: 1992 },
         ],
       },
       {
@@ -103,6 +113,8 @@ const PACKS = [
           { id: 'black-dynamite', title: 'Black Dynamite', year: 2009 },
           { id: 'hollywood-shuffle', title: 'Hollywood Shuffle', year: 1987 },
           { id: 'soul-plane', title: 'Soul Plane', year: 2004 },
+          { id: 'scary-movie', title: 'Scary Movie', year: 2000 },
+          { id: 'cb4', title: 'CB4', year: 1993 },
         ],
       },
       {
@@ -127,6 +139,9 @@ const PACKS = [
           { id: 'the-best-man', title: 'The Best Man', year: 1999 },
           { id: 'waiting-to-exhale', title: 'Waiting to Exhale', year: 1995 },
           { id: 'poetic-justice', title: 'Poetic Justice', year: 1993 },
+          { id: 'brown-sugar', title: 'Brown Sugar', year: 2002 },
+          { id: 'love-and-basketball', title: 'Love & Basketball', year: 2000 },
+          { id: 'love-jones', title: 'Love Jones', year: 1997 },
         ],
       },
       {
@@ -143,6 +158,8 @@ const PACKS = [
           { id: 'harlem-nights', title: 'Harlem Nights', year: 1989 },
           { id: 'big-mommas-house', title: "Big Momma's House", year: 2000 },
           { id: 'set-it-off', title: 'Set It Off', year: 1996 },
+          { id: 'men-in-black', title: 'Men in Black', year: 1997 },
+          { id: 'keanu', title: 'Keanu', year: 2016 },
         ],
       },
     ],

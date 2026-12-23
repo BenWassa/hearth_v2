@@ -18,11 +18,11 @@ describe('curated packs config', () => {
       description: 'A celebration of Black comedy excellence.',
     });
     expect(pack.chapters).toHaveLength(5);
-    expect(films).toHaveLength(58);
-    expect(new Set(ids).size).toBe(58);
-    expect(new Set(titleYears).size).toBe(58);
+    expect(films).toHaveLength(57);
+    expect(new Set(ids).size).toBe(57);
+    expect(new Set(titleYears).size).toBe(57);
     expect(pack.chapters.map((chapter) => chapter.films.length)).toEqual([
-      9, 15, 13, 11, 10,
+      9, 14, 13, 11, 10,
     ]);
     expect(pack.featuredIds).toEqual([
       'coming-to-america',

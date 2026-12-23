@@ -61,7 +61,6 @@ const PACKS = [
             title: 'The Nutty Professor',
             year: 1996,
           },
-          { id: 'sister-act', title: 'Sister Act', year: 1992 },
           {
             id: 'diary-of-a-mad-black-woman',
             title: 'Diary of a Mad Black Woman',

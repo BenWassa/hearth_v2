@@ -48,16 +48,14 @@ Rankings are set by IMDb and Rotten Tomatoes scores, replacing the earlier edito
 
 ## Akira Kurosawa
 
-Owner override (2026-12-22): Ran and Stray Dog are swapped (the score rule put Stray Dog 5th on a 100% from only 23 reviews; Ran has IMDb 8.2 and 96% from 90 reviews).
-
 | Rank | Film | Year | IMDb | RT | Was |
 |---:|---|---:|---:|---:|---:|
 | 1 | Seven Samurai | 1954 | 8.6 | 100% | 1 |
 | 2 | High and Low | 1963 | 8.4 | 97% | 6 |
 | 3 | Ikiru | 1952 | 8.3 | 98% | 3 |
 | 4 | Rashomon | 1950 | 8.1 | 98% | 2 |
-| 5 | Ran | 1985 | 8.2 | 96% | 4 |
-| 6 | Stray Dog | 1949 | 7.8 | 100% | 9 |
+| 5 | Stray Dog | 1949 | 7.8 | 100% | 9 |
+| 6 | Ran | 1985 | 8.2 | 96% | 4 |
 | 7 | Yojimbo | 1961 | 8.2 | 96% | 5 |
 | 8 | Red Beard | 1965 | 8.3 | 73% | 10 |
 | 9 | The Hidden Fortress | 1958 | 8.0 | 96% | 8 |

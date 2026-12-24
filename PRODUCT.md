@@ -10,7 +10,7 @@ Couples and small shared households deciding what to watch together, usually in 
 
 ## Product Purpose
 
-Hearth is a calm, shared watchlist. It keeps a finite, human-curated shelf of movies and shows, tracks TV progress per episode, and offers a gentle decision helper that picks from the shelf without explaining an algorithm. It is not a streaming platform, not a recommendation engine, and has no social layer. Success is a couple choosing quickly and feeling good about it. A feature that raises engagement but does not reduce decision friction does not belong.
+Hearth is a calm, shared watchlist. It keeps a finite, human-curated shelf of movies and shows, tracks TV progress per episode, and offers a gentle decision helper that picks from the shelf without explaining an algorithm. It is not a streaming platform, not a recommendation engine, and has no social layer. The exception is a small, finite recommendations layer (a "Recommended for you" row, a "More like this" section in film details and an optional taste survey), always kept visibly apart from the shelf (see issue #69). Success is a couple choosing quickly and feeling good about it. A feature that raises engagement but does not reduce decision friction does not belong.
 
 ## Brand Personality
 
@@ -20,7 +20,7 @@ Cozy, cinematic, warm. The voice is quiet and human, closer to a friend setting 
 
 - Gamified or social apps: streaks, badges, feeds, leaderboards, notification pressure.
 - Generic dark SaaS dashboards: cold blue-grey panels, glass cards, gradient accents.
-- Algorithmic recommenders: match percentages, "because you watched", ranked and explained suggestions.
+- Algorithmic recommenders: match percentages, "because you watched", ranked or scored suggestions, endless "more like this" feeds. A short factual line such as "Next in the series" is allowed on recommendation surfaces only.
 
 Comparison point, not a model to copy: major streaming services share a cinematic, poster-forward language that users already read fluently, and Hearth can borrow that fluency. It must not borrow their engagement mechanics (endless rows, autoplay, infinite scroll).
 

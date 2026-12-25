@@ -471,12 +471,13 @@ describe('persistCatalogClassification', () => {
     );
     const { persistCatalogClassification } = await loadModule();
     const classification = { key: 'tmdb:movie:603', classifiedAt: 100 };
-    await persistCatalogClassification({
+    const saved = await persistCatalogClassification({
       db: 'db',
       appId: 'app',
       mediaId: 'tmdb:603',
       classification,
     });
+    expect(saved).toBe(true);
     expect(transaction.update).toHaveBeenCalledWith(expect.anything(), {
       'media.classification': classification,
     });
@@ -491,12 +492,13 @@ describe('persistCatalogClassification', () => {
     });
     expect(transaction.update).not.toHaveBeenCalled();
     current.media.type = 'show';
-    await persistCatalogClassification({
+    const mismatched = await persistCatalogClassification({
       db: 'db',
       appId: 'app',
       mediaId: 'tmdb:603',
       classification,
     });
+    expect(mismatched).toBe(false);
     expect(transaction.update).not.toHaveBeenCalled();
   });
   it('does not overwrite generated classification when adding the same title to another space', async () => {

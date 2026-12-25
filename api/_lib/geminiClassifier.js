@@ -98,6 +98,10 @@ const buildRequestBody = (input, facets, levels) => {
     },
   };
 };
+// Two attempts at the ceiling still finish inside the 60-second cache lease.
+const MAX_TIMEOUT_MS = 20000;
+const timeoutMs = (configured = process.env.GEMINI_TIMEOUT_MS) =>
+  Math.min(Math.max(Number(configured) || 5000, 100), MAX_TIMEOUT_MS);
 const infer = async ({ input, reserveAttempt, fetchImpl = fetch }) => {
   const { FACETS, LEVELS, validateAttributes } = await import(
     '../../src/domain/media/classification.mjs'
@@ -115,11 +119,7 @@ const infer = async ({ input, reserveAttempt, fetchImpl = fetch }) => {
     if (!(await reserveAttempt())) return finish('budget');
     providerAttempts += 1;
     const controller = new AbortController();
-    const configured = Number(process.env.GEMINI_TIMEOUT_MS || 5000);
-    const timer = setTimeout(
-      () => controller.abort(),
-      Math.min(Math.max(configured || 5000, 100), 10000),
-    );
+    const timer = setTimeout(() => controller.abort(), timeoutMs());
     try {
       const response = await fetchImpl(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -184,6 +184,7 @@ module.exports = {
   dailyRequestLimit,
   enabled,
   policyKey,
+  timeoutMs,
   infer,
   PROMPT_VERSION,
   INFERENCE_POLICY_VERSION,

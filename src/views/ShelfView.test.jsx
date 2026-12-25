@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import ShelfView from './ShelfView.jsx';
 import { classifyMedia } from '../domain/media/classification.mjs';
+import { startClassificationBackfill } from '../services/mediaApi/classificationQueue.js';
 
 vi.mock('../components/cards/PosterCard.jsx', () => ({
   default: ({ item, onSelect }) => (
@@ -162,6 +163,116 @@ it('bulk removal copy, transient live status, selection clearing and Memories vi
     await click('Memories');
     expect(container.textContent).not.toContain('Recently removed');
   } finally {
+    await act(async () => root.unmount());
+    container.remove();
+    vi.useRealTimers();
+  }
+});
+
+it('moves recovered titles out of Unsorted in Vibe and Energy, and keeps unknown ones and tags', async () => {
+  vi.useFakeTimers();
+  const container = document.createElement('div');
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  const title = (providerId, extra = {}) => ({
+    id: `tmdb:${providerId}`,
+    source: { provider: 'tmdb', providerId },
+    type: 'movie',
+    status: 'unwatched',
+    title: `Film ${providerId}`,
+    media: { type: 'movie', title: `Film ${providerId}` },
+    ...extra,
+  });
+  const known = (value) => ({ value, confidence: 'high', method: 'gemini' });
+  const answer = (item, facets) => {
+    const base = classifyMedia(item);
+    return {
+      ...base,
+      pipelineVersion: base.version,
+      enrichmentStatus: 'complete',
+      classifiedAt: Date.now(),
+      attributes: { ...base.attributes, ...facets },
+    };
+  };
+  const stranded = title('1');
+  stranded.media.classification = {
+    ...answer(stranded, {}),
+    enrichmentStatus: 'budget',
+    classifiedAt: 1000,
+    retryAfter: 2000,
+  };
+  const tagged = title('3', { vibe: 'visual', note: 'Ours', updatedAt: 5 });
+  let library = [stranded, title('2'), tagged];
+  const facets = {
+    1: { comfort: known('high'), attentionDemand: known('low') },
+    2: {},
+    3: { comfort: known('high'), attentionDemand: known('high') },
+  };
+  let setItems;
+  function Shelf() {
+    const [items, update] = React.useState(library);
+    setItems = update;
+    library = items;
+    return <ShelfView items={items} onBack={() => {}} />;
+  }
+  const groupOf = (id) =>
+    container
+      .querySelector(`[data-testid="card-tmdb:${id}"]`)
+      .closest('div:has(h3)')
+      .querySelector('h3').textContent;
+  const groups = () => ['1', '2', '3'].map(groupOf);
+  const showBy = async (label) => {
+    const button = [...container.querySelectorAll('button[aria-pressed]')].find(
+      (el) => el.textContent.trim() === label,
+    );
+    await act(async () => button.click());
+  };
+  let stop;
+  try {
+    await act(async () => root.render(<Shelf />));
+    expect(groups()).toEqual(['Unsorted', 'Unsorted', 'Visual']);
+    stop = startClassificationBackfill({
+      getItems: () => library,
+      getToken: async () => 'token',
+      storage: null,
+      onResult: async () => true,
+      request: async ({ items }) =>
+        items.map(({ id, type }) => ({
+          id,
+          type,
+          ok: true,
+          data: answer(
+            library.find((item) => item.source.providerId === id),
+            facets[id],
+          ),
+        })),
+      onBatchResult: (results) =>
+        setItems((current) =>
+          current.map((item) => {
+            const found = results.find((entry) => entry.item.id === item.id);
+            return found
+              ? {
+                  ...item,
+                  media: {
+                    ...item.media,
+                    classification: found.classification,
+                  },
+                }
+              : item;
+          }),
+        ),
+    });
+    await act(async () => vi.advanceTimersByTimeAsync(3000));
+    expect(groups()).toEqual(['Comfort', 'Unsorted', 'Visual']);
+    await showBy('Energy');
+    expect(groups()).toEqual(['Light', 'Unsorted', 'Focused']);
+    expect(library[2]).toMatchObject({
+      vibe: 'visual',
+      note: 'Ours',
+      updatedAt: 5,
+    });
+  } finally {
+    stop?.();
     await act(async () => root.unmount());
     container.remove();
     vi.useRealTimers();

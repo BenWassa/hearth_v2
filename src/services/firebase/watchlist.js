@@ -680,6 +680,8 @@ export const purgeRemovedWatchlistItems = ({ db, appId, spaceId, itemIds }) =>
 
 // Conditional, facet-only enrichment. update() interprets field paths correctly
 // and never advances the household activity timestamp or overwrites progress.
+// Resolves false when no matching catalog record exists, so the result cannot
+// outlive this session.
 export const persistCatalogClassification = async ({
   db,
   appId,
@@ -690,10 +692,12 @@ export const persistCatalogClassification = async ({
   return runTransaction(db, async (transaction) => {
     const snapshot = await transaction.get(ref);
     const current = snapshot.data();
-    if (!current || canonicalMediaKey(current) !== classification.key) return;
+    if (!current || canonicalMediaKey(current) !== classification.key)
+      return false;
     const existing = current.media?.classification;
-    if (existing?.classifiedAt >= classification.classifiedAt) return;
+    if (existing?.classifiedAt >= classification.classifiedAt) return true;
     transaction.update(ref, { 'media.classification': classification });
+    return true;
   });
 };
 

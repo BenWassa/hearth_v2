@@ -419,3 +419,203 @@ test('thinking level defaults to minimal and accepts an allowlisted override', (
     else process.env.GEMINI_THINKING_LEVEL = saved;
   }
 });
+
+const DAY = 24 * 60 * 60 * 1000;
+const args = { id: '603', type: 'movie', appId: 'app' };
+const cachePath = 'classification_cache/tmdb:movie:603';
+const catalogRecord = () => ({
+  source: { provider: 'tmdb', providerId: '603' },
+  media: { type: 'movie' },
+  updatedAt: 123,
+});
+// A scripted model: each inference takes the next answer; the last one repeats.
+const recoveryHarness = ({ answers, keywords = [], initial = {} }) => {
+  const world = {
+    time: 1000,
+    policy: 'hybrid:a',
+    calls: 0,
+    keywords,
+    logs: [],
+  };
+  const store = fakeDb({
+    'artifacts/app/media_catalog/tmdb:603': catalogRecord(),
+    ...initial,
+  });
+  const service = createClassificationService({
+    db: () => store,
+    now: () => world.time,
+    log: (message, payload) => world.logs.push({ message, ...payload }),
+    getDetails: async () => ({
+      ok: true,
+      data: { ...movie, keywords: world.keywords },
+    }),
+    ai: {
+      policyKey: () => world.policy,
+      infer: async () => {
+        const answer = answers[Math.min(world.calls, answers.length - 1)];
+        world.calls++;
+        return answer;
+      },
+    },
+  });
+  return {
+    world,
+    store,
+    classify: () => service.classify(args),
+    catalog: () => store.records.get('artifacts/app/media_catalog/tmdb:603'),
+  };
+};
+const answer = async (known = {}) => ({
+  status: 'complete',
+  model: 'test-model',
+  attributes: {
+    ...(await attributes()),
+    ...Object.fromEntries(
+      Object.entries(known).map(([name, value]) => [
+        name,
+        { value, confidence: 'high' },
+      ]),
+    ),
+  },
+});
+const usable = () => answer({ attentionDemand: 'low', comfort: 'high' });
+
+test('a deferred failure keeps its deadline for every caller, then recovers and persists', async () => {
+  for (const status of ['quota', 'budget', 'timeout', 'unavailable']) {
+    const { world, classify, catalog } = recoveryHarness({
+      answers: [{ status }, await usable()],
+    });
+    const deferred = await classify();
+    assert.equal(deferred.enrichmentStatus, status);
+    assert.equal(deferred.retryAfter, 1000 + DAY);
+    assert.equal(deferred.enrichmentAttempts, 0);
+    world.time += DAY - 1;
+    assert.deepEqual(await classify(), deferred);
+    assert.equal(world.calls, 1, 'no duplicate provider attempt');
+    world.time += 1;
+    const recovered = await classify();
+    assert.equal(world.calls, 2);
+    assert.equal(recovered.enrichmentStatus, 'complete');
+    assert.equal(recovered.retryAfter, null);
+    assert.deepEqual(catalog().media.classification, recovered);
+    assert.equal(catalog().updatedAt, 123);
+    // Success is never inferred again because of age or a different model.
+    world.time += 400 * DAY;
+    world.policy = 'hybrid:b';
+    assert.deepEqual(await classify(), recovered);
+    assert.equal(world.calls, 2);
+  }
+});
+
+test('rules-only results recover as soon as Gemini is enabled, including old 30-day cache records', async () => {
+  const { world, store, classify, catalog } = recoveryHarness({
+    answers: [{ status: 'disabled' }, await usable()],
+  });
+  world.policy = 'rules';
+  await classify();
+  const old = store.records.get(cachePath);
+  old.classification.retryAfter = null;
+  old.expiresAt = 1000 + 30 * DAY;
+  delete old.classification.enrichmentAttempts;
+  world.time += 60000;
+  await classify();
+  assert.equal(world.calls, 1, 'unchanged policy waits');
+  world.policy = 'hybrid:a';
+  assert.equal((await classify()).enrichmentStatus, 'complete');
+  assert.equal(world.calls, 2);
+  assert.equal(catalog().media.classification.enrichmentStatus, 'complete');
+});
+
+test('valid but insufficient answers get three spaced attempts, then stay honestly unknown', async () => {
+  const { world, classify } = recoveryHarness({ answers: [await answer()] });
+  const first = await classify();
+  assert.equal(first.enrichmentAttempts, 1);
+  assert.equal(first.retryAfter, 1000 + DAY);
+  world.time = first.retryAfter;
+  const second = await classify();
+  assert.equal(second.enrichmentAttempts, 2);
+  assert.equal(second.retryAfter, world.time + 7 * DAY);
+  world.time = second.retryAfter;
+  const third = await classify();
+  assert.equal(third.enrichmentAttempts, 3);
+  assert.equal(third.retryAfter, null);
+  assert.equal(third.attributes.attentionDemand.value, 'unknown');
+  world.time += 400 * DAY;
+  await classify();
+  assert.equal(world.calls, 3, 'no endless attempts');
+  world.policy = 'hybrid:b';
+  assert.equal((await classify()).enrichmentAttempts, 1);
+  assert.equal(world.calls, 4, 'a changed policy allows fresh attempts');
+  assert.deepEqual(world.logs[2], {
+    message: 'classification.outcome',
+    status: 'complete',
+    reason: undefined,
+    outcome: 'exhausted',
+    attempts: 3,
+  });
+  assert.doesNotMatch(JSON.stringify(world.logs), /603|Matrix/);
+});
+
+test('repeated invalid output backs off to weekly and records a safe reason', async () => {
+  const { world, classify } = recoveryHarness({
+    answers: [{ status: 'invalid', reason: 'finish_reason' }],
+  });
+  const first = await classify();
+  assert.equal(first.enrichmentReason, 'finish_reason');
+  for (let i = 0; i < 4; i++) {
+    world.time = (await classify()).retryAfter;
+    const next = await classify();
+    assert.equal(next.retryAfter - world.time, 7 * DAY);
+  }
+  assert.equal(world.calls, 5);
+});
+
+test('retries fill gaps without dropping labels, and failures never downgrade a sorted title', async () => {
+  const { world, classify } = recoveryHarness({
+    answers: [
+      await answer({ comfort: 'high' }),
+      { status: 'budget' },
+      await answer({ comfort: 'low', attentionDemand: 'low' }),
+      { status: 'timeout' },
+      await answer({ attentionDemand: 'high' }),
+    ],
+  });
+  world.time = (await classify()).retryAfter;
+  const deferred = await classify();
+  assert.equal(deferred.attributes.comfort.value, 'high');
+  assert.equal(deferred.method, 'hybrid');
+  assert.equal(deferred.model, 'test-model');
+  assert.equal(deferred.enrichmentAttempts, 1, 'outages use no attempts');
+  world.time = deferred.retryAfter;
+  const filled = await classify();
+  assert.equal(filled.attributes.comfort.value, 'high');
+  assert.equal(filled.attributes.attentionDemand.value, 'low');
+  // New evidence allows a refresh; a failed refresh keeps the old labels.
+  world.keywords = ['robot'];
+  const failedRefresh = await classify();
+  assert.equal(failedRefresh.enrichmentStatus, 'timeout');
+  assert.equal(failedRefresh.attributes.attentionDemand.value, 'low');
+  world.time = failedRefresh.retryAfter;
+  world.keywords = ['robot', 'future'];
+  const refreshed = await classify();
+  assert.equal(refreshed.attributes.attentionDemand.value, 'high');
+  assert.equal(refreshed.attributes.comfort.value, 'high');
+});
+
+test('unknown provider identities are reported apart from outages', async () => {
+  const failing = (status) =>
+    createClassificationService({
+      db: () => fakeDb(),
+      getDetails: async () => ({ ok: false, status }),
+      ai: disabled,
+    }).classify(args);
+  await assert.rejects(failing(404), { code: 'IDENTITY_NOT_FOUND' });
+  await assert.rejects(failing(503), { code: 'METADATA_UNAVAILABLE' });
+});
+
+test('the configured 20-second production timeout is honoured within a hard ceiling', () => {
+  assert.equal(gemini.timeoutMs('20000'), 20000);
+  assert.equal(gemini.timeoutMs('60000'), 20000);
+  assert.equal(gemini.timeoutMs('10'), 100);
+  assert.equal(gemini.timeoutMs('nonsense'), 5000);
+});

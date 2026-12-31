@@ -4,6 +4,7 @@ import {
 } from './classificationQueue.js';
 import {
   CLASSIFIER_VERSION,
+  classificationRevision,
   classifyMedia,
 } from '../../domain/media/classification.mjs';
 const item = {
@@ -14,11 +15,24 @@ const item = {
   note: 'private',
   userState: { vibe: 'visual' },
 };
-const result = {
-  ...classifyMedia(item),
-  pipelineVersion: 'viewing-2',
-  classifiedAt: 1000,
+const known = (value) => ({ value, confidence: 'high', method: 'gemini' });
+const classified = (providerId, fields = {}, facets = {}) => {
+  const base = classifyMedia({
+    ...item,
+    source: { provider: 'tmdb', providerId },
+  });
+  return {
+    ...base,
+    pipelineVersion: CLASSIFIER_VERSION,
+    enrichmentStatus: 'complete',
+    classifiedAt: 1000,
+    retryAfter: null,
+    ...fields,
+    attributes: { ...base.attributes, ...facets },
+  };
 };
+const sorted = { attentionDemand: known('low'), comfort: known('high') };
+const result = classified('603', {}, sorted);
 const storage = () => {
   const map = new Map();
   return {
@@ -159,7 +173,7 @@ it('batches ten, isolates failures, coalesces results and counts only unfinished
   titles.push({
     ...item,
     source: { provider: 'tmdb', providerId: '99' },
-    media: { classification: result },
+    media: { type: 'movie', classification: classified('99', {}, sorted) },
   });
   const request = vi.fn(async ({ items }) =>
     items.map(({ id, type }) =>
@@ -414,4 +428,252 @@ it('sends demo classification to its isolated endpoint using only public identit
   } finally {
     vi.unstubAllGlobals();
   }
+});
+
+describe('recovery of unfinished titles', () => {
+  const HOUR = 60 * 60000;
+  const DAY = 24 * HOUR;
+  const START = Date.UTC(2026, 11, 1);
+  const title = (id, classification, extra = {}) => ({
+    id: `tmdb:${id}`,
+    source: { provider: 'tmdb', providerId: id },
+    type: 'movie',
+    title: 'Film',
+    media: {
+      type: 'movie',
+      title: 'Film',
+      ...(classification ? { classification } : {}),
+    },
+    ...extra,
+  });
+  // Holds a library the way the app does: results are saved, then shown.
+  const open = ({ library, answer, store = storage(), ...options }) => {
+    const request = vi.fn(async ({ items }) =>
+      items.map(({ id, type }) => {
+        const data = answer(id);
+        return typeof data === 'string'
+          ? { id, type, ok: false, code: data }
+          : { id, type, ok: true, data };
+      }),
+    );
+    const onDiagnostics = vi.fn();
+    const stop = startClassificationBackfill({
+      getItems: () => library.items,
+      getToken: async () => 'token',
+      onResult: async () => true,
+      onBatchResult: (results) => {
+        const byId = new Map(
+          results.map((entry) => [entry.item.id, entry.classification]),
+        );
+        library.items = library.items.map((entry) =>
+          byId.has(entry.id)
+            ? {
+                ...entry,
+                media: { ...entry.media, classification: byId.get(entry.id) },
+              }
+            : entry,
+        );
+      },
+      request,
+      storage: store,
+      onDiagnostics,
+      ...options,
+    });
+    const asked = () =>
+      request.mock.calls.map(([{ items }]) => items.map(({ id }) => id));
+    const counts = () => onDiagnostics.mock.lastCall[0];
+    return { stop, request, asked, counts, store };
+  };
+  const finished = (id) => classified(id, { classifiedAt: Date.now() }, sorted);
+  let session;
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(START);
+  });
+  afterEach(() => {
+    session?.stop();
+    vi.useRealTimers();
+  });
+
+  it('honours the stored deadline on a new device, then recovers without a reload', async () => {
+    const library = {
+      items: [
+        title(
+          '1',
+          classified('1', {
+            enrichmentStatus: 'budget',
+            classifiedAt: START - 22 * HOUR,
+            retryAfter: START + 2 * HOUR,
+          }),
+        ),
+      ],
+    };
+    session = open({ library, answer: finished });
+    await vi.advanceTimersByTimeAsync(2 * HOUR - 60000);
+    expect(session.request).not.toHaveBeenCalled();
+    expect(session.counts()).toMatchObject({ deferred: 1, usable: 0 });
+    await vi.advanceTimersByTimeAsync(2 * 60000);
+    expect(session.asked()).toEqual([['1']]);
+    expect(session.counts()).toMatchObject({ deferred: 0, usable: 1 });
+    await vi.advanceTimersByTimeAsync(40 * DAY);
+    expect(session.request).toHaveBeenCalledOnce();
+  }, 30000);
+
+  it('recovers old stranded records despite 30-day markers, and leaves sorted titles alone', async () => {
+    const store = storage();
+    const items = [
+      title('1', classified('1', { enrichmentStatus: 'disabled' })),
+      title('2', classified('2')),
+      title('3', classified('3', {}, sorted)),
+      title('4'),
+    ];
+    for (const entry of items)
+      store.setItem(
+        `hearth:classification:default:tmdb:movie:${entry.source.providerId}`,
+        JSON.stringify({
+          version: CLASSIFIER_VERSION,
+          signature: classificationRevision(entry),
+          completed: true,
+          retryAt: START + 30 * DAY,
+        }),
+      );
+    session = open({ library: { items }, answer: finished, store });
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(session.asked()).toEqual([['4', '1', '2']]);
+  });
+
+  it('tests a disabled backend with one title a day, then recovers the whole library once enabled', async () => {
+    const library = {
+      items: Array.from({ length: 12 }, (_, i) =>
+        title(
+          String(i + 1),
+          classified(String(i + 1), { enrichmentStatus: 'disabled' }),
+        ),
+      ),
+    };
+    let enabled = false;
+    const answer = (id) =>
+      enabled
+        ? finished(id)
+        : classified(id, {
+            enrichmentStatus: 'disabled',
+            classifiedAt: Date.now(),
+            retryAfter: Date.now() + DAY,
+          });
+    session = open({ library, answer });
+    await vi.advanceTimersByTimeAsync(DAY - 60000);
+    expect(session.asked()).toEqual([['1']]);
+    enabled = true;
+    await vi.advanceTimersByTimeAsync(2 * 60000);
+    expect(session.asked().slice(1).flat().sort()).toEqual(
+      library.items.map(({ source }) => source.providerId).sort(),
+    );
+    expect(session.counts()).toMatchObject({ unavailable: 0, usable: 12 });
+  });
+
+  it('stops asking for exhausted titles except a weekly policy check, and skips titles tags already sort', async () => {
+    const exhausted = (id) =>
+      classified(id, { classifiedAt: START, enrichmentAttempts: 3 });
+    const library = {
+      items: [
+        title('1', exhausted('1')),
+        title('2', classified('2'), { vibe: 'visual', energy: 'light' }),
+      ],
+    };
+    session = open({ library, answer: exhausted });
+    await vi.advanceTimersByTimeAsync(6 * DAY);
+    expect(session.request).not.toHaveBeenCalled();
+    expect(session.counts()).toMatchObject({ exhausted: 1, usable: 1 });
+    await vi.advanceTimersByTimeAsync(2 * DAY);
+    expect(session.asked()).toEqual([['1']]);
+    await vi.advanceTimersByTimeAsync(5 * DAY);
+    expect(session.request).toHaveBeenCalledOnce();
+  }, 30000);
+
+  it('recovers a long-lived session after three quick failures and a cooldown', async () => {
+    let online = false;
+    session = open({
+      library: { items: [title('1')] },
+      answer: (id) => (online ? finished(id) : 'METADATA_UNAVAILABLE'),
+    });
+    await vi.advanceTimersByTimeAsync(5 * HOUR);
+    expect(session.request).toHaveBeenCalledTimes(3);
+    online = true;
+    await vi.advanceTimersByTimeAsync(2 * HOUR);
+    expect(session.request).toHaveBeenCalledTimes(4);
+    expect(session.counts()).toMatchObject({
+      usable: 1,
+      failures: { provider: 3 },
+    });
+  });
+
+  it('separates identity, malformed and unsaved results in diagnostics', async () => {
+    const library = {
+      items: [title('1'), title('2'), { id: 'manual', title: 'Typed in' }],
+    };
+    session = open({
+      library,
+      answer: (id) => (id === '1' ? 'IDENTITY_NOT_FOUND' : finished(id)),
+      onResult: async () => false,
+    });
+    await vi.advanceTimersByTimeAsync(20 * HOUR);
+    expect(session.asked()).toEqual([['1', '2']]);
+    expect(session.counts()).toMatchObject({
+      invalidIdentity: 1,
+      missing: 1,
+      usable: 1,
+      failures: { identity: 1, persistence: 1, provider: 0 },
+    });
+  });
+
+  it('checks again when a saved result never reached the catalog', async () => {
+    const library = { items: [title('1')] };
+    const store = storage();
+    session = open({
+      library: { items: [...library.items] },
+      answer: finished,
+      store,
+    });
+    await vi.advanceTimersByTimeAsync(5000);
+    session.stop();
+    session = open({ library, answer: finished, store });
+    await vi.advanceTimersByTimeAsync(5 * HOUR);
+    expect(session.request).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(2 * HOUR);
+    expect(session.request).toHaveBeenCalledOnce();
+  });
+
+  it('refreshes a sorted title only when newer catalog facts differ', async () => {
+    const sortedTitle = (id, fetchedAt, keywords) => {
+      const entry = title(id, classified(id, {}, sorted));
+      entry.source.fetchedAt = fetchedAt;
+      entry.media.keywords = keywords;
+      return entry;
+    };
+    session = open({
+      library: {
+        items: [
+          sortedTitle('1', 500, ['heist']),
+          sortedTitle('2', 2000, []),
+          sortedTitle('3', 2000, ['heist']),
+        ],
+      },
+      answer: finished,
+    });
+    await vi.advanceTimersByTimeAsync(DAY);
+    expect(session.asked()).toEqual([['3']]);
+  });
+
+  it('works on the unfinished copy when two records share an identity', async () => {
+    const library = {
+      items: [
+        title('1', classified('1', {}, sorted)),
+        { ...title('1'), id: 'tmdb:movie:1' },
+      ],
+    };
+    session = open({ library, answer: finished });
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(session.asked()).toEqual([['1']]);
+    expect(library.items[1].media.classification).toBeTruthy();
+  });
 });

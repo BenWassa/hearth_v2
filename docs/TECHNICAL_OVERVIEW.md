@@ -154,8 +154,12 @@ Activity uses explicit manual addition origin and transactional movie watch time
 
 ## Classification
 
-TMDB detail requests append keywords; normalized public facts feed the deterministic independent-facet classifier. Add saves without waiting for optional Gemini inference. The active browser backfills missing or stale titles in batches of up to 10 through authenticated `/api/media/classify-batch`, with three attempts per title per session and 15-minute failure retry bookkeeping. Closing the app pauses pending work until a later session. The server validates, caches and deduplicates inference, with leases and a shared daily model-attempt budget.
+TMDB detail requests append keywords; normalized public facts feed the deterministic independent-facet classifier. Add saves without waiting for optional Gemini inference. The active browser backfills unfinished titles in batches of up to 10 through authenticated `/api/media/classify-batch`. Closing the app pauses pending work until a later session. The server validates, caches and deduplicates inference, with leases and a shared daily model-attempt budget.
+
+`src/domain/media/enrichmentState.mjs` decides whether a stored classification is finished. The server cache and the browser queue both use it, so the catalog record sets retry deadlines on every device; browser markers only space out requests. Usable labels are never inferred again unless their public evidence or the classifier version changes, and failed attempts never erase them. Failed requests retry after 15 minutes, three times, then after a 6-hour cooldown without a reload. See the [recovery record](open/issue-084-unsorted-recovery.md) for every state and deadline.
 
 Generated facets live in the shared catalog; historical/manual tags and facet-only admin overrides retain precedence. Shelf auto-groups from effective classification. Tonight allocation consumes those facets without changing them. Operational console logs are behind `hearth:debug`.
+
+`node scripts/auditClassification.cjs` is a read-only report of unfinished catalog titles, with the reason and next retry for each; add `--id=603 --type=movie` for one title.
 
 Maintainers can preview a correction with `node scripts/correctClassification.cjs --id=603 --type=movie --facet=comfort --value=unknown --reason="Editorial review"`. Dry-run is the default and does not open Firestore. The owner decides who may use `--apply`; authorized application conditionally updates only the named facet override and audit fields on matching existing catalog records. See the [implementation record](open/issue-020-implementation-record.md) for rollout gates and the correction workflow.

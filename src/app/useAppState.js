@@ -412,14 +412,13 @@ export const useAppState = () => {
       scope: `${appId}:${spaceId}`,
       getItems: () => classificationItemsRef.current,
       getToken: () => user.getIdToken(),
-      onResult: async (original, classification) => {
-        await persistCatalogClassification({
+      onResult: (original, classification) =>
+        persistCatalogClassification({
           db,
           appId,
           mediaId: original.mediaId || original.id,
           classification,
-        });
-      },
+        }),
       onBatchResult: (results) => {
         if (!active) return;
         const classifications = new Map(
@@ -454,6 +453,9 @@ export const useAppState = () => {
           );
         }
       },
+      // Counts only: no titles, notes or identities.
+      onDiagnostics: (counts) =>
+        console.info('[classification-backfill] status', counts),
     });
     return () => {
       active = false;

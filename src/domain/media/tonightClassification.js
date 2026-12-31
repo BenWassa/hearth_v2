@@ -1,6 +1,8 @@
 import {
   canonicalMediaKey,
   getEffectiveClassification,
+  hasAccessibleMomentum,
+  scoreThemes,
   tagProvenance,
 } from './classification.mjs';
 import {
@@ -10,26 +12,10 @@ import {
 import { startOfLocalDay, toLocalDate } from '../../utils/releaseDates.js';
 
 export const QUICK_BITES_MAX_MINUTES = 30;
-const weight = (value) =>
-  ({ high: 3, medium: 1, low: 0, unknown: 0 }[value] || 0);
 export const primaryTheme = (item) => {
   const { attributes: a } = getEffectiveClassification(item);
-  const accessibleMomentum =
-    a.plotMomentum.value === 'high' &&
-    a.narrativeComplexity.value !== 'high' &&
-    a.attentionDemand.value !== 'high';
-  const scores = {
-    hooked: accessibleMomentum ? 10 : 0,
-    comfort: weight(a.comfort.value) * 2 - weight(a.attentionDemand.value),
-    comedy:
-      weight(a.comedyFirst.value) * 2 - weight(a.narrativeComplexity.value),
-    focused:
-      weight(a.narrativeComplexity.value) * 2 +
-      weight(a.attentionDemand.value) +
-      weight(a.plotMomentum.value),
-    visual: weight(a.visualDistinctiveness.value) * 3,
-    classic: weight(a.curatedClassic.value),
-  };
+  const accessibleMomentum = hasAccessibleMomentum(a);
+  const scores = scoreThemes(a);
   const provenance = tagProvenance(item);
   const vibe = item.userState?.vibe || item.vibe;
   const energy = item.userState?.energy || item.energy;
